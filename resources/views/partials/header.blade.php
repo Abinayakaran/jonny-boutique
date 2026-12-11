@@ -1,0 +1,171 @@
+@php
+    $notes = collect(\App\Support\HomeContent::announcements())->take(3)->values();
+    $noteIcons = ['scale', 'ruler', 'shield'];
+    $navLink = fn (bool $on) => $on
+        ? 'rounded-full bg-brand-700 px-5 py-2 text-white shadow-[0_8px_18px_-10px_rgb(147_28_69/0.8)]'
+        : 'rounded-full px-4 py-2 text-ink hover:text-brand-700';
+@endphp
+@if ($notes->isNotEmpty())
+    <div class="bg-brand-900 text-white" role="region" aria-label="Store highlights">
+        <ul class="container-page flex items-center justify-center gap-10 py-2.5 text-[12.5px]">
+            @foreach ($notes as $i => $note)
+                <li class="items-center gap-2 {{ $i === 0 ? 'flex' : 'hidden md:flex' }}"><x-icon :name="$noteIcons[$i]" class="size-4 text-gold-light" /> {{ $note }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
+<header class="z-40 border-b border-line bg-white/95 backdrop-blur-md md:sticky md:top-0" x-data="toggle" data-lock="true">
+    <div class="container-page flex h-[76px] items-center gap-6">
+        <a href="{{ route('home') }}" class="group flex shrink-0 items-center gap-2.5" aria-label="{{ $settings['site_name'] }} home">
+            <x-icon name="hanger" class="size-9 text-ink transition group-hover:text-brand-700" />
+            <span class="leading-none">
+                <span class="block text-[1.35rem] font-bold tracking-tight text-ink">Jonny <span class="text-brand-700">Boutique</span></span>
+                <span class="script mt-0.5 block text-[15px] text-brand-700">Compare · Choose · Wear</span>
+            </span>
+        </a>
+
+        {{-- Main navigation (desktop) --}}
+        <nav class="mx-auto hidden items-center gap-1 self-stretch text-[14.5px] font-medium lg:flex" aria-label="Main">
+            <a href="{{ route('home') }}" class="transition {{ $navLink(request()->routeIs('home')) }}" @if (request()->routeIs('home')) aria-current="page" @endif>Home</a>
+            <div class="group/shop flex items-center self-stretch">
+                <a href="{{ $navCategories->first()?->url() ?? route('search') }}" class="inline-flex items-center gap-1 transition {{ $navLink(request()->routeIs('category.*')) }}">Shop <x-icon name="chevron-down" class="size-4 transition group-hover/shop:rotate-180" /></a>
+                {{-- Mega menu: full width under the header, a photo tile for every category and an offer card --}}
+                <div class="invisible absolute inset-x-0 top-full z-50 translate-y-2 opacity-0 transition duration-200 group-hover/shop:visible group-hover/shop:translate-y-0 group-hover/shop:opacity-100 group-focus-within/shop:visible group-focus-within/shop:translate-y-0 group-focus-within/shop:opacity-100">
+                    <div class="border-y border-line bg-white shadow-[0_30px_50px_-30px_rgb(77_15_39/0.35)]">
+                        <div class="container-page grid gap-8 py-8 xl:grid-cols-[1fr_19rem]">
+                            <div class="grid gap-8 {{ $navCategories->count() > 1 ? 'md:grid-cols-2' : '' }}">
+                                @foreach ($navCategories as $cat)
+                                    <div>
+                                        <div class="flex items-center justify-between gap-3 border-b border-line pb-3">
+                                            <a href="{{ $cat->url() }}" class="text-[15px] font-bold text-ink hover:text-brand-700">{{ $cat->name }}</a>
+                                            <a href="{{ $cat->url() }}" class="inline-flex items-center gap-1 text-[12.5px] font-semibold text-brand-700 hover:underline">Shop all <x-icon name="arrow-right" class="size-3.5" /></a>
+                                        </div>
+                                        <ul class="mt-4 grid grid-cols-4 gap-3">
+                                            @foreach ($cat->children as $child)
+                                                @php $thumb = $navExtras['thumbs'][$child->id] ?? null; @endphp
+                                                <li>
+                                                    <a href="{{ $child->url() }}" class="group/tile block text-center">
+                                                        <span class="block overflow-hidden rounded-2xl bg-gradient-to-br from-brand-50 to-lilac/60 p-1 transition duration-300 group-hover/tile:-translate-y-0.5 group-hover/tile:from-gold-light group-hover/tile:to-coral">
+                                                            @if ($thumb)
+                                                                <x-picture :image="$thumb" :width="400" sizes="7rem" alt="" class="aspect-square w-full rounded-xl object-cover transition duration-500 group-hover/tile:scale-[1.04]" />
+                                                            @else
+                                                                <span class="grid aspect-square place-items-center rounded-xl bg-white/70 text-xl font-bold text-brand-700">{{ mb_substr($child->name, 0, 1) }}</span>
+                                                            @endif
+                                                        </span>
+                                                        <span class="mt-2 block truncate text-[13px] font-medium text-ink group-hover/tile:text-brand-700">{{ $child->name }}</span>
+                                                    </a>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endforeach
+                            </div>
+                            <div class="relative hidden overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#4d0f27_0%,#931c45_55%,#ff5c8a_100%)] p-6 text-white xl:block">
+                                <span class="pointer-events-none absolute -right-10 -top-10 size-36 rounded-full bg-white/10" aria-hidden="true"></span>
+                                <p class="inline-flex items-center gap-1.5 rounded-full bg-[#ffd36b] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-900"><x-icon name="sparkle" class="size-3" /> Today’s offers</p>
+                                @if ($navExtras['deal'] > 0)
+                                    <p class="mt-4 text-[13px] text-white/80">Save up to</p>
+                                    <p class="text-[2.6rem] font-bold leading-none">{{ $navExtras['deal'] }}% <span class="text-lg font-semibold">off MRP</span></p>
+                                @else
+                                    <p class="mt-4 text-2xl font-bold leading-tight">Lowest prices, side by side</p>
+                                @endif
+                                <p class="mt-4 text-[12px] font-semibold uppercase tracking-[0.14em] text-white/70">Shop by budget</p>
+                                <div class="mt-2 flex flex-wrap gap-2">
+                                    @foreach ([599, 999, 1499] as $max)
+                                        <a href="{{ route('search', ['max' => $max]) }}" class="rounded-full bg-white/15 px-3 py-1.5 text-[13px] font-semibold backdrop-blur transition hover:bg-white hover:text-brand-800">Under ₹{{ number_format($max) }}</a>
+                                    @endforeach
+                                </div>
+                                <a href="{{ route('search', ['sort' => 'newest']) }}" class="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[13px] font-semibold text-brand-800 transition hover:-translate-y-0.5">See new arrivals <x-icon name="arrow-right" class="size-4" /></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <a href="{{ route('search', ['sort' => 'newest']) }}" class="transition {{ $navLink(request()->routeIs('search') && request('sort') === 'newest') }}">New Arrivals</a>
+            <a href="{{ route('page.show', 'about-us') }}" class="transition {{ $navLink(request()->is('page/about-us')) }}">About</a>
+            <a href="{{ route('page.show', 'contact-us') }}" class="transition {{ $navLink(request()->is('page/contact-us')) }}">Contact</a>
+        </nav>
+
+        <div class="ml-auto flex items-center gap-1 lg:ml-0">
+            {{-- Search: a panel drops below the header --}}
+            <div class="relative" x-data="toggle">
+                <button type="button" class="grid size-11 place-items-center rounded-full text-ink transition hover:bg-brand-50 hover:text-brand-700" @click="toggle" :aria-expanded="open" aria-controls="search-panel" aria-label="Search">
+                    <x-icon name="search" class="size-[22px]" />
+                </button>
+                <div id="search-panel" x-show="open" x-cloak x-transition.opacity @click.outside="close" @keydown.escape="close"
+                     class="fixed inset-x-4 top-24 z-50 sm:absolute sm:inset-x-auto sm:right-0 sm:top-14 sm:w-[30rem]">
+                    <form action="{{ route('search') }}" method="get" role="search"
+                          class="relative rounded-2xl border border-line bg-white p-3 shadow-lift"
+                          x-data="searchBox" data-endpoint="{{ route('search.suggest') }}" data-initial="{{ request()->routeIs('search') ? request('q') : '' }}"
+                          @click.outside="close" @keydown.escape="close">
+                        <label for="site-search" class="sr-only">Search Jonny Boutique</label>
+                        <div class="flex h-12 items-center rounded-full border border-line bg-white pl-5 pr-1 focus-within:border-brand-500">
+                            <input id="site-search" name="q" type="search" autocomplete="off" maxlength="100"
+                                   placeholder="Search kurtas, dresses, shirts…"
+                                   class="min-w-0 flex-1 border-0 bg-transparent text-[15px] text-ink placeholder:text-muted focus:outline-none"
+                                   x-model="q" @input="onInput" @keydown.down.prevent="down" @keydown.up.prevent="up" @keydown.enter="choose"
+                                   role="combobox" aria-controls="search-suggestions" aria-autocomplete="list" :aria-expanded="hasResults">
+                            <button type="submit" class="grid size-10 place-items-center rounded-full bg-brand-700 text-white transition hover:bg-brand-800" aria-label="Search">
+                                <x-icon name="search" class="size-5" />
+                            </button>
+                        </div>
+                        <ul id="search-suggestions" role="listbox" x-show="hasResults" x-cloak
+                            class="mt-2 overflow-hidden py-1 text-ink">
+                            <template x-for="(item, i) in results" :key="item.url">
+                                <li role="option" :aria-selected="isActive(i)">
+                                    <a :href="item.url" class="flex items-center justify-between gap-3 rounded-xl px-4 py-2.5 text-sm hover:bg-brand-50" :class="itemClass(i)">
+                                        <span x-text="item.name"></span>
+                                        <span class="shrink-0 font-semibold text-brand-700" x-text="item.price"></span>
+                                    </a>
+                                </li>
+                            </template>
+                        </ul>
+                    </form>
+                </div>
+            </div>
+
+            <a href="{{ route('wishlist') }}" x-data="wishlistCount" aria-label="Wishlist"
+               class="relative grid size-11 place-items-center rounded-full text-ink transition hover:bg-brand-50 hover:text-brand-700">
+                <x-icon name="heart" class="size-[22px]" />
+                <span x-show="show" x-cloak x-text="count"
+                      class="absolute right-1 top-1 grid min-w-[18px] place-items-center rounded-full bg-brand-700 px-1 text-[10px] font-semibold text-white ring-2 ring-white"></span>
+            </a>
+
+            <a href="{{ route('cart.index') }}" aria-label="Shopping bag{{ ($bagCount ?? 0) > 0 ? ', '.$bagCount.' '.\Illuminate\Support\Str::plural('item', $bagCount) : '' }}"
+               class="relative grid size-11 place-items-center rounded-full text-ink transition hover:bg-brand-50 hover:text-brand-700">
+                <x-icon name="bag" class="size-[22px]" />
+                @if (($bagCount ?? 0) > 0)
+                    <span class="absolute right-0.5 top-0.5 grid min-w-[18px] place-items-center rounded-full bg-gradient-to-r from-brand-700 to-coral px-1 text-[10px] font-semibold text-white ring-2 ring-white">{{ $bagCount > 99 ? '99+' : $bagCount }}</span>
+                @endif
+            </a>
+
+            <button type="button" class="grid size-11 place-items-center rounded-full text-ink transition hover:bg-brand-50 lg:hidden" @click="toggle" :aria-expanded="open" aria-controls="all-menu" aria-label="Menu">
+                <x-icon name="menu" class="size-6" />
+            </button>
+        </div>
+    </div>
+
+        {{-- Off-canvas "All" menu --}}
+        <div x-show="open" x-cloak class="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="All categories" @keydown.escape.window="close">
+            <div class="absolute inset-0 bg-brand-900/50 backdrop-blur-sm" x-show="open" x-transition.opacity @click="close"></div>
+            <div id="all-menu" class="absolute inset-y-0 left-0 flex w-[min(360px,88vw)] flex-col bg-white text-ink shadow-2xl"
+                 x-show="open" x-transition:enter="transition duration-300 ease-out" x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0"
+                 x-transition:leave="transition duration-200 ease-in" x-transition:leave-start="translate-x-0" x-transition:leave-end="-translate-x-full">
+                <div class="flex items-center justify-between bg-brand-900 px-5 py-5 text-cream">
+                    <span class="font-display text-xl uppercase tracking-[0.12em]">Shop by category</span>
+                    <button type="button" class="grid size-10 place-items-center rounded-full hover:bg-white/10" @click="close" aria-label="Close menu"><x-icon name="close" /></button>
+                </div>
+                <nav class="flex-1 overflow-y-auto py-2" aria-label="All categories">
+                    @foreach ($navCategories as $cat)
+                        <a href="{{ $cat->url() }}" class="flex items-center justify-between px-5 py-3 font-semibold hover:bg-sand-dark">{{ $cat->name }} <x-icon name="chevron-right" class="size-4 text-muted" /></a>
+                        @foreach ($cat->children as $child)
+                            <a href="{{ $child->url() }}" class="block py-2.5 pl-9 pr-5 text-[15px] text-muted hover:bg-sand-dark hover:text-ink">{{ $child->name }}</a>
+                        @endforeach
+                        <hr class="my-2 border-line">
+                    @endforeach
+                    <a href="{{ route('wishlist') }}" class="block px-5 py-3 font-semibold hover:bg-sand-dark">Your wishlist</a>
+                </nav>
+            </div>
+        </div>
+</header>

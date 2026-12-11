@@ -1,0 +1,226 @@
+@import 'tailwindcss';
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+@import '@fontsource/great-vibes/400.css';
+
+@source '../../storage/framework/views/*.php';
+@source "../**/*.blade.php";
+@source "../**/*.js";
+@source "../../app/Enums/*.php";
+
+@theme {
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --font-script: 'Great Vibes', 'Brush Script MT', cursive;
+
+    /* Rose fashion palette: raspberry wine, blush pink, charcoal */
+    --color-ink: #1f1a1c;
+    --color-muted: #6b6266;
+    --color-line: #f0e2e7;
+    --color-sand: #ffffff;          /* page background */
+    --color-sand-dark: #fbeef2;     /* soft pink behind photos */
+    --color-sage: #fdf4f7;
+
+    --color-brand-50: #fdf2f5;
+    --color-brand-100: #f9dce5;
+    --color-brand-500: #c2335f;
+    --color-brand-600: #a8254f;
+    --color-brand-700: #931c45;
+    --color-brand-800: #78163a;
+    --color-brand-900: #4d0f27;
+
+    --color-gold: #d0507c;          /* accent text (eyebrows) */
+    --color-gold-light: #f4b1c6;
+    --color-gold-pale: #fde7ee;
+    --color-cream: #fff4f7;
+    --color-blushbg: #fce9ef;
+    --color-charcoal: #2a2628;
+
+    --color-accent: #931c45;
+    --color-deal: #d0335f;
+    --color-fit: #931c45;
+
+    --color-peach: #fde7ee;
+    --color-butter: #fdf0f3;
+    --color-mint: #fbeef2;
+    --color-blush: #f6d3de;
+
+    /* Hero accents: a warmer, more colourful mix around the pink */
+    --color-coral: #ff7f7a;
+    --color-apricot: #ffcfb0;
+    --color-lilac: #e5d3ff;
+    --color-lilac-deep: #8e5bd0;
+    --color-mint-soft: #c9efdf;
+
+    --color-amazon: #ffd27a;
+    --color-amazon-dark: #f7bd45;
+    --color-flipkart: #2457d6;
+    --color-flipkart-dark: #1a44ad;
+    --color-meesho: #9b1f7f;
+    --color-meesho-dark: #7c1865;
+
+    --shadow-card: 0 1px 2px rgb(77 15 39 / 0.04), 0 8px 24px rgb(77 15 39 / 0.07);
+    --shadow-lift: 0 24px 48px -20px rgb(77 15 39 / 0.35);
+    
+    --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --animate-fade-up: fade-up 0.8s var(--ease-out-soft) both;
+    --animate-marquee: marquee 55s linear infinite;
+    --animate-pop: pop 0.45s var(--ease-spring);
+
+    @keyframes fade-up {
+        from { opacity: 0; transform: translateY(22px); }
+        to { opacity: 1; transform: none; }
+    }
+    @keyframes marquee {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+    }
+    @keyframes pop {
+        0% { transform: scale(1); }
+        40% { transform: scale(1.35); }
+        100% { transform: scale(1); }
+    }
+}
+
+@layer base {
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 1rem; }
+    @media (min-width: 768px) { html { scroll-padding-top: 150px; } }
+    body { @apply bg-sand font-sans text-ink antialiased; font-size: 16px; }
+    h1, h2, h3 { text-wrap: balance; }
+    :focus-visible { @apply outline-2 outline-offset-2 outline-brand-500; }
+    [x-cloak] { display: none !important; }
+    ::selection { background: var(--color-brand-100); color: var(--color-brand-900); }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+@utility btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition duration-300 active:scale-[0.98] disabled:opacity-50;
+}
+
+@utility chip {
+    @apply inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-sm transition hover:border-brand-500;
+}
+
+@utility chip-active {
+    @apply border-brand-700 bg-brand-700 font-medium text-white;
+}
+
+@utility font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+}
+
+@layer components {
+    .container-page { @apply mx-auto w-full max-w-[1440px] px-4 lg:px-8; }
+
+    /* Buttons: rounded pills; they rise on hover and press on click. */
+    .btn-primary { @apply btn rounded-full bg-brand-700 px-6 font-medium text-white shadow-[0_10px_24px_-10px_rgb(147_28_69/0.7)] hover:-translate-y-0.5 hover:bg-brand-800; }
+    .btn-ghost { @apply btn rounded-full border border-line bg-white text-ink hover:-translate-y-0.5 hover:border-brand-500 hover:text-brand-700; }
+    .btn-line { @apply btn rounded-full border border-current px-6 font-medium hover:-translate-y-0.5; }
+    .btn-soft { @apply btn rounded-full bg-brand-100 px-6 font-medium text-brand-800 hover:-translate-y-0.5 hover:bg-white; }
+
+    .card { @apply rounded-2xl bg-white shadow-card; }
+
+    /* Section headings */
+    .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.22em] text-gold; }
+    .title-display { @apply font-display text-[1.75rem] font-bold leading-tight tracking-[-0.01em] text-ink sm:text-[2.1rem]; }
+    .title-italic { @apply font-display text-[1.75rem] font-bold leading-tight text-ink sm:text-[2.1rem]; }
+    .script { font-family: var(--font-script); font-weight: 400; letter-spacing: 0; }
+    .rule { @apply h-px w-full bg-line; }
+
+    /* Centered heading with hairlines on both sides */
+    .title-lined { @apply flex items-center justify-center gap-3 text-center sm:gap-5; }
+    .title-lined::before, .title-lined::after { content: ''; @apply h-px w-6 shrink-0 bg-brand-500/50 sm:w-20; }
+
+    /* Links whose underline draws in */
+    .link-draw { background: linear-gradient(currentColor, currentColor) left bottom / 0 1.5px no-repeat; transition: background-size 0.35s var(--ease-out-soft), color 0.2s; padding-bottom: 2px; }
+    .link-draw:hover, .link-draw:focus-visible, .link-draw[aria-current] { background-size: 100% 1.5px; }
+
+    .prose-boutique { @apply text-base leading-7 text-ink; }
+    .prose-boutique h2 { @apply mt-8 mb-3 font-display text-2xl font-semibold; }
+    .prose-boutique h3 { @apply mt-6 mb-2 text-lg font-semibold; }
+    .prose-boutique p { @apply mb-4; }
+    .prose-boutique ul { @apply mb-4 list-disc pl-6; }
+    .prose-boutique a { @apply text-brand-700 underline underline-offset-2; }
+
+    /* Product card hover: lift, image zoom, quick-compare chip slides up */
+    .lift { transition: transform 0.4s var(--ease-out-soft), box-shadow 0.4s var(--ease-out-soft); }
+    .lift:hover, .lift:focus-within { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+    .peek { transform: translateY(calc(100% + 1rem)); transition: transform 0.4s var(--ease-out-soft); }
+    .group:hover .peek, .group:focus-within .peek { transform: none; }
+    @media (hover: none) { .peek { display: none; } }
+
+    .scroll-row { @apply flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4; scrollbar-width: thin; scrollbar-color: var(--color-brand-100) transparent; }
+    .scroll-row > * { @apply snap-start; }
+
+    /* Hero price card: its store rows arrive one by one after the hero has entered */
+    .compare-row { animation: var(--animate-fade-up); animation-delay: calc(700ms + var(--i, 0) * 160ms); }
+
+    /* Hero entrance: once on load, staggered */
+    .enter { animation: var(--animate-fade-up); animation-delay: calc(var(--i, 0) * 120ms); }
+
+    /* Arch-topped picture frame */
+    .arch { border-radius: 999px 999px 0 0; }
+
+    /* Announcement marquee; pauses on hover/focus or via its button */
+    .marquee-track { display: flex; width: max-content; animation: var(--animate-marquee); }
+    .marquee:hover .marquee-track, .marquee:focus-within .marquee-track, .marquee[data-paused] .marquee-track { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+    /* One-time "moment": the buying path draws when its section is reached */
+    .path-draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease-out-soft); }
+    .is-visible .path-draw { stroke-dashoffset: 0; }
+    .step-pop { opacity: 0; transform: translateY(14px); transition: opacity 0.8s var(--ease-out-soft), transform 0.8s var(--ease-out-soft); transition-delay: calc(var(--i, 0) * 180ms + 150ms); }
+    .is-visible .step-pop { opacity: 1; transform: none; }
+    html:not(.js) .step-pop { opacity: 1; transform: none; }
+    html:not(.js) .path-draw { stroke-dashoffset: 0; }
+    @media (prefers-reduced-motion: reduce) { .step-pop { opacity: 1; transform: none; } .path-draw { stroke-dashoffset: 0; } }
+
+    /* Hero: gentle floating accents and a slowly turning discount sticker */
+    @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+    .floaty { animation: floaty 5.5s ease-in-out infinite; animation-delay: calc(var(--d, 0) * 1s); }
+    .spin-slow { animation: spin-slow 22s linear infinite; }
+    .text-gradient { background-image: linear-gradient(100deg, var(--color-brand-700) 10%, var(--color-gold) 55%, var(--color-coral) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    /* For dark grounds: apricot to pink to lilac */
+    .text-gradient-warm { background-image: linear-gradient(100deg, #ffd36b 5%, #ff8fb1 50%, #d9b8ff 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    @media (prefers-reduced-motion: reduce) { .floaty, .spin-slow { animation: none; } }
+
+}
+
+/* ---------------------------------------------------------------- Admin portal */
+@utility admin-input { @apply block h-10 w-full rounded-xl border border-line bg-white px-3 text-sm text-ink shadow-sm transition placeholder:text-muted/70 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 disabled:bg-sand; }
+@utility admin-textarea { @apply block w-full rounded-xl border border-line bg-white px-3 py-2 text-sm leading-6 text-ink shadow-sm transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20; }
+@utility admin-label { @apply mb-1 block text-sm font-semibold text-ink; }
+@utility admin-help { @apply mt-1 text-xs text-muted; }
+@utility admin-error { @apply mt-1 text-xs font-semibold text-deal; }
+@utility admin-card { @apply rounded-2xl border border-line/70 bg-white shadow-card; }
+@utility admin-card-head { @apply flex items-center justify-between gap-3 border-b border-line/70 px-5 py-4; }
+@utility btn-danger { @apply btn bg-deal text-white hover:brightness-110; }
+@utility btn-sm { @apply min-h-8 px-3 text-xs; }
+@utility badge { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold tracking-wide uppercase; }
+@utility badge-green { @apply badge bg-brand-50 text-brand-700; }
+@utility badge-grey { @apply badge bg-sand-dark text-muted; }
+@utility badge-amber { @apply badge bg-amber-100 text-amber-800; }
+@utility badge-red { @apply badge bg-red-50 text-deal; }
+@utility admin-nav-link { @apply flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-medium text-ink/75 transition hover:bg-brand-50 hover:text-brand-700; }
+@utility admin-nav-active { @apply bg-brand-700 font-semibold text-white shadow-[0_8px_20px_-10px_rgb(147_28_69/0.8)] hover:bg-brand-700 hover:text-white; }
+
+@layer components {
+    .admin-table { width: 100%; text-align: left; font-size: 0.875rem; }
+    .admin-table th { white-space: nowrap; border-bottom: 1px solid var(--color-line); background: var(--color-brand-50); padding: 0.75rem 1rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.025em; color: var(--color-muted); }
+    .admin-table td { border-bottom: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); padding: 0.75rem 1rem; vertical-align: middle; }
+    .admin-table tbody tr:hover { background: var(--color-cream); }
+}
