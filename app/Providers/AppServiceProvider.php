@@ -79,7 +79,7 @@ class AppServiceProvider extends ServiceProvider
         // Limits click-spam inflating redirect counts while never blocking a real shopper.
         RateLimiter::for('marketplace-redirect', fn (Request $request) => Limit::perMinute(30)->by($request->ip()));
 
-        View::composer(['storefront.*', 'errors.*'], fn ($view) => $view->with('settings', Setting::allValues()));
+        View::composer(['storefront.*', 'errors.*'], fn ($view) => $view->with('settings', Setting::storefrontValues()));
 
         View::composer('components.layouts.storefront', function ($view) {
             $view->with([
@@ -106,7 +106,7 @@ class AppServiceProvider extends ServiceProvider
                 }),
                 'footerPages' => Cache::remember('footer.pages', now()->addHour(), fn () => Page::where('is_published', true)
                     ->where('show_in_footer', true)->orderBy('title')->get(['id', 'title', 'slug'])),
-                'settings' => Setting::allValues(),
+                'settings' => Setting::storefrontValues(),
             ]);
         });
     }

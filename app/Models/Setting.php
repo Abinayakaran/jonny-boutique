@@ -56,6 +56,27 @@ class Setting extends Model
         return array_merge(self::DEFAULTS, array_filter($stored, fn ($v) => $v !== null));
     }
 
+    /**
+     * Shown on the storefront (footer, WhatsApp button) when the admin has left these blank.
+     * Display only: emails to the owner still go to the saved contact_email alone.
+     */
+    public const STOREFRONT_FALLBACKS = [
+        'contact_email' => 'janakiramanchand2000@gmail.com',
+        'contact_phone' => '+91 95972 20346',
+    ];
+
+    public static function storefrontValues(): array
+    {
+        $values = self::allValues();
+        foreach (self::STOREFRONT_FALLBACKS as $key => $fallback) {
+            if (blank($values[$key] ?? null)) {
+                $values[$key] = $fallback;
+            }
+        }
+
+        return $values;
+    }
+
     public static function get(string $key, ?string $default = null): ?string
     {
         return self::allValues()[$key] ?? $default;
