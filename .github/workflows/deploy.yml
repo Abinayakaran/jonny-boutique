@@ -1,0 +1,109 @@
+name: Deploy to cPanel
+
+# Every push to main builds the app here on GitHub and copies it to the
+# cPanel server over SSH. The server needs no Composer or Node.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+env:
+  SSH_HOST: sg2plzcpnl507469.prod.sin2.secureserver.net
+  SSH_USER: h4wk0b2geyw7
+  SSH_PORT: "22"
+  APP_DIR: /home/h4wk0b2geyw7/jonny-boutique        # Laravel code, outside the web root
+  PUBLIC_DIR: /home/h4wk0b2geyw7/public_html/test    # served at https://stylejourney.in/test
+  PHP_BIN: php                                  # change if the server CLI php is older than 8.2
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          tools: composer:v2
+          extensions: mbstring, intl, gd, zip, pdo_mysql, bcmath
+
+      - name: Install PHP dependencies (production)
+        run: composer install --no-dev --prefer-dist --no-interaction --no-progress --optimize-autoloader --no-scripts
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Build front-end assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Set up SSH key
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts
+
+      - name: Prepare folders on the server
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "
+            mkdir -p '$APP_DIR'/storage/app/public '$APP_DIR'/storage/app/private \
+                     '$APP_DIR'/storage/framework/cache/data '$APP_DIR'/storage/framework/sessions \
+                     '$APP_DIR'/storage/framework/views '$APP_DIR'/storage/logs '$APP_DIR'/bootstrap/cache \
+                     '$PUBLIC_DIR'
+            cd '$APP_DIR' && [ -f vendor/autoload.php ] && [ -f .env ] && $PHP_BIN artisan down --retry=15 || true
+          "
+
+      - name: Upload code
+        run: |
+          rsync -az --delete \
+            -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT" \
+            --exclude='.git/' --exclude='.github/' --exclude='node_modules/' --exclude='tests/' \
+            --exclude='.env' --exclude='/storage/' --exclude='/public/storage' --exclude='/public/hot' \
+            --exclude='/bootstrap/cache/*.php' \
+            ./ "$SSH_USER@$SSH_HOST:$APP_DIR/"
+
+      - name: Upload public files to the web folder
+        run: |
+          # index.php in the web folder points at the code outside public_html
+          cat > public/index.php <<PHP
+          <?php
+          use Illuminate\\Http\\Request;
+          define('LARAVEL_START', microtime(true));
+          \$base = '$APP_DIR';
+          if (file_exists(\$m = \$base.'/storage/framework/maintenance.php')) { require \$m; }
+          require \$base.'/vendor/autoload.php';
+          \$app = require_once \$base.'/bootstrap/app.php';
+          \$app->usePublicPath(__DIR__);
+          \$app->handleRequest(Request::capture());
+          PHP
+          rsync -az --delete \
+            -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT" \
+            --exclude='/storage' --exclude='/hot' \
+            public/ "$SSH_USER@$SSH_HOST:$PUBLIC_DIR/"
+
+      - name: Run Laravel deploy steps
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "
+            set -e
+            cd '$APP_DIR'
+            if [ ! -f .env ]; then
+              echo '::warning::.env is missing on the server. Code uploaded; create .env, then re-run this workflow.'
+              exit 0
+            fi
+            $PHP_BIN artisan package:discover --ansi
+            $PHP_BIN artisan migrate --force
+            ln -sfn '$APP_DIR'/storage/app/public '$PUBLIC_DIR'/storage
+            $PHP_BIN artisan optimize:clear
+            $PHP_BIN artisan optimize
+            $PHP_BIN artisan up
+          "
