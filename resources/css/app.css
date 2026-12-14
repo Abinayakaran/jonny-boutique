@@ -89,7 +89,8 @@
 @layer base {
     html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 1rem; }
     @media (min-width: 768px) { html { scroll-padding-top: 150px; } }
-    body { @apply bg-sand font-sans text-ink antialiased; font-size: 16px; }
+    /* overflow-x: clip stops a stray wide element from making phones scroll sideways (and, unlike hidden, keeps sticky working). */
+    body { @apply bg-sand font-sans text-ink antialiased; font-size: 16px; overflow-x: clip; }
     h1, h2, h3 { text-wrap: balance; }
     :focus-visible { @apply outline-2 outline-offset-2 outline-brand-500; }
     [x-cloak] { display: none !important; }
