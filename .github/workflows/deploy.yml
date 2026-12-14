@@ -121,6 +121,9 @@ jobs:
             $PHP_BIN artisan migrate --force
             ln -sfn '$APP_DIR'/storage/app/public '$PUBLIC_DIR'/storage
             $PHP_BIN artisan optimize:clear
-            $PHP_BIN artisan optimize
+            # no route:cache: cached routes break the home page when the site lives in a subfolder (/test/)
+            $PHP_BIN artisan config:cache
+            $PHP_BIN artisan event:cache
+            $PHP_BIN artisan view:cache
             $PHP_BIN artisan up
           "
