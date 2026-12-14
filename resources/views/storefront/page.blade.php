@@ -6,5 +6,8 @@
             <p class="mt-1 text-xs text-muted">Last updated {{ $page->updated_at->format('j F Y') }}</p>
             <div class="prose-boutique mt-6">{!! $page->body !!}</div>
         </article>
+        @if ($page->slug === 'contact-us')
+            @include('storefront.partials.contact-form')
+        @endif
     </div>
 </x-layouts.storefront>
