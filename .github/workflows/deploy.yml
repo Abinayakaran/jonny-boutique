@@ -11,6 +11,14 @@ on:
         description: "Load the demo catalogue, photos, size charts and policy pages (same as local migrate --seed). Replaces demo products."
         type: boolean
         default: false
+      admin_email:
+        description: "Create an owner admin account for this email (leave empty to skip). A password-reset link is emailed to it."
+        type: string
+        default: ""
+      admin_name:
+        description: "Full name for the new admin account"
+        type: string
+        default: "Store Owner"
 
 concurrency:
   group: production-deploy
@@ -140,3 +148,17 @@ jobs:
             $PHP_BIN artisan view:cache
             $PHP_BIN artisan up
           "
+
+      - name: Create admin account (manual runs with admin_email only)
+        if: ${{ inputs.admin_email != '' }}
+        env:
+          ADMIN_EMAIL: ${{ inputs.admin_email }}
+          ADMIN_NAME: ${{ inputs.admin_name }}
+        run: |
+          echo "$ADMIN_EMAIL" | grep -Eq '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$' || { echo "::error::admin_email is not a valid email address"; exit 1; }
+          echo "$ADMIN_NAME" | grep -Eq "^[A-Za-z0-9 .'-]{1,100}$" || { echo "::error::admin_name may only contain letters, numbers, spaces, dots, hyphens and apostrophes"; exit 1; }
+          NAME_Q=$(printf '%q' "$ADMIN_NAME")
+          # The password is random and never shown; the owner sets their own through the emailed reset link.
+          ssh "$SSH_HOST" "cd '$APP_DIR' && PW=\$(head -c 256 /dev/urandom | tr -dc 'A-Za-z0-9' | head -c 24)Aa9 && $PHP_BIN artisan admin:create --name=$NAME_Q --email='$ADMIN_EMAIL' --role=owner --password=\"\$PW\""
+          ssh "$SSH_HOST" "cd '$APP_DIR' && $PHP_BIN artisan tinker --execute=\"echo Password::sendResetLink(['email' => '$ADMIN_EMAIL']);\"" \
+            || echo "::warning::Could not email the reset link. Open https://stylejourney.in/test/admin/forgot-password and request one."
