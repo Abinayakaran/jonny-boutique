@@ -3,7 +3,7 @@
 return [
     // Delivery charge in rupees, waived when the bag total reaches free_shipping_over (0 = always free).
     'shipping_fee' => (int) env('SHOP_SHIPPING_FEE', 79),
-    'free_shipping_over' => (int) env('SHOP_FREE_SHIPPING_OVER', 999),
+    'free_shipping_over' => (int) env('SHOP_FREE_SHIPPING_OVER', 1499),
 
     // Most pieces of one size a shopper can buy in one order.
     'max_quantity' => 10,

@@ -10,7 +10,7 @@
         <div class="admin-card-head rounded-t-2xl bg-[linear-gradient(90deg,#fff4ea,transparent)] flex-wrap">
             <h2 class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#ea580c] to-[#ffc35a] text-white shadow-card"><x-icon name="trend-up" class="size-4" /></span>Top products</h2>
             <div class="inline-flex rounded-full border border-line bg-white p-0.5 text-sm" role="tablist">
-                <button type="button" role="tab" class="rounded-full px-4 py-1.5" :class="is('redirections') ? 'bg-gradient-to-r from-[#ea580c] to-[#ffb36b] font-semibold text-white' : 'text-muted'" :aria-selected="is('redirections')" @click="show('redirections')">Most redirected</button>
+                <button type="button" role="tab" class="rounded-full px-4 py-1.5" :class="is('redirections') ? 'bg-gradient-to-r from-[#ea580c] to-[#f0c040] font-semibold text-white' : 'text-muted'" :aria-selected="is('redirections')" @click="show('redirections')">Most redirected</button>
                 <button type="button" role="tab" class="rounded-full px-4 py-1.5" :class="is('views') ? 'bg-gradient-to-r from-[#2563eb] to-[#60a5fa] font-semibold text-white' : 'text-muted'" :aria-selected="is('views')" @click="show('views')">Most viewed</button>
             </div>
         </div>
@@ -32,7 +32,7 @@
                                         <td class="text-right font-semibold tabular-nums text-[#b7791f]">{{ number_format($p->amazon) }}</td>
                                         <td class="text-right font-semibold tabular-nums text-flipkart">{{ number_format($p->flipkart) }}</td>
                                         <td class="text-right font-semibold tabular-nums text-meesho">{{ number_format($p->meesho) }}</td>
-                                        <td class="text-right">@if ($p->ctr === null)<span class="text-muted">—</span>@else<span class="inline-flex rounded-full bg-[#efe4ff] px-2.5 py-1 text-xs font-bold tabular-nums text-lilac-deep">{{ $p->ctr }}%</span>@endif</td>
+                                        <td class="text-right">@if ($p->ctr === null)<span class="text-muted">—</span>@else<span class="inline-flex rounded-full bg-[#e3e8f5] px-2.5 py-1 text-xs font-bold tabular-nums text-lilac-deep">{{ $p->ctr }}%</span>@endif</td>
                                     </tr>
                                 @endforeach
                             </tbody>

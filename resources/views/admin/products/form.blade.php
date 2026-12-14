@@ -61,7 +61,7 @@
                         <li>
                             <button type="button" role="tab" data-tab="{{ $key }}" @click="pick" :aria-selected="is('{{ $key }}')"
                                     class="relative flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition"
-                                    :class="is('{{ $key }}') ? 'bg-gradient-to-r from-brand-700 via-brand-500 to-coral text-white shadow-[0_8px_18px_-8px_rgb(147_28_69/0.7)]' : 'text-ink/70 hover:bg-brand-50 hover:text-brand-700'">
+                                    :class="is('{{ $key }}') ? 'bg-gradient-to-r from-brand-700 via-brand-500 to-coral text-white shadow-[0_8px_18px_-8px_rgb(16_32_112/0.7)]' : 'text-ink/70 hover:bg-brand-50 hover:text-brand-700'">
                                 <span class="grid size-6 place-items-center rounded-lg text-[11px]" :class="is('{{ $key }}') ? 'bg-white/20' : 'bg-brand-50 text-brand-700'">{{ $loop->iteration }}</span>
                                 {{ $label }}
                                 @if ($count !== null)<span class="rounded-full px-1.5 text-[11px] font-semibold" :class="is('{{ $key }}') ? 'bg-white/20' : 'bg-sand text-muted'">{{ $count }}</span>@endif
@@ -83,7 +83,7 @@
         <div x-show="is('details')" class="space-y-6" role="tabpanel">
             {{-- Basics --}}
             <section class="admin-card" aria-labelledby="h-basics">
-                <div class="bg-[linear-gradient(90deg,#fff0f5,transparent)] rounded-t-2xl admin-card-head"><h2 id="h-basics" class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-brand-700 to-[#ff5c8a] text-white shadow-card"><x-icon name="edit" class="size-4" /></span>Product details</h2></div>
+                <div class="bg-[linear-gradient(90deg,#f3f5fb,transparent)] rounded-t-2xl admin-card-head"><h2 id="h-basics" class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-brand-700 to-[#e0a020] text-white shadow-card"><x-icon name="edit" class="size-4" /></span>Product details</h2></div>
                 <div class="grid gap-4 p-5 sm:grid-cols-2">
                     <x-admin.field name="name" label="Product name" :value="$product->name" required maxlength="160" class="sm:col-span-2" help="Write it the way shoppers search, e.g. “Floral Print Cotton Anarkali Kurta”." />
                     <x-admin.field name="sku" label="SKU" :value="$product->sku" required maxlength="40" help="Your internal code. Letters, numbers, - and _." />
@@ -134,7 +134,7 @@
             {{-- Selling on this website --}}
             <section class="admin-card overflow-hidden" aria-labelledby="h-sell">
                 <div class="bg-[linear-gradient(90deg,#fff1e6,transparent)] rounded-t-2xl admin-card-head">
-                    <h2 id="h-sell" class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#ff5c8a] to-[#ffb36b] text-white shadow-card"><x-icon name="bag" class="size-4" /></span>Sell on this website</h2>
+                    <h2 id="h-sell" class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#e0a020] to-[#f0c040] text-white shadow-card"><x-icon name="bag" class="size-4" /></span>Sell on this website</h2>
                     <span class="text-xs text-muted">Customers pay you directly with Razorpay</span>
                 </div>
                 <div class="grid gap-5 p-5 sm:grid-cols-2">
@@ -145,7 +145,7 @@
                             <span class="block text-xs text-muted">Needs a website price below and stock on the Sizes &amp; stock tab. Sizes with 0 stock can't be bought here (marketplace links still work).</span></span>
                     </label>
                     <x-admin.field name="price" type="number" label="Website price (₹)" :value="$product->price ? (float) $product->price : null" min="1" step="0.01" inputmode="decimal" help="Inclusive of tax. Must not be above the MRP." />
-                    <div class="rounded-xl bg-[linear-gradient(120deg,#fff0f5,#f6eeff)] p-4 text-sm">
+                    <div class="rounded-xl bg-[linear-gradient(120deg,#f3f5fb,#eef1fa)] p-4 text-sm">
                         <p class="font-semibold text-ink">Delivery charge</p>
                         <p class="mt-1 text-muted">₹{{ config('shop.shipping_fee') }} per order{{ config('shop.free_shipping_over') > 0 ? ', free over ₹'.number_format(config('shop.free_shipping_over')) : '' }}. Set in the .env file (SHOP_SHIPPING_FEE, SHOP_FREE_SHIPPING_OVER).</p>
                     </div>
@@ -204,7 +204,7 @@
         <div x-show="is('sizes')" x-cloak class="space-y-6" role="tabpanel">
             {{-- Sizes --}}
             <section class="admin-card" aria-labelledby="h-sizes" x-data="toggle" data-open="{{ $errors->has('size_links.*') || $sizeLinks->isNotEmpty() ? '1' : '0' }}">
-                <div class="bg-[linear-gradient(90deg,#f6eeff,transparent)] rounded-t-2xl admin-card-head"><h2 id="h-sizes" class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#5b2a9e] to-[#c3a1ff] text-white shadow-card"><x-icon name="ruler" class="size-4" /></span>Sizes &amp; stock</h2></div>
+                <div class="bg-[linear-gradient(90deg,#eef1fa,transparent)] rounded-t-2xl admin-card-head"><h2 id="h-sizes" class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#102070] to-[#3050b0] text-white shadow-card"><x-icon name="ruler" class="size-4" /></span>Sizes &amp; stock</h2></div>
                 <div class="p-5">
                     <fieldset>
                         <legend class="admin-help mt-0 mb-3">Tick every size you sell, and type how many pieces you have of each. Stock is only used for sales on this website; it goes down by itself when someone pays.</legend>
@@ -298,7 +298,7 @@
                 <div x-show="is('photos')" x-cloak role="tabpanel">
         {{-- Photos (separate forms: upload, update details, delete) --}}
             <section id="photos-card" class="admin-card" aria-labelledby="h-photos">
-                <div class="bg-[linear-gradient(90deg,#fff0f5,transparent)] rounded-t-2xl admin-card-head">
+                <div class="bg-[linear-gradient(90deg,#f3f5fb,transparent)] rounded-t-2xl admin-card-head">
                     <h2 id="h-photos" class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#e0457b] to-coral text-white shadow-card"><x-icon name="image" class="size-4" /></span>Photos <span class="font-normal text-muted">({{ $product->images->count() }}/{{ config('admin.max_images_per_product') }})</span></h2>
                     <span class="text-xs text-muted">Converted to WebP in 4 sizes automatically. Portrait 4:5 works best.</span>
                 </div>
@@ -358,12 +358,12 @@
                 {{-- New product: pick photos now; they upload with “Create product” (the input belongs to #product-form). --}}
                 <div x-show="is('photos')" x-cloak role="tabpanel">
                 <section class="admin-card" x-data="photoPicker" data-max="{{ config('admin.max_images_per_product') }}" aria-labelledby="h-newphotos">
-                    <div class="admin-card-head rounded-t-2xl bg-[linear-gradient(90deg,#fff0f5,transparent)]">
+                    <div class="admin-card-head rounded-t-2xl bg-[linear-gradient(90deg,#f3f5fb,transparent)]">
                         <h2 id="h-newphotos" class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#e0457b] to-coral text-white shadow-card"><x-icon name="image" class="size-4" /></span>Photos</h2>
                         <span class="text-xs text-muted">Up to {{ config('admin.max_images_per_product') }} · the first one is the main photo</span>
                     </div>
                     <div class="p-5">
-                        <label for="new-images" class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-brand-500/40 bg-[linear-gradient(120deg,#fff0f5,#fff4ea_50%,#f6eeff)] px-6 py-10 text-center transition hover:border-brand-500">
+                        <label for="new-images" class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-brand-500/40 bg-[linear-gradient(120deg,#f3f5fb,#fff4ea_50%,#eef1fa)] px-6 py-10 text-center transition hover:border-brand-500">
                             <span class="grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-700 to-coral text-white shadow-card"><x-icon name="image" class="size-7" /></span>
                             <span class="mt-4 text-[15px] font-semibold text-ink">Click to choose photos</span>
                             <span class="mt-1 text-sm text-muted">JPG, PNG or WebP · at least 400×400 px · up to {{ round(config('admin.max_image_kb') / 1024) }} MB each. Portrait 4:5 looks best.</span>
@@ -395,7 +395,7 @@
         {{-- Sidebar: status, checklist, numbers --}}
         <aside class="space-y-6 xl:sticky xl:top-20 xl:self-start">
             <section class="admin-card" aria-labelledby="h-publish">
-                <div class="bg-[linear-gradient(90deg,#fff0f5,transparent)] rounded-t-2xl admin-card-head"><h2 id="h-publish" class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-brand-700 to-coral text-white shadow-card"><x-icon name="eye" class="size-4" /></span>Who can see it</h2></div>
+                <div class="bg-[linear-gradient(90deg,#f3f5fb,transparent)] rounded-t-2xl admin-card-head"><h2 id="h-publish" class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-brand-700 to-coral text-white shadow-card"><x-icon name="eye" class="size-4" /></span>Who can see it</h2></div>
                 <div class="space-y-4 p-5">
                     <fieldset class="space-y-2">
                         <legend class="sr-only">Status</legend>

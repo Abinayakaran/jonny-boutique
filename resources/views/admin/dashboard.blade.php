@@ -1,18 +1,18 @@
 <x-layouts.admin title="Dashboard">
     {{-- Welcome banner --}}
-    <section class="relative mb-6 overflow-hidden rounded-[1.75rem] bg-[linear-gradient(120deg,#2a0614_0%,#6b1238_40%,#b3245a_75%,#ff5c8a_100%)] p-6 text-white shadow-lift sm:p-8">
+    <section class="relative mb-6 overflow-hidden rounded-[1.75rem] bg-[linear-gradient(120deg,#01072a_0%,#6b1238_40%,#b3245a_75%,#e0a020_100%)] p-6 text-white shadow-lift sm:p-8">
         <span class="pointer-events-none absolute -left-20 -top-24 size-72 rounded-full bg-[#7c3aed]/35 blur-3xl" aria-hidden="true"></span>
-        <span class="pointer-events-none absolute -bottom-28 right-24 size-72 rounded-full bg-[#ffb36b]/35 blur-3xl" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute -bottom-28 right-24 size-72 rounded-full bg-[#f0c040]/35 blur-3xl" aria-hidden="true"></span>
         <span class="pointer-events-none absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.08)_1px,transparent_1px)] [background-size:20px_20px]" aria-hidden="true"></span>
         <x-icon name="sparkle" class="floaty pointer-events-none absolute right-[38%] top-6 hidden size-5 text-[#ffd36b] md:block" style="--d:0.5" />
         <div class="relative flex flex-wrap items-end justify-between gap-6">
             <div>
-                <p class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#ffd0de]"><x-icon name="clock" class="size-3.5" /> {{ now()->format('l, j F') }}</p>
+                <p class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#f3e3b5]"><x-icon name="clock" class="size-3.5" /> {{ now()->format('l, j F') }}</p>
                 <h1 class="mt-2 text-[1.9rem] font-bold leading-tight sm:text-[2.3rem]">Welcome back, <span class="script text-gradient-warm inline-block pr-1 text-[1.3em] font-normal">{{ Str::before(auth()->user()->name, ' ') }}</span></h1>
                 <p class="mt-2 max-w-lg text-[15px] text-white/80">Here’s how the store has done over the last 30 days.</p>
             </div>
             <div class="flex flex-wrap gap-3">
-                @can('catalog.manage')<a href="{{ route('admin.products.create') }}" class="btn min-h-11 gap-2 rounded-full bg-gradient-to-r from-[#ffe27a] via-[#ffb36b] to-coral px-6 text-sm font-semibold text-brand-900 shadow-card transition hover:-translate-y-0.5"><x-icon name="plus" class="size-4" /> Add product</a>@endcan
+                @can('catalog.manage')<a href="{{ route('admin.products.create') }}" class="btn min-h-11 gap-2 rounded-full bg-gradient-to-r from-[#ffe27a] via-[#f0c040] to-coral px-6 text-sm font-semibold text-brand-900 shadow-card transition hover:-translate-y-0.5"><x-icon name="plus" class="size-4" /> Add product</a>@endcan
                 @can('analytics.view')<a href="{{ route('admin.analytics') }}" class="btn min-h-11 gap-2 rounded-full border border-white/40 bg-white/10 px-6 backdrop-blur text-sm font-semibold text-white transition hover:bg-white/10"><x-icon name="chart" class="size-4" /> Full analytics</a>@endcan
             </div>
         </div>
@@ -28,8 +28,8 @@
 
         <section class="mt-6 grid gap-6 xl:grid-cols-3">
             <div class="admin-card xl:col-span-2">
-                <div class="admin-card-head rounded-t-2xl bg-[linear-gradient(90deg,#fff0f5,transparent)]">
-                    <h2 class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-brand-700 to-[#ff5c8a] text-white shadow-card"><x-icon name="chart" class="size-4" /></span>Views &amp; redirections</h2>
+                <div class="admin-card-head rounded-t-2xl bg-[linear-gradient(90deg,#f3f5fb,transparent)]">
+                    <h2 class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-brand-700 to-[#e0a020] text-white shadow-card"><x-icon name="chart" class="size-4" /></span>Views &amp; redirections</h2>
                     <span class="rounded-full bg-white px-3 py-1 text-xs font-medium text-muted shadow-card">{{ $report->from->format('j M') }} – {{ $report->to->format('j M Y') }}</span>
                 </div>
                 <div class="h-72 p-4">
@@ -118,9 +118,9 @@
         </div>
 
         <div class="admin-card">
-            <div class="admin-card-head rounded-t-2xl bg-[linear-gradient(90deg,#f6eeff,transparent)]"><h2 class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#5b2a9e] to-[#c3a1ff] text-white shadow-card"><x-icon name="box" class="size-4" /></span>Catalogue</h2></div>
+            <div class="admin-card-head rounded-t-2xl bg-[linear-gradient(90deg,#eef1fa,transparent)]"><h2 class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#102070] to-[#3050b0] text-white shadow-card"><x-icon name="box" class="size-4" /></span>Catalogue</h2></div>
             <dl class="grid grid-cols-2 gap-3 p-4">
-                @foreach (['active' => ['Live products', 'eye', 'bg-[#dcfce7]', 'text-[#15803d]'], 'draft' => ['Drafts', 'edit', 'bg-[#fff1e0]', 'text-[#c2410c]'], 'categories' => ['Categories', 'folder', 'bg-[#efe4ff]', 'text-lilac-deep'], 'listings' => ['Marketplace links', 'link', 'bg-[#e0f2fe]', 'text-[#0369a1]']] as $key => [$label, $icon, $bg, $fg])
+                @foreach (['active' => ['Live products', 'eye', 'bg-[#dcfce7]', 'text-[#15803d]'], 'draft' => ['Drafts', 'edit', 'bg-[#fff1e0]', 'text-[#c2410c]'], 'categories' => ['Categories', 'folder', 'bg-[#e3e8f5]', 'text-lilac-deep'], 'listings' => ['Marketplace links', 'link', 'bg-[#e0f2fe]', 'text-[#0369a1]']] as $key => [$label, $icon, $bg, $fg])
                     <div class="rounded-2xl {{ $bg }} p-4">
                         <dt class="flex items-center gap-1.5 text-xs font-medium {{ $fg }}"><x-icon :name="$icon" class="size-3.5" /> {{ $label }}</dt>
                         <dd class="mt-1 text-2xl font-bold tabular-nums {{ $fg }}">{{ number_format($catalog[$key]) }}</dd>

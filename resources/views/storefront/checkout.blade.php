@@ -50,7 +50,7 @@
                     </section>
 
                     <section class="rounded-2xl bg-white p-5 shadow-card ring-1 ring-brand-100 sm:p-6" aria-labelledby="h-address">
-                        <h2 id="h-address" class="flex items-center gap-2.5 text-lg font-semibold"><span class="grid size-8 place-items-center rounded-full bg-gradient-to-br from-[#f08a3c] to-[#ffb36b] text-white"><x-icon name="truck" class="size-4" /></span> Delivery address</h2>
+                        <h2 id="h-address" class="flex items-center gap-2.5 text-lg font-semibold"><span class="grid size-8 place-items-center rounded-full bg-gradient-to-br from-[#f08a3c] to-[#f0c040] text-white"><x-icon name="truck" class="size-4" /></span> Delivery address</h2>
                         <div class="mt-4 grid gap-4 sm:grid-cols-6">
                             <div class="sm:col-span-6">
                                 <label for="c-a1" class="text-sm font-semibold">House no., building, street</label>
@@ -84,8 +84,8 @@
                         </div>
                     </section>
 
-                    <div class="rounded-2xl bg-[linear-gradient(120deg,#fff0f5,#fff4ea_50%,#f6eeff)] p-5 sm:p-6">
-                        <button type="submit" @disabled(! $paymentsReady) class="btn min-h-14 w-full gap-2 rounded-full bg-gradient-to-r from-brand-700 via-brand-500 to-coral text-base font-semibold text-white shadow-[0_14px_30px_-12px_rgb(194_51_95/0.8)] transition hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">
+                    <div class="rounded-2xl bg-[linear-gradient(120deg,#f3f5fb,#fff4ea_50%,#eef1fa)] p-5 sm:p-6">
+                        <button type="submit" @disabled(! $paymentsReady) class="btn min-h-14 w-full gap-2 rounded-full bg-gold-shine shine-sweep text-base font-semibold text-brand-900 shadow-[0_14px_30px_-12px_rgb(160_96_0/0.6)] transition hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">
                             <x-icon name="lock" class="size-5" /> Continue to payment · ₹{{ number_format($totals['total'], 2) }}
                         </button>
                         <p class="mt-3 text-center text-xs text-muted">You'll pay securely with Razorpay on the next step. By placing the order you agree to our terms.</p>

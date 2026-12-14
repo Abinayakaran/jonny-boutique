@@ -1,9 +1,9 @@
 @php
     use App\Models\Order;
     $tabs = [
-        '' => ['All orders', $counts->except([Order::EXPIRED])->sum(), 'receipt', 'from-brand-700 to-[#ff5c8a]', 'ring-brand-700'],
+        '' => ['All orders', $counts->except([Order::EXPIRED])->sum(), 'receipt', 'from-brand-700 to-[#e0a020]', 'ring-brand-700'],
         'todo' => ['To pack & ship', (int) ($counts[Order::PAID] ?? 0) + (int) ($counts[Order::PACKED] ?? 0), 'box', 'from-[#16a34a] to-[#4ade80]', 'ring-[#16a34a]'],
-        Order::SHIPPED => ['Shipped', (int) ($counts[Order::SHIPPED] ?? 0), 'truck', 'from-[#5b2a9e] to-[#c3a1ff]', 'ring-lilac-deep'],
+        Order::SHIPPED => ['Shipped', (int) ($counts[Order::SHIPPED] ?? 0), 'truck', 'from-[#102070] to-[#3050b0]', 'ring-lilac-deep'],
         Order::DELIVERED => ['Delivered', (int) ($counts[Order::DELIVERED] ?? 0), 'check', 'from-[#0f766e] to-[#2dd4bf]', 'ring-[#0f766e]'],
         Order::CANCELLED => ['Cancelled', (int) ($counts[Order::CANCELLED] ?? 0), 'close', 'from-[#dc2626] to-[#f87171]', 'ring-[#dc2626]'],
     ];
@@ -17,11 +17,11 @@
     @endunless
 
     <div class="mb-5 grid gap-3 sm:grid-cols-2">
-        <div class="flex items-center gap-4 rounded-2xl bg-[linear-gradient(120deg,#2a0614,#8f1747_60%,#ff5c8a)] p-5 text-white shadow-card">
+        <div class="flex items-center gap-4 rounded-2xl bg-[linear-gradient(120deg,#01072a,#102070_60%,#e0a020)] p-5 text-white shadow-card">
             <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-white/15"><x-icon name="trend-up" class="size-6" /></span>
             <div><p class="text-[13px] text-white/80">Paid today · {{ $today['orders'] }} {{ \Illuminate\Support\Str::plural('order', $today['orders']) }}</p><p class="text-[1.7rem] font-bold leading-tight tabular-nums">₹{{ number_format($today['revenue'], 2) }}</p></div>
         </div>
-        <div class="flex items-center gap-4 rounded-2xl bg-[linear-gradient(120deg,#f08a3c,#ffb36b_60%,#ffd36b)] p-5 text-brand-900 shadow-card">
+        <div class="flex items-center gap-4 rounded-2xl bg-[linear-gradient(120deg,#f08a3c,#f0c040_60%,#ffd36b)] p-5 text-brand-900 shadow-card">
             <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-white/40"><x-icon name="chart" class="size-6" /></span>
             <div><p class="text-[13px] font-medium">Sales this month</p><p class="text-[1.7rem] font-bold leading-tight tabular-nums">₹{{ number_format($month, 2) }}</p></div>
         </div>
@@ -38,7 +38,7 @@
         @endforeach
     </nav>
 
-    <form method="GET" class="mb-5 flex flex-wrap items-center gap-2 rounded-2xl bg-[linear-gradient(120deg,#fff0f5,#fff4ea_50%,#f6eeff)] p-3 ring-1 ring-brand-100" role="search">
+    <form method="GET" class="mb-5 flex flex-wrap items-center gap-2 rounded-2xl bg-[linear-gradient(120deg,#f3f5fb,#fff4ea_50%,#eef1fa)] p-3 ring-1 ring-brand-100" role="search">
         @if ($status)<input type="hidden" name="status" value="{{ $status }}">@endif
         <label class="sr-only" for="o-q">Search orders</label>
         <div class="relative max-w-sm flex-1">

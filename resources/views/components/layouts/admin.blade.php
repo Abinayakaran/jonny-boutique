@@ -20,7 +20,6 @@
             ['admin.home.edit', 'Home page', 'dashboard', 'content.manage', 'admin.home.*'],
             ['admin.banners.index', 'Home banners', 'image', 'content.manage', 'admin.banners.*'],
             ['admin.pages.index', 'Pages', 'file', 'content.manage', 'admin.pages.*'],
-            ['admin.subscribers.index', 'Newsletter', 'mail', 'settings.manage', 'admin.subscribers.*'],
         ]],
         ['Administration', [
             ['admin.settings', 'Store settings', 'settings', 'settings.manage', 'admin.settings*'],
@@ -37,8 +36,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#931c45">
-    <title>{{ $title }} · Jonny Boutique Admin</title>
+    <meta name="theme-color" content="#102070">
+    <title>{{ $title }} · Style Journey Admin</title>
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     @vite(['resources/css/app.css', 'resources/js/admin.js'])
 </head>
@@ -51,8 +50,8 @@
             <x-icon name="menu" class="size-6" />
         </button>
         <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2 text-ink">
-            <x-icon name="hanger" class="size-7" />
-            <span class="text-[17px] font-bold">Jonny <span class="text-brand-700">Boutique</span></span>
+            <img src="{{ asset('images/logo-128.png') }}" alt="" width="32" height="32" class="size-8 shrink-0 rounded-full">
+            <span class="text-[17px] font-bold">Style <span class="text-gold-shine">Journey</span></span>
         </a>
         <a href="{{ route('home') }}" class="rounded-full p-2 text-ink hover:bg-brand-50" aria-label="View store" target="_blank" rel="noopener"><x-icon name="external" class="size-5" /></a>
     </div>
@@ -64,9 +63,9 @@
            :class="open ? 'translate-x-0' : '-translate-x-full'" aria-label="Admin navigation">
         <div class="flex h-[76px] items-center justify-between px-5">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 text-ink">
-                <x-icon name="hanger" class="size-8" />
+                <img src="{{ asset('images/logo-128.png') }}" alt="" width="40" height="40" class="size-10 shrink-0 rounded-full">
                 <span class="leading-none">
-                    <span class="block text-[17px] font-bold">Jonny <span class="text-brand-700">Boutique</span></span>
+                    <span class="block text-[17px] font-bold">Style <span class="text-gold-shine">Journey</span></span>
                     <span class="script mt-0.5 block text-[18px] text-gold">Admin studio</span>
                 </span>
             </a>

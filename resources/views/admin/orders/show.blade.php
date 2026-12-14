@@ -5,7 +5,7 @@
         ['Order placed', 'receipt', $order->created_at, 'from-[#64748b] to-[#a3b1c2]'],
         ['Paid', 'card', $order->paid_at, 'from-[#16a34a] to-[#4ade80]'],
         ['Packed', 'box', $order->packed_at, 'from-[#2563eb] to-[#60a5fa]'],
-        ['Shipped', 'truck', $order->shipped_at, 'from-[#5b2a9e] to-[#c3a1ff]'],
+        ['Shipped', 'truck', $order->shipped_at, 'from-[#102070] to-[#3050b0]'],
         ['Delivered', 'check', $order->delivered_at, 'from-[#0f766e] to-[#2dd4bf]'],
     ];
     if ($order->cancelled_at) {
@@ -64,7 +64,7 @@
 
             <section class="admin-card overflow-hidden" aria-labelledby="h-items">
                 <div class="admin-card-head rounded-t-2xl bg-[linear-gradient(90deg,#fff1e6,transparent)]">
-                    <h2 id="h-items" class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-[#ff5c8a] to-[#ffb36b] text-white shadow-card"><x-icon name="bag" class="size-4" /></span>What to pack</h2>
+                    <h2 id="h-items" class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-[#e0a020] to-[#f0c040] text-white shadow-card"><x-icon name="bag" class="size-4" /></span>What to pack</h2>
                     <span class="text-xs text-muted">{{ $order->items->sum('quantity') }} {{ \Illuminate\Support\Str::plural('piece', $order->items->sum('quantity')) }}</span>
                 </div>
                 <ul class="divide-y divide-line" role="list">
@@ -75,7 +75,7 @@
                                 <p class="font-semibold text-ink">@if ($item->product && ! $item->product->trashed())<a href="{{ route('admin.products.edit', $item->product_id) }}" class="hover:text-brand-700">{{ $item->name }}</a>@else{{ $item->name }}@endif</p>
                                 <p class="text-xs text-muted">SKU {{ $item->sku }} · ₹{{ number_format((float) $item->unit_price, 2) }} each</p>
                             </div>
-                            <span class="rounded-lg bg-[#efe4ff] px-2.5 py-1 text-sm font-bold text-lilac-deep">Size {{ $item->size }}</span>
+                            <span class="rounded-lg bg-[#e3e8f5] px-2.5 py-1 text-sm font-bold text-lilac-deep">Size {{ $item->size }}</span>
                             <span class="rounded-lg bg-brand-50 px-2.5 py-1 text-sm font-bold text-brand-800">× {{ $item->quantity }}</span>
                             <span class="w-24 text-right font-semibold tabular-nums">₹{{ number_format((float) $item->line_total, 2) }}</span>
                         </li>
@@ -89,8 +89,8 @@
             </section>
 
             <section class="admin-card overflow-hidden" aria-labelledby="h-note">
-                <div class="admin-card-head rounded-t-2xl bg-[linear-gradient(90deg,#f6eeff,transparent)]">
-                    <h2 id="h-note" class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-[#5b2a9e] to-[#c3a1ff] text-white shadow-card"><x-icon name="edit" class="size-4" /></span>Private note</h2>
+                <div class="admin-card-head rounded-t-2xl bg-[linear-gradient(90deg,#eef1fa,transparent)]">
+                    <h2 id="h-note" class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-[#102070] to-[#3050b0] text-white shadow-card"><x-icon name="edit" class="size-4" /></span>Private note</h2>
                     <span class="text-xs text-muted">Only your team sees this</span>
                 </div>
                 <form method="POST" action="{{ route('admin.orders.note', $order) }}" class="space-y-3 p-5">
@@ -109,7 +109,7 @@
 
         <div class="space-y-6">
             <section class="admin-card overflow-hidden" aria-labelledby="h-cust">
-                <div class="relative overflow-hidden rounded-t-2xl bg-[linear-gradient(120deg,#2a0614,#8f1747_60%,#ff5c8a)] px-5 py-4 text-white">
+                <div class="relative overflow-hidden rounded-t-2xl bg-[linear-gradient(120deg,#01072a,#102070_60%,#e0a020)] px-5 py-4 text-white">
                     <h2 id="h-cust" class="text-sm font-semibold uppercase tracking-[0.14em] text-white/80">Ship to</h2>
                     <p class="mt-1 text-lg font-bold">{{ $order->customer_name }}</p>
                 </div>
@@ -118,7 +118,7 @@
                     <p class="flex items-center gap-2"><x-icon name="info" class="size-4 text-brand-700" /> <a href="tel:+91{{ $order->phone }}" class="font-semibold hover:text-brand-700">+91 {{ $order->phone }}</a></p>
                     <p class="flex items-center gap-2"><x-icon name="mail" class="size-4 text-brand-700" /> <a href="mailto:{{ $order->email }}" class="break-all font-semibold hover:text-brand-700">{{ $order->email }}</a></p>
                     @if ($order->tracking_number)
-                        <p class="rounded-xl bg-[#efe4ff] px-3 py-2"><strong>{{ $order->courier ?: 'Courier' }}</strong> · <span class="font-mono">{{ $order->tracking_number }}</span></p>
+                        <p class="rounded-xl bg-[#e3e8f5] px-3 py-2"><strong>{{ $order->courier ?: 'Courier' }}</strong> · <span class="font-mono">{{ $order->tracking_number }}</span></p>
                     @endif
                 </div>
             </section>
@@ -141,8 +141,8 @@
             </section>
 
             <section class="admin-card overflow-hidden" aria-labelledby="h-time">
-                <div class="admin-card-head rounded-t-2xl bg-[linear-gradient(90deg,#fff0f5,transparent)]">
-                    <h2 id="h-time" class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-brand-700 to-[#ff5c8a] text-white shadow-card"><x-icon name="clock" class="size-4" /></span>Timeline</h2>
+                <div class="admin-card-head rounded-t-2xl bg-[linear-gradient(90deg,#f3f5fb,transparent)]">
+                    <h2 id="h-time" class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-brand-700 to-[#e0a020] text-white shadow-card"><x-icon name="clock" class="size-4" /></span>Timeline</h2>
                 </div>
                 <ol class="space-y-3 p-5">
                     @foreach ($timeline as [$label, $icon, $at, $grad])

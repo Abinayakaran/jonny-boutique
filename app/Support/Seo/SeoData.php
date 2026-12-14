@@ -84,7 +84,7 @@ final class SeoData
 
     public function fullTitle(): string
     {
-        $site = Setting::get('site_name', 'Jonny Boutique');
+        $site = Setting::get('site_name', 'Style Journey');
 
         return Str::contains($this->title, $site) ? $this->title : "{$this->title} | {$site}";
     }

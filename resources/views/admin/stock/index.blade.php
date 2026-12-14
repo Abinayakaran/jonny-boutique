@@ -1,6 +1,6 @@
 @php
     $cards = [
-        'all' => ['Pieces in stock', number_format($summary['units']), 'layers', 'from-brand-700 to-[#ff5c8a]', 'ring-brand-700'],
+        'all' => ['Pieces in stock', number_format($summary['units']), 'layers', 'from-brand-700 to-[#e0a020]', 'ring-brand-700'],
         'low' => ['Sizes running low', $summary['low'], 'alert', 'from-[#f08a3c] to-[#ffc35a]', 'ring-[#f08a3c]'],
         'out' => ['Sizes sold out', $summary['out'], 'close', 'from-[#dc2626] to-[#f87171]', 'ring-[#dc2626]'],
         'online' => ['Selling on website', $summary['online'], 'bag', 'from-[#16a34a] to-[#4ade80]', 'ring-[#16a34a]'],
@@ -21,13 +21,13 @@
                 <span class="min-w-0"><span class="block text-[1.45rem] font-bold leading-none tabular-nums text-ink">{{ $count }}</span><span class="mt-1 block truncate text-[13px] font-medium {{ $on ? 'text-ink' : 'text-muted' }}">{{ $label }}</span></span>
             </a>
         @endforeach
-        <div class="col-span-2 flex items-center gap-3 rounded-2xl bg-[linear-gradient(120deg,#2a0614,#8f1747_60%,#ff5c8a)] p-4 text-white shadow-card xl:col-span-1">
+        <div class="col-span-2 flex items-center gap-3 rounded-2xl bg-[linear-gradient(120deg,#01072a,#102070_60%,#e0a020)] p-4 text-white shadow-card xl:col-span-1">
             <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-white/15"><x-icon name="tag" class="size-5" /></span>
             <span class="min-w-0"><span class="block text-[1.45rem] font-bold leading-none tabular-nums">₹{{ number_format($summary['value']) }}</span><span class="mt-1 block text-[13px] leading-tight text-white/80">Website stock value</span></span>
         </div>
     </nav>
 
-    <form method="GET" class="mb-5 flex flex-wrap items-center gap-2 rounded-2xl bg-[linear-gradient(120deg,#fff0f5,#fff4ea_50%,#f6eeff)] p-3 ring-1 ring-brand-100" role="search">
+    <form method="GET" class="mb-5 flex flex-wrap items-center gap-2 rounded-2xl bg-[linear-gradient(120deg,#f3f5fb,#fff4ea_50%,#eef1fa)] p-3 ring-1 ring-brand-100" role="search">
         @if ($filter !== 'all')<input type="hidden" name="show" value="{{ $filter }}">@endif
         <label class="sr-only" for="s-q">Search products</label>
         <div class="relative max-w-sm flex-1">
@@ -104,8 +104,8 @@
 
     @if ($recent->isNotEmpty())
         <section class="admin-card mt-2 overflow-hidden" aria-labelledby="h-recent">
-            <div class="admin-card-head rounded-t-2xl bg-[linear-gradient(90deg,#f6eeff,transparent)]">
-                <h2 id="h-recent" class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-[#5b2a9e] to-[#c3a1ff] text-white shadow-card"><x-icon name="clock" class="size-4" /></span>Latest stock changes</h2>
+            <div class="admin-card-head rounded-t-2xl bg-[linear-gradient(90deg,#eef1fa,transparent)]">
+                <h2 id="h-recent" class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-[#102070] to-[#3050b0] text-white shadow-card"><x-icon name="clock" class="size-4" /></span>Latest stock changes</h2>
                 <a href="{{ route('admin.stock.history') }}" class="text-sm font-semibold text-brand-700 hover:underline">See all</a>
             </div>
             @include('admin.stock.partials.movements', ['movements' => $recent])

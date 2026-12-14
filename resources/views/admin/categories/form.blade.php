@@ -6,7 +6,7 @@
         @csrf @if ($editing) @method('PUT') @endif
         <div class="space-y-6">
             <section class="admin-card">
-                <div class="admin-card-head rounded-t-2xl bg-[linear-gradient(90deg,#fff0f5,transparent)]"><h2 class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-brand-700 to-[#ff5c8a] text-white shadow-card"><x-icon name="folder" class="size-4" /></span>Category details</h2></div>
+                <div class="admin-card-head rounded-t-2xl bg-[linear-gradient(90deg,#f3f5fb,transparent)]"><h2 class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-brand-700 to-[#e0a020] text-white shadow-card"><x-icon name="folder" class="size-4" /></span>Category details</h2></div>
                 <div class="grid gap-4 p-5 sm:grid-cols-2">
                 <x-admin.field name="name" label="Name" :value="$category->name" required maxlength="120" />
                 <div>

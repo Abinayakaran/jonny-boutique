@@ -5,7 +5,7 @@
         <p class="mx-auto mt-2 max-w-md text-muted">The product may have been removed or the link may be wrong. Try searching instead.</p>
         <form action="{{ route('search') }}" method="get" class="mx-auto mt-6 flex max-w-md gap-2" role="search">
             <label for="nf-search" class="sr-only">Search</label>
-            <input id="nf-search" name="q" type="search" maxlength="100" placeholder="Search Jonny Boutique" class="h-11 flex-1 rounded-full border border-line bg-white px-5 focus:border-brand-500 focus:outline-none">
+            <input id="nf-search" name="q" type="search" maxlength="100" placeholder="Search Style Journey" class="h-11 flex-1 rounded-full border border-line bg-white px-5 focus:border-brand-500 focus:outline-none">
             <button class="btn-primary">Search</button>
         </form>
         <a href="{{ route('home') }}" class="mt-6 inline-block font-semibold text-brand-700 hover:underline">Back to the home page</a>

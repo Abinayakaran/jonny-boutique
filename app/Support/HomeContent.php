@@ -77,7 +77,7 @@ class HomeContent
             'popular_text' => ['textarea', 'Text', 'The styles shoppers open and compare most this month.', 200],
         ]],
         'footer' => ['Footer', 'The name beside the logo at the bottom of every page.', [
-            'footer_wordmark' => ['text', 'Footer name', 'Jonny Boutique', 30],
+            'footer_wordmark' => ['text', 'Footer name', 'Style Journey', 30],
         ]],
     ];
 

@@ -30,7 +30,7 @@
 
             {{-- Gallery --}}
             <section aria-label="Product images" class="lg:sticky lg:top-32 lg:self-start" x-data="gallery">
-                <div class="relative overflow-hidden rounded-[1.75rem] bg-[linear-gradient(135deg,#ff9dbb_0%,#ffc49a_50%,#c3a1ff_100%)] p-2.5 shadow-[0_30px_60px_-30px_rgb(77_15_39/0.5)] sm:p-3">
+                <div class="relative overflow-hidden rounded-[1.75rem] bg-[linear-gradient(135deg,#f0c040_0%,#ffc49a_50%,#3050b0_100%)] p-2.5 shadow-[0_30px_60px_-30px_rgb(1_7_42/0.5)] sm:p-3">
                     @forelse ($images as $i => $image)
                         <div x-show="isCurrent({{ $i }})" @if ($i > 0) x-cloak @endif>
                             <x-picture :image="$image" :width="800" :priority="$i === 0" sizes="(min-width:1024px) 40vw, 100vw" class="aspect-[4/5] w-full rounded-[1.3rem] object-cover" />
@@ -45,7 +45,7 @@
                         <x-icon name="heart" class="size-6" x-bind:class="iconClass" />
                     </button>
                     @if ($discount = $product->discountPercent())
-                        <span class="absolute left-6 top-6 rounded-full bg-gradient-to-r from-brand-700 via-[#ff5c8a] to-coral px-3.5 py-1.5 text-[13px] font-bold text-white shadow-lift">{{ $discount }}% OFF</span>
+                        <span class="absolute left-6 top-6 rounded-full bg-gradient-to-r from-brand-700 via-[#e0a020] to-coral px-3.5 py-1.5 text-[13px] font-bold text-white shadow-lift">{{ $discount }}% OFF</span>
                     @endif
                 </div>
 
@@ -93,7 +93,7 @@
                 @endif
 
                 <ul class="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
-                    @foreach ([['scale', 'Compare '.max(1, $offers->count()).' '.\Illuminate\Support\Str::plural('store', max(1, $offers->count())), 'bg-[#ffe1ea]', 'bg-brand-700'], ['ruler', $fitChart ? 'Free size check' : 'Size guide', 'bg-[#ffe9d6]', 'bg-[#f08a3c]'], ['shield', $sellsHere ? 'Secure Razorpay payment' : 'Pay on the marketplace', 'bg-[#efe4ff]', 'bg-lilac-deep']] as [$icon, $text, $tile, $dot])
+                    @foreach ([['scale', 'Compare '.max(1, $offers->count()).' '.\Illuminate\Support\Str::plural('store', max(1, $offers->count())), 'bg-[#ffe1ea]', 'bg-brand-700'], ['ruler', $fitChart ? 'Free size check' : 'Size guide', 'bg-[#fbf3dc]', 'bg-[#f08a3c]'], ['shield', $sellsHere ? 'Secure Razorpay payment' : 'Pay on the marketplace', 'bg-[#e3e8f5]', 'bg-lilac-deep']] as [$icon, $text, $tile, $dot])
                         <li class="flex flex-col items-center gap-2 rounded-2xl {{ $tile }} px-2 py-3 text-center text-[12px] font-semibold leading-snug text-ink sm:flex-row sm:px-3 sm:text-left">
                             <span class="grid size-9 shrink-0 place-items-center rounded-full {{ $dot }} text-white shadow-card"><x-icon :name="$icon" class="size-[18px]" /></span>
                             {{ $text }}
@@ -124,9 +124,9 @@
                 @if ($sizes->isNotEmpty())
                     {{-- Smart Fit: deliberately above size selection so it can't be missed --}}
                     @if ($fitChart)
-                        <div id="smart-fit" class="mt-6 scroll-mt-32 rounded-2xl bg-[linear-gradient(125deg,#fff0f5_0%,#ffeede_50%,#efe4ff_100%)] p-5 ring-1 ring-brand-100">
+                        <div id="smart-fit" class="mt-6 scroll-mt-32 rounded-2xl bg-[linear-gradient(125deg,#f3f5fb_0%,#ffeede_50%,#e3e8f5_100%)] p-5 ring-1 ring-brand-100">
                             <p class="text-[15px] font-semibold text-ink">Not sure about your size? <span class="script text-gradient text-[1.4em] font-normal">We’ll help</span></p>
-                            <button type="button" @click="openFit" class="btn mt-3 min-h-12 w-full gap-2 rounded-full bg-gradient-to-r from-brand-700 via-brand-500 to-coral text-[15px] font-semibold text-white shadow-[0_12px_26px_-10px_rgb(194_51_95/0.75)] hover:-translate-y-0.5 hover:brightness-110">
+                            <button type="button" @click="openFit" class="btn mt-3 min-h-12 w-full gap-2 rounded-full bg-gold-shine shine-sweep text-[15px] font-semibold text-brand-900 shadow-[0_12px_26px_-10px_rgb(160_96_0/0.6)] hover:-translate-y-0.5 hover:brightness-110">
                                 <x-icon name="ruler" class="size-5" /> Check My Size – Free
                             </button>
                             <p class="mt-2 text-center text-xs text-muted">No login required · Takes a few measurements · Stays on your device</p>
@@ -170,10 +170,10 @@
             {{-- Buy box: our own checkout (when sold here) and the marketplace price comparison --}}
             <aside aria-labelledby="compare-heading" class="space-y-5 lg:sticky lg:top-32 lg:self-start">
                 @if ($sellsHere)
-                    <form id="buy-here" method="POST" action="{{ route('cart.store') }}" class="scroll-mt-32 overflow-hidden rounded-2xl bg-white shadow-[0_24px_50px_-26px_rgb(77_15_39/0.55)] ring-2 ring-[#ffb36b]/70">
+                    <form id="buy-here" method="POST" action="{{ route('cart.store') }}" class="scroll-mt-32 overflow-hidden rounded-2xl bg-white shadow-[0_24px_50px_-26px_rgb(1_7_42/0.55)] ring-2 ring-[#f0c040]/70">
                         @csrf
                         <input type="hidden" name="variant_id" :value="variantId">
-                        <div class="relative overflow-hidden bg-[linear-gradient(120deg,#ff5c8a_0%,#ff8a6b_55%,#ffb36b_100%)] px-5 py-4 text-white">
+                        <div class="relative overflow-hidden bg-[linear-gradient(120deg,#e0a020_0%,#ff8a6b_55%,#f0c040_100%)] px-5 py-4 text-white">
                             <span class="pointer-events-none absolute -right-8 -top-10 size-28 rounded-full bg-white/15" aria-hidden="true"></span>
                             <p class="relative flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-white/90"><x-icon name="bag" class="size-4" /> Buy from {{ \App\Models\Setting::get('site_name') }}</p>
                             <div class="relative mt-1 flex flex-wrap items-baseline gap-x-2">
@@ -202,20 +202,20 @@
                                     </select>
                                     <button type="submit" :disabled="!canBuy" class="btn min-h-12 flex-1 gap-2 rounded-full border-2 border-brand-700 font-semibold text-brand-700 transition hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-50"><x-icon name="bag" class="size-5" /> Add to bag</button>
                                 </div>
-                                <button type="submit" name="buy_now" value="1" :disabled="!canBuy" class="btn min-h-12 w-full gap-2 rounded-full bg-gradient-to-r from-brand-700 via-brand-500 to-coral text-[15px] font-semibold text-white shadow-[0_12px_26px_-10px_rgb(194_51_95/0.75)] transition hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0">Buy now <x-icon name="arrow-right" class="size-5" /></button>
+                                <button type="submit" name="buy_now" value="1" :disabled="!canBuy" class="btn min-h-12 w-full gap-2 rounded-full bg-gold-shine shine-sweep text-[15px] font-semibold text-brand-900 shadow-[0_12px_26px_-10px_rgb(160_96_0/0.6)] transition hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0">Buy now <x-icon name="arrow-right" class="size-5" /></button>
                                 @error('variant_id')<p class="text-sm font-semibold text-deal" role="alert">{{ $message }}</p>@enderror
                             @endif
                             <ul class="grid grid-cols-3 gap-1.5 pt-1 text-center text-[11px] font-semibold leading-tight text-ink">
                                 <li class="rounded-xl bg-[#dcfce7] px-1 py-2"><x-icon name="shield" class="mx-auto mb-1 size-4 text-[#15803d]" />Secure payment</li>
                                 <li class="rounded-xl bg-[#dbeafe] px-1 py-2"><x-icon name="card" class="mx-auto mb-1 size-4 text-[#1d4ed8]" />UPI · Cards · Netbanking</li>
-                                <li class="rounded-xl bg-[#ffe9d6] px-1 py-2"><x-icon name="truck" class="mx-auto mb-1 size-4 text-[#c2410c]" />Shipped by us</li>
+                                <li class="rounded-xl bg-[#fbf3dc] px-1 py-2"><x-icon name="truck" class="mx-auto mb-1 size-4 text-[#c2410c]" />Shipped by us</li>
                             </ul>
                         </div>
                     </form>
                 @endif
 
-                <div class="overflow-hidden rounded-2xl bg-white shadow-[0_24px_50px_-26px_rgb(77_15_39/0.55)] ring-1 ring-brand-100">
-                    <div class="relative overflow-hidden bg-[linear-gradient(120deg,#2a0614_0%,#8f1747_55%,#ff5c8a_100%)] px-5 py-5 text-white">
+                <div class="overflow-hidden rounded-2xl bg-white shadow-[0_24px_50px_-26px_rgb(1_7_42/0.55)] ring-1 ring-brand-100">
+                    <div class="relative overflow-hidden bg-[linear-gradient(120deg,#01072a_0%,#102070_55%,#e0a020_100%)] px-5 py-5 text-white">
                         <span class="pointer-events-none absolute -right-10 -top-12 size-32 rounded-full bg-white/10" aria-hidden="true"></span>
                         <h2 id="compare-heading" class="relative text-[1.35rem] font-bold">{{ $sellsHere ? 'Or buy on a marketplace' : 'Compare & buy' }}</h2>
                         <p class="relative mt-1 text-[13px] text-white/80">Choose where to complete your purchase</p>
@@ -230,9 +230,9 @@
                                     $isBest = $best && $best->id === $offer->id && $offers->count() > 1;
                                     $m = $offer->marketplace;
                                 @endphp
-                                <li class="relative p-5 {{ $isBest ? 'bg-[linear-gradient(120deg,#fff4e0,#fff0f5)]' : '' }}">
+                                <li class="relative p-5 {{ $isBest ? 'bg-[linear-gradient(120deg,#fff4e0,#f3f5fb)]' : '' }}">
                                     @if ($isBest)
-                                        <span class="absolute right-5 top-5 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#ffd36b] to-[#ffb36b] px-2.5 py-1 text-[11px] font-bold text-brand-900 shadow-card"><x-icon name="sparkle" class="size-3" /> Best price</span>
+                                        <span class="absolute right-5 top-5 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#ffd36b] to-[#f0c040] px-2.5 py-1 text-[11px] font-bold text-brand-900 shadow-card"><x-icon name="sparkle" class="size-3" /> Best price</span>
                                     @endif
                                     <p class="flex h-8 items-center"><x-marketplace-logo :marketplace="$m" class="{{ ['amazon' => 'h-6', 'flipkart' => 'h-8', 'meesho' => 'h-7'][$m->value] }}" /></p>
                                     <div class="mt-1 flex flex-wrap items-baseline gap-x-2">
@@ -247,7 +247,7 @@
                                     @if ($offer->in_stock)
                                         <a href="{{ $offer->trackedUrl('product') }}" :href="hrefFor('{{ $m->value }}', '{{ $offer->trackedUrl('product') }}')"
                                            target="_blank" rel="nofollow noopener"
-                                           class="btn mt-3 w-full rounded-full shadow-card {{ $isBest ? 'bg-gradient-to-r from-brand-700 via-brand-500 to-coral text-white hover:brightness-110' : $m->buttonClasses() }}">
+                                           class="btn mt-3 w-full rounded-full shadow-card {{ $isBest ? 'bg-gold-shine shine-sweep text-brand-900 hover:brightness-110' : $m->buttonClasses() }}">
                                             Buy on {{ $m->label() }} <x-icon name="external" class="size-4" />
                                             <span class="sr-only">(opens in a new tab)</span>
                                         </a>
@@ -278,7 +278,7 @@
             {{-- Mobile: sticky size-check CTA --}}
             <div class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 p-3 shadow-lift backdrop-blur lg:hidden" style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom))">
                 <div class="flex gap-2">
-                    <button type="button" class="btn flex-1 gap-2 rounded-full bg-gradient-to-r from-brand-700 via-brand-500 to-coral font-semibold text-white" x-data="fitTrigger" @click="open"><x-icon name="ruler" class="size-4" /> Check My Size</button>
+                    <button type="button" class="btn flex-1 gap-2 rounded-full bg-gold-shine shine-sweep font-semibold text-brand-900" x-data="fitTrigger" @click="open"><x-icon name="ruler" class="size-4" /> Check My Size</button>
                     <a href="{{ $sellsHere ? '#buy-here' : '#compare-heading' }}" class="btn flex-1 rounded-full border-2 border-brand-700 font-semibold text-brand-700">{{ $sellsHere ? 'Buy now' : 'Compare prices' }}</a>
                 </div>
             </div>
@@ -287,14 +287,14 @@
             <div class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 p-3 shadow-lift backdrop-blur lg:hidden" style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom))">
                 <div class="flex items-center gap-3">
                     <x-price :amount="$product->price" class="text-xl font-bold text-brand-700" />
-                    <a href="#buy-here" class="btn flex-1 gap-2 rounded-full bg-gradient-to-r from-brand-700 via-brand-500 to-coral font-semibold text-white"><x-icon name="bag" class="size-4" /> Buy now</a>
+                    <a href="#buy-here" class="btn flex-1 gap-2 rounded-full bg-gold-shine shine-sweep font-semibold text-brand-900"><x-icon name="bag" class="size-4" /> Buy now</a>
                 </div>
             </div>
             <div class="h-16 lg:hidden" aria-hidden="true"></div>
         @endif
 
         @if ($related->isNotEmpty())
-            <div class="mt-14 rounded-[2rem] bg-[linear-gradient(120deg,#fff0f5,#fff4ea_50%,#f6eeff)] px-4 py-8 sm:px-8">
+            <div class="mt-14 rounded-[2rem] bg-[linear-gradient(120deg,#f3f5fb,#fff4ea_50%,#eef1fa)] px-4 py-8 sm:px-8">
                 <x-product-row title="More {{ $product->category->name }} you may like" :products="$related" :href="$product->category->url()" link-label="Shop all {{ $product->category->name }}" />
             </div>
         @endif

@@ -17,7 +17,6 @@ use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\SecurityController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SizeChartController;
-use App\Http\Controllers\Admin\SubscriberController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Middleware\EnsureAdminAccess;
 use Illuminate\Support\Facades\Route;
@@ -96,9 +95,6 @@ Route::middleware(['web', 'auth', EnsureAdminAccess::class])
         Route::middleware('can:settings.manage')->group(function () {
             Route::get('/settings', [SettingController::class, 'edit'])->name('settings');
             Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
-            Route::get('/subscribers', [SubscriberController::class, 'index'])->name('subscribers.index');
-            Route::get('/subscribers/export', [SubscriberController::class, 'export'])->middleware('throttle:10,1')->name('subscribers.export');
-            Route::delete('/subscribers/{subscriber}', [SubscriberController::class, 'destroy'])->name('subscribers.destroy');
         });
 
         Route::middleware('can:users.manage')->group(function () {

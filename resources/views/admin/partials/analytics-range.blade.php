@@ -1,5 +1,5 @@
 {{-- Date range + granularity picker shared by analytics pages. Expects $report, $preset, $action. --}}
-<form method="GET" action="{{ $action }}" x-data="rangeForm" data-preset="{{ $preset }}" class="flex flex-wrap items-end gap-3 rounded-2xl bg-[linear-gradient(120deg,#fff0f5,#fff4ea_50%,#f6eeff)] p-4 ring-1 ring-brand-100">
+<form method="GET" action="{{ $action }}" x-data="rangeForm" data-preset="{{ $preset }}" class="flex flex-wrap items-end gap-3 rounded-2xl bg-[linear-gradient(120deg,#f3f5fb,#fff4ea_50%,#eef1fa)] p-4 ring-1 ring-brand-100">
     <div>
         <label for="r-preset" class="admin-label text-xs">Period</label>
         <select id="r-preset" name="preset" x-model="preset" class="admin-input w-44 bg-white">

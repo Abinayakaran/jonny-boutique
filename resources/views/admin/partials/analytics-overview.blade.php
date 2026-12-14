@@ -9,8 +9,8 @@
 
 <section class="mt-6 grid gap-6 xl:grid-cols-2">
     <div class="admin-card">
-        <div class="admin-card-head rounded-t-2xl bg-[linear-gradient(90deg,#fff0f5,transparent)]">
-            <h2 class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-brand-700 to-[#ff5c8a] text-white shadow-card"><x-icon name="chart" class="size-4" /></span>Views vs redirections <span class="font-normal text-muted">per {{ $granLabel }}</span></h2>
+        <div class="admin-card-head rounded-t-2xl bg-[linear-gradient(90deg,#f3f5fb,transparent)]">
+            <h2 class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-brand-700 to-[#e0a020] text-white shadow-card"><x-icon name="chart" class="size-4" /></span>Views vs redirections <span class="font-normal text-muted">per {{ $granLabel }}</span></h2>
         </div>
         <div class="h-72 p-4">
             <x-admin.chart-data :id="$prefix.'-series'" :data="[
@@ -38,8 +38,8 @@
 </section>
 
 <section class="admin-card mt-6">
-    <div class="admin-card-head rounded-t-2xl bg-[linear-gradient(90deg,#f6eeff,transparent)]">
-        <h2 class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#5b2a9e] to-[#c3a1ff] text-white shadow-card"><x-icon name="scale" class="size-4" /></span>Marketplace comparison</h2>
+    <div class="admin-card-head rounded-t-2xl bg-[linear-gradient(90deg,#eef1fa,transparent)]">
+        <h2 class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#102070] to-[#3050b0] text-white shadow-card"><x-icon name="scale" class="size-4" /></span>Marketplace comparison</h2>
         <span class="text-xs text-muted">Change is against the previous {{ $report->days() }} days</span>
     </div>
     <div class="overflow-x-auto">
@@ -73,7 +73,7 @@
     @foreach ([
         'Redirections by device' => [collect($devices)->mapWithKeys(fn ($v, $k) => [Str::ucfirst($k) => $v])->all(), 'Clicks by the shopper\'s device type.', 'dashboard', 'from-[#2563eb] to-[#60a5fa]', 'bg-[linear-gradient(90deg,#eef4ff,transparent)]', 'from-[#2563eb] to-[#60c3ff]'],
         'Where clicks happen' => [collect($sources)->mapWithKeys(fn ($v, $k) => [['product' => 'Product page', 'card' => 'Product card', 'home' => 'Home page', 'category' => 'Category page', 'search' => 'Search results', 'related' => 'Related products', 'other' => 'Unknown'][$k] ?? Str::headline($k) => $v])->all(), 'The page the redirect button was on.', 'click', 'from-[#ea580c] to-[#ffc35a]', 'bg-[linear-gradient(90deg,#fff4ea,transparent)]', 'from-[#ea580c] to-[#ffc35a]'],
-        'Traffic sources' => [$referrers, 'Referrer of product page views.', 'link', 'from-[#5b2a9e] to-[#c3a1ff]', 'bg-[linear-gradient(90deg,#f6eeff,transparent)]', 'from-[#5b2a9e] to-[#e0457b]'],
+        'Traffic sources' => [$referrers, 'Referrer of product page views.', 'link', 'from-[#102070] to-[#3050b0]', 'bg-[linear-gradient(90deg,#eef1fa,transparent)]', 'from-[#102070] to-[#e0457b]'],
     ] as $heading => [$rows, $note, $icon, $grad, $tint, $bar])
         <div class="admin-card">
             <div class="admin-card-head rounded-t-2xl {{ $tint }}"><h2 class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br {{ $grad }} text-white shadow-card"><x-icon :name="$icon" class="size-4" /></span>{{ $heading }}</h2></div>

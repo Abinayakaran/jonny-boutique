@@ -41,7 +41,7 @@ class AnalyticsController extends Controller
         return response()->streamDownload(function () use ($rows, $report, $product) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF"); // UTF-8 BOM so Excel shows ₹ and names correctly
-            fputcsv($out, ['Jonny Boutique analytics', $report->from->toDateString().' to '.$report->to->toDateString(), $product ? "Product #{$product}" : 'All products']);
+            fputcsv($out, ['Style Journey analytics', $report->from->toDateString().' to '.$report->to->toDateString(), $product ? "Product #{$product}" : 'All products']);
             fputcsv($out, ['Redirections are clicks to a marketplace, not completed purchases. Bot traffic excluded.']);
             fputcsv($out, []);
             fputcsv($out, ['Period', 'Product views', 'Redirections', 'Amazon', 'Flipkart', 'Meesho', 'Click-through rate %']);

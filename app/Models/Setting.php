@@ -19,10 +19,10 @@ class Setting extends Model
     public const CACHE_KEY = 'settings.all';
 
     public const DEFAULTS = [
-        'site_name' => 'Jonny Boutique',
-        'home_meta_title' => 'Jonny Boutique – Kurtas, Dresses, Tops & Shirts Online',
+        'site_name' => 'Style Journey',
+        'home_meta_title' => 'Style Journey – Kurtas, Dresses, Tops & Shirts Online',
         'site_tagline' => 'Everyday elegance. Compare & buy on your favourite marketplace.',
-        'default_meta_description' => 'Jonny Boutique – kurtas, tops, dresses and shirts. Compare prices on Amazon, Flipkart and Meesho and buy where it suits you.',
+        'default_meta_description' => 'Style Journey – kurtas, tops, dresses and shirts. Compare prices on Amazon, Flipkart and Meesho and buy where it suits you.',
         'contact_email' => '',
         'contact_phone' => '',
         'business_address' => '',

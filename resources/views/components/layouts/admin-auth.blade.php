@@ -5,8 +5,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#931c45">
-    <title>{{ $title }} · Jonny Boutique Admin</title>
+    <meta name="theme-color" content="#102070">
+    <title>{{ $title }} · Style Journey Admin</title>
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     @vite(['resources/css/app.css', 'resources/js/admin.js'])
 </head>
@@ -18,9 +18,9 @@
     <main class="relative w-full max-w-md animate-fade-up">
         <div class="mb-6 text-center">
             <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5 text-ink">
-                <x-icon name="hanger" class="size-9" />
+                <img src="{{ asset('images/logo-128.png') }}" alt="" width="48" height="48" class="size-12 shrink-0 rounded-full">
                 <span class="text-left leading-none">
-                    <span class="block text-[1.4rem] font-bold">Jonny <span class="text-brand-700">Boutique</span></span>
+                    <span class="block text-[1.4rem] font-bold">Style <span class="text-gold-shine">Journey</span></span>
                     <span class="script mt-0.5 block text-[18px] text-gold">Admin studio</span>
                 </span>
             </a>

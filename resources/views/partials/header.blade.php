@@ -2,11 +2,11 @@
     $notes = collect(\App\Support\HomeContent::announcements())->take(3)->values();
     $noteIcons = ['scale', 'ruler', 'shield'];
     $navLink = fn (bool $on) => $on
-        ? 'rounded-full bg-brand-700 px-5 py-2 text-white shadow-[0_8px_18px_-10px_rgb(147_28_69/0.8)]'
+        ? 'rounded-full bg-brand-700 px-5 py-2 text-white shadow-[0_8px_18px_-10px_rgb(16_32_112/0.8)]'
         : 'rounded-full px-4 py-2 text-ink hover:text-brand-700';
 @endphp
 @if ($notes->isNotEmpty())
-    <div class="bg-brand-900 text-white" role="region" aria-label="Store highlights">
+    <div class="bg-navy-velvet border-b-2 gold-hairline text-white" role="region" aria-label="Store highlights">
         <ul class="container-page flex items-center justify-center gap-10 py-2.5 text-[12.5px]">
             @foreach ($notes as $i => $note)
                 <li class="items-center gap-2 {{ $i === 0 ? 'flex' : 'hidden md:flex' }}"><x-icon :name="$noteIcons[$i]" class="size-4 text-gold-light" /> {{ $note }}</li>
@@ -18,10 +18,10 @@
 <header class="z-40 border-b border-line bg-white/95 backdrop-blur-md md:sticky md:top-0" x-data="toggle" data-lock="true">
     <div class="container-page flex h-[76px] items-center gap-6">
         <a href="{{ route('home') }}" class="group flex shrink-0 items-center gap-2.5" aria-label="{{ $settings['site_name'] }} home">
-            <x-icon name="hanger" class="size-9 text-ink transition group-hover:text-brand-700" />
+            <img src="{{ asset('images/logo-128.png') }}" alt="" width="56" height="56" class="size-14 gold-glow transition group-hover:scale-105 shrink-0 rounded-full">
             <span class="leading-none">
-                <span class="block text-[1.35rem] font-bold tracking-tight text-ink">Jonny <span class="text-brand-700">Boutique</span></span>
-                <span class="script mt-0.5 block text-[15px] text-brand-700">Compare · Choose · Wear</span>
+                <span class="block text-[1.35rem] font-bold tracking-tight text-ink">Style <span class="text-gold-shine">Journey</span></span>
+                <span class="script mt-0.5 block text-[15px] text-gold">Your Style. Your Journey.</span>
             </span>
         </a>
 
@@ -32,7 +32,7 @@
                 <a href="{{ $navCategories->first()?->url() ?? route('search') }}" class="inline-flex items-center gap-1 transition {{ $navLink(request()->routeIs('category.*')) }}">Shop <x-icon name="chevron-down" class="size-4 transition group-hover/shop:rotate-180" /></a>
                 {{-- Mega menu: full width under the header, a photo tile for every category and an offer card --}}
                 <div class="invisible absolute inset-x-0 top-full z-50 translate-y-2 opacity-0 transition duration-200 group-hover/shop:visible group-hover/shop:translate-y-0 group-hover/shop:opacity-100 group-focus-within/shop:visible group-focus-within/shop:translate-y-0 group-focus-within/shop:opacity-100">
-                    <div class="border-y border-line bg-white shadow-[0_30px_50px_-30px_rgb(77_15_39/0.35)]">
+                    <div class="border-y border-line bg-white shadow-[0_30px_50px_-30px_rgb(1_7_42/0.35)]">
                         <div class="container-page grid gap-8 py-8 xl:grid-cols-[1fr_19rem]">
                             <div class="grid gap-8 {{ $navCategories->count() > 1 ? 'md:grid-cols-2' : '' }}">
                                 @foreach ($navCategories as $cat)
@@ -61,7 +61,7 @@
                                     </div>
                                 @endforeach
                             </div>
-                            <div class="relative hidden overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#4d0f27_0%,#931c45_55%,#ff5c8a_100%)] p-6 text-white xl:block">
+                            <div class="relative hidden overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#4d0f27_0%,#102070_55%,#e0a020_100%)] p-6 text-white xl:block">
                                 <span class="pointer-events-none absolute -right-10 -top-10 size-36 rounded-full bg-white/10" aria-hidden="true"></span>
                                 <p class="inline-flex items-center gap-1.5 rounded-full bg-[#ffd36b] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-900"><x-icon name="sparkle" class="size-3" /> Today’s offers</p>
                                 @if ($navExtras['deal'] > 0)
@@ -99,7 +99,7 @@
                           class="relative rounded-2xl border border-line bg-white p-3 shadow-lift"
                           x-data="searchBox" data-endpoint="{{ route('search.suggest') }}" data-initial="{{ request()->routeIs('search') ? request('q') : '' }}"
                           @click.outside="close" @keydown.escape="close">
-                        <label for="site-search" class="sr-only">Search Jonny Boutique</label>
+                        <label for="site-search" class="sr-only">Search Style Journey</label>
                         <div class="flex h-12 items-center rounded-full border border-line bg-white pl-5 pr-1 focus-within:border-brand-500">
                             <input id="site-search" name="q" type="search" autocomplete="off" maxlength="100"
                                    placeholder="Search kurtas, dresses, shirts…"

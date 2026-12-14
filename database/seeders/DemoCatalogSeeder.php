@@ -29,12 +29,12 @@ class DemoCatalogSeeder extends Seeder
 
         $women = Category::create([
             'name' => 'Women', 'sort_order' => 1,
-            'description' => "Discover Jonny Boutique's women's collection – breathable cotton kurtas, easy everyday tops, flowing midi dresses and coordinated kurta sets. Every piece is designed in-house and listed on Amazon, Flipkart and Meesho, so you can compare prices and buy from the marketplace you trust.",
+            'description' => "Discover Style Journey's women's collection – breathable cotton kurtas, easy everyday tops, flowing midi dresses and coordinated kurta sets. Every piece is designed in-house and listed on Amazon, Flipkart and Meesho, so you can compare prices and buy from the marketplace you trust.",
             'meta_title' => "Women's Ethnic & Western Wear – Kurtas, Dresses, Tops",
         ]);
         $men = Category::create([
             'name' => 'Men', 'sort_order' => 2,
-            'description' => "Men's shirts and kurtas from Jonny Boutique in breathable linen and cotton. Compare prices across Amazon, Flipkart and Meesho and choose where to buy.",
+            'description' => "Men's shirts and kurtas from Style Journey in breathable linen and cotton. Compare prices across Amazon, Flipkart and Meesho and choose where to buy.",
             'meta_title' => "Men's Shirts & Kurtas – Linen and Cotton",
         ]);
 
@@ -120,7 +120,7 @@ class DemoCatalogSeeder extends Seeder
                     );
                 }
 
-                $query = urlencode("Jonny Boutique {$baseName} {$colour}");
+                $query = urlencode("Style Journey {$baseName} {$colour}");
                 $base = $mrp * [0.55, 0.62, 0.7][$n % 3];
                 $offers = [
                     Marketplace::Amazon->value => ['url' => "https://www.amazon.in/s?k={$query}", 'price' => round($base + 40, -1) - 1],
@@ -153,9 +153,9 @@ class DemoCatalogSeeder extends Seeder
         ]);
 
         foreach ([
-            ['About Us', '<p>Jonny Boutique designs comfortable, everyday clothing for women and men. Our products are sold on Amazon, Flipkart and Meesho – this website helps you compare prices and choose where to buy.</p>'],
+            ['About Us', '<p>Style Journey designs comfortable, everyday clothing for women and men. Our products are sold on Amazon, Flipkart and Meesho – this website helps you compare prices and choose where to buy.</p>'],
             ['How Buying Works', '<p>Every product page shows the price on each marketplace where it is listed. Tap <strong>Buy on Amazon</strong>, <strong>Buy on Flipkart</strong> or <strong>Buy on Meesho</strong> and you will be taken to our listing on that marketplace to complete your purchase.</p><p>Payment, delivery, returns and refunds are handled by the marketplace you buy from, under its own policies.</p>'],
-            ['Privacy Policy', '<p>This website does not take payments or ask for your address. We record anonymous statistics – which products are viewed and which marketplace links are clicked – using a daily-changing anonymous code, never your IP address or personal details.</p><p>Your wishlist is stored only in your own browser.</p><p>When you follow a link to a marketplace, that marketplace’s privacy policy applies.</p>'],
+            ['Privacy Policy', '<p>Style Journey collects information such as your name, email, phone number, address, order details, device information and website activity to fulfil orders, provide support, prevent fraud and meet legal obligations.</p><p>Necessary information may be shared with payment, delivery, hosting and technology partners or authorities where legally required. We do not sell personal information. Payments are processed by Razorpay; we do not directly store full card numbers, CVVs or UPI PINs.</p><p>We use reasonable security safeguards and retain data only as needed or legally required. Customers may request access, correction, erasure, consent withdrawal, nomination and grievance resolution, as applicable under Indian data protection law. Marketing consent may be withdrawn at any time. Purchases are intended for adults; applicable parental consent rules are followed for children’s data.</p><p>Privacy requests: <a href="mailto:janakiramanchand2000@gmail.com">janakiramanchand2000@gmail.com</a> | Phone / WhatsApp: <a href="tel:+919597220346">+91 95972 20346</a>. This policy may be updated when our practices or legal requirements change.</p>'],
             ['Terms of Use', '<p>Prices and availability shown on this website are provided for comparison and may change on the marketplace at any time. The price, size, colour and stock shown on the marketplace at checkout apply.</p>'],
             ['Contact Us', '<p>Questions about a product? Write to us using the contact details in the footer. For questions about an order, please contact the marketplace you purchased from.</p>'],
         ] as [$title, $body]) {

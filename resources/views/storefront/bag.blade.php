@@ -14,11 +14,11 @@
             @error('bag')<p class="mt-4 rounded-2xl bg-[#fee2e2] px-4 py-3 text-sm font-semibold text-[#b91c1c]" role="alert">{{ $message }}</p>@enderror
 
             @if ($lines->isEmpty())
-                <div class="mt-8 rounded-[2rem] bg-[linear-gradient(120deg,#fff0f5,#fff4ea_50%,#f6eeff)] px-6 py-14 text-center">
+                <div class="mt-8 rounded-[2rem] bg-[linear-gradient(120deg,#f3f5fb,#fff4ea_50%,#eef1fa)] px-6 py-14 text-center">
                     <span class="mx-auto grid size-16 place-items-center rounded-full bg-gradient-to-br from-brand-700 to-coral text-white shadow-lift"><x-icon name="bag" class="size-8" /></span>
                     <p class="mt-5 text-xl font-semibold text-ink">Your bag is empty</p>
                     <p class="mt-1 text-muted">Look for the “Buy from {{ \App\Models\Setting::get('site_name') }}” box on a product to add it here.</p>
-                    <a href="{{ route('home') }}" class="btn mt-6 rounded-full bg-gradient-to-r from-brand-700 via-brand-500 to-coral px-7 font-semibold text-white shadow-card hover:brightness-110">Start shopping <x-icon name="arrow-right" class="size-4" /></a>
+                    <a href="{{ route('home') }}" class="btn mt-6 rounded-full bg-gold-shine shine-sweep px-7 font-semibold text-brand-900 shadow-card hover:brightness-110">Start shopping <x-icon name="arrow-right" class="size-4" /></a>
                 </div>
             @else
                 <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-8">

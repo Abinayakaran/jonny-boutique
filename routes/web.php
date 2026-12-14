@@ -5,7 +5,6 @@ use App\Http\Controllers\Storefront\CategoryController;
 use App\Http\Controllers\Storefront\CheckoutController;
 use App\Http\Controllers\Storefront\HomeController;
 use App\Http\Controllers\Storefront\MarketplaceRedirectController;
-use App\Http\Controllers\Storefront\NewsletterController;
 use App\Http\Controllers\Storefront\OrderController;
 use App\Http\Controllers\Storefront\RazorpayWebhookController;
 use App\Http\Controllers\Storefront\PageController;
@@ -34,7 +33,6 @@ Route::get('/product/{slug}', [ProductController::class, 'show'])->where('slug',
 Route::get('/page/{slug}', [PageController::class, 'show'])->where('slug', $slug)->name('page.show');
 Route::get('/search', [SearchController::class, 'index'])->name('search');
 Route::get('/wishlist', WishlistController::class)->name('wishlist');
-Route::post('/newsletter', [NewsletterController::class, 'store'])->middleware('throttle:5,1')->name('newsletter.subscribe');
 Route::get('/api/search-suggest', [SearchController::class, 'suggest'])->middleware('throttle:60,1')->name('search.suggest');
 
 Route::get('/go/{listing}', MarketplaceRedirectController::class)

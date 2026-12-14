@@ -3,9 +3,9 @@
     $ids = $categories->pluck('id');
     $roots = $categories->filter(fn ($c) => ! $c->parent_id || ! $ids->contains($c->parent_id))->values();
     $themes = [
-        ['from-brand-700 via-[#e0457b] to-coral', 'bg-[#fff0f5]', 'text-brand-700'],
+        ['from-brand-700 via-[#e0457b] to-coral', 'bg-[#f3f5fb]', 'text-brand-700'],
         ['from-[#2563eb] via-[#3b82f6] to-[#60c3ff]', 'bg-[#eef4ff]', 'text-[#1d4ed8]'],
-        ['from-[#5b2a9e] via-[#8e5bd0] to-[#e0457b]', 'bg-[#f6eeff]', 'text-lilac-deep'],
+        ['from-[#102070] via-[#8e5bd0] to-[#e0457b]', 'bg-[#eef1fa]', 'text-lilac-deep'],
         ['from-[#ea580c] via-[#ff8a3d] to-[#ffc35a]', 'bg-[#fff4ea]', 'text-[#c2410c]'],
         ['from-[#15803d] via-[#22c55e] to-[#86efac]', 'bg-[#effdf4]', 'text-[#15803d]'],
     ];
@@ -28,8 +28,8 @@
         {{-- Summary --}}
         <div class="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
             @foreach ([
-                ['Top-level', $roots->count(), 'folder', 'from-brand-700 to-[#ff5c8a]'],
-                ['Sub-categories', $categories->count() - $roots->count(), 'hanger', 'from-[#5b2a9e] to-[#c3a1ff]'],
+                ['Top-level', $roots->count(), 'folder', 'from-brand-700 to-[#e0a020]'],
+                ['Sub-categories', $categories->count() - $roots->count(), 'hanger', 'from-[#102070] to-[#3050b0]'],
                 ['In the menu', $categories->where('show_in_menu', true)->where('is_active', true)->count(), 'menu', 'from-[#2563eb] to-[#60a5fa]'],
                 ['Products filed', $categories->sum('products_count'), 'box', 'from-[#ea580c] to-[#ffc35a]'],
             ] as [$label, $n, $icon, $grad])

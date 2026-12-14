@@ -105,6 +105,6 @@ class Category extends Model
     public function seoDescription(): string
     {
         return $this->meta_description
-            ?: \Illuminate\Support\Str::limit(strip_tags((string) $this->description) ?: "Shop {$this->name} by Jonny Boutique. Compare prices on Amazon, Flipkart and Meesho and buy where it suits you.", 160);
+            ?: \Illuminate\Support\Str::limit(strip_tags((string) $this->description) ?: "Shop {$this->name} by Style Journey. Compare prices on Amazon, Flipkart and Meesho and buy where it suits you.", 160);
     }
 }

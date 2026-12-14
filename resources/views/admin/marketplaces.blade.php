@@ -8,7 +8,7 @@
     ];
     $logoSize = ['amazon' => 'h-4', 'flipkart' => 'h-6', 'meesho' => 'h-6'];
     $chips = [
-        '' => ['All links', 'link', 'from-brand-700 to-[#ff5c8a]'],
+        '' => ['All links', 'link', 'from-brand-700 to-[#e0a020]'],
         'unverified' => ['Not verified', 'alert', 'from-[#f59e0b] to-[#fcd34d]'],
         'stale' => ["Price older than {$staleDays} days", 'clock', 'from-[#ea580c] to-[#ffc35a]'],
         'out_of_stock' => ['Out of stock', 'box', 'from-[#dc2626] to-[#fb7185]'],
@@ -49,7 +49,7 @@
     </section>
 
     {{-- Quick filters --}}
-    <nav class="my-6 flex flex-wrap items-center gap-2 rounded-2xl bg-[linear-gradient(120deg,#fff0f5,#fff4ea_50%,#f6eeff)] p-3 ring-1 ring-brand-100" aria-label="Filter links">
+    <nav class="my-6 flex flex-wrap items-center gap-2 rounded-2xl bg-[linear-gradient(120deg,#f3f5fb,#fff4ea_50%,#eef1fa)] p-3 ring-1 ring-brand-100" aria-label="Filter links">
         @foreach ($chips as $k => [$l, $icon, $grad])
             @php $on = ($filters['filter'] ?? '') === $k; @endphp
             <a href="{{ route('admin.marketplaces', array_filter(['marketplace' => $filters['marketplace'] ?? null, 'filter' => $k ?: null])) }}" @if ($on) aria-current="true" @endif

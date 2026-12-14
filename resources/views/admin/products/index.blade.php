@@ -2,13 +2,13 @@
     $status = $filters['status'] ?? null;
     // Status cards: label, count, icon, card colours, active ring.
     $tabs = [
-        '' => ['All products', $counts->all_count, 'box', 'from-brand-700 to-[#ff5c8a]', 'ring-brand-700'],
+        '' => ['All products', $counts->all_count, 'box', 'from-brand-700 to-[#e0a020]', 'ring-brand-700'],
         'active' => ['Live', $counts->active, 'eye', 'from-[#16a34a] to-[#4ade80]', 'ring-[#16a34a]'],
         'draft' => ['Drafts', $counts->draft, 'edit', 'from-[#f08a3c] to-[#ffc35a]', 'ring-[#f08a3c]'],
-        'archived' => ['Archived', $counts->archived, 'folder', 'from-[#5b2a9e] to-[#c3a1ff]', 'ring-lilac-deep'],
+        'archived' => ['Archived', $counts->archived, 'folder', 'from-[#102070] to-[#3050b0]', 'ring-lilac-deep'],
         'trashed' => ['Trash', $counts->trashed, 'trash', 'from-[#64748b] to-[#a3b1c2]', 'ring-[#64748b]'],
     ];
-    $statusPill = ['active' => ['Live', 'bg-[#dcfce7] text-[#15803d]', 'bg-[#22c55e]'], 'draft' => ['Draft', 'bg-[#fff1e0] text-[#c2410c]', 'bg-[#f08a3c]'], 'archived' => ['Archived', 'bg-[#efe4ff] text-lilac-deep', 'bg-lilac-deep']];
+    $statusPill = ['active' => ['Live', 'bg-[#dcfce7] text-[#15803d]', 'bg-[#22c55e]'], 'draft' => ['Draft', 'bg-[#fff1e0] text-[#c2410c]', 'bg-[#f08a3c]'], 'archived' => ['Archived', 'bg-[#e3e8f5] text-lilac-deep', 'bg-lilac-deep']];
     $issues = ['no_offers' => 'Active products with no marketplace link', 'no_images' => 'Active products without photos', 'out_of_stock' => 'Active products out of stock everywhere', 'thin' => 'Products with thin descriptions'];
 @endphp
 <x-layouts.admin title="Products" heading="Products" subheading="Everything shoppers can browse. Prices and stock come from each product's marketplace links.">
@@ -37,7 +37,7 @@
         </div>
     @endif
 
-    <form method="GET" class="mb-5 flex flex-wrap items-center gap-2 rounded-2xl bg-[linear-gradient(120deg,#fff0f5,#fff4ea_50%,#f6eeff)] p-3 ring-1 ring-brand-100" x-data="autoSubmit" role="search">
+    <form method="GET" class="mb-5 flex flex-wrap items-center gap-2 rounded-2xl bg-[linear-gradient(120deg,#f3f5fb,#fff4ea_50%,#eef1fa)] p-3 ring-1 ring-brand-100" x-data="autoSubmit" role="search">
         @if ($status)<input type="hidden" name="status" value="{{ $status }}">@endif
         @if (! empty($filters['issue']))<input type="hidden" name="issue" value="{{ $filters['issue'] }}">@endif
         <label class="sr-only" for="p-q">Search products</label>
@@ -61,7 +61,7 @@
 
     <form method="POST" action="{{ route('admin.products.bulk') }}" class="admin-card" x-data="bulk">
         @csrf
-        <div class="flex flex-wrap items-center gap-2 border-b border-line bg-[linear-gradient(120deg,#4d0f27,#931c45_60%,#ff5c8a)] px-4 py-2.5 text-white" x-show="any" x-cloak>
+        <div class="flex flex-wrap items-center gap-2 border-b border-line bg-[linear-gradient(120deg,#4d0f27,#102070_60%,#e0a020)] px-4 py-2.5 text-white" x-show="any" x-cloak>
             <span class="text-sm font-semibold"><span x-text="count"></span> selected</span>
             <label class="sr-only" for="bulk-action">Bulk action</label>
             <select id="bulk-action" name="action" class="admin-input h-9 w-auto text-ink" required>
@@ -126,7 +126,7 @@
                                     @else
                                         @php [$sl, $sc, $sd] = $statusPill[$p->status]; @endphp
                                         <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold {{ $sc }}"><span class="size-1.5 rounded-full {{ $sd }}"></span>{{ $sl }}</span>
-                                        @if ($p->is_featured)<span class="ml-1 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#ffd36b] to-[#ffb36b] px-2.5 py-1 text-xs font-semibold text-brand-900"><x-icon name="sparkle" class="size-3" />Featured</span>@endif
+                                        @if ($p->is_featured)<span class="ml-1 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#ffd36b] to-[#f0c040] px-2.5 py-1 text-xs font-semibold text-brand-900"><x-icon name="sparkle" class="size-3" />Featured</span>@endif
                                     @endif
                                 </td>
                                 <td class="min-w-[15.5rem]">
@@ -150,7 +150,7 @@
                                     @unless ($p->trashed())
                                         <div class="flex justify-end gap-1">
                                             @if ($p->isVisible())<a href="{{ $p->url() }}" target="_blank" rel="noopener" class="grid size-8 place-items-center rounded-full bg-[#e0f2fe] text-[#0369a1] transition hover:scale-110" title="View on store" aria-label="View {{ $p->name }} on store"><x-icon name="external" class="size-4" /></a>@endif
-                                            @can('analytics.view')<a href="{{ route('admin.analytics.product', $p) }}" class="grid size-8 place-items-center rounded-full bg-[#efe4ff] text-lilac-deep transition hover:scale-110" title="Analytics" aria-label="Analytics for {{ $p->name }}"><x-icon name="chart" class="size-4" /></a>@endcan
+                                            @can('analytics.view')<a href="{{ route('admin.analytics.product', $p) }}" class="grid size-8 place-items-center rounded-full bg-[#e3e8f5] text-lilac-deep transition hover:scale-110" title="Analytics" aria-label="Analytics for {{ $p->name }}"><x-icon name="chart" class="size-4" /></a>@endcan
                                             <a href="{{ route('admin.products.edit', $p) }}" class="grid size-8 place-items-center rounded-full bg-brand-50 text-brand-700 transition hover:scale-110" title="Edit" aria-label="Edit {{ $p->name }}"><x-icon name="edit" class="size-4" /></a>
                                         </div>
                                     @endunless

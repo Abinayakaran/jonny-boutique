@@ -44,7 +44,7 @@
     @php
         $tints = ['text-[#ffb3c8]', 'text-apricot', 'text-lilac'];
     @endphp
-    <section class="relative overflow-hidden bg-[linear-gradient(120deg,#2a0614_0%,#5a0e30_42%,#8f1747_75%,#b3245a_100%)] text-white" aria-label="Highlights" data-theme="dark">
+    <section class="relative overflow-hidden bg-[linear-gradient(120deg,#01072a_0%,#5a0e30_42%,#102070_75%,#b3245a_100%)] text-white" aria-label="Highlights" data-theme="dark">
         {{-- Bright colour glows on the deep wine ground --}}
         <div class="pointer-events-none absolute inset-0" aria-hidden="true">
             <span class="absolute -left-40 -top-40 size-[32rem] rounded-full bg-[#7c3aed]/35 blur-3xl"></span>
@@ -58,7 +58,7 @@
 
         <div class="container-page relative grid items-center gap-8 py-10 sm:py-12 lg:min-h-[min(34rem,calc(100svh-7.5rem))] lg:grid-cols-2 lg:gap-6 lg:py-6">
             <div class="relative z-10 max-w-xl">
-                <p class="enter inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 py-1.5 pl-1.5 pr-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#ffd0de] backdrop-blur" style="--i:0">
+                <p class="enter inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 py-1.5 pl-1.5 pr-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#f3e3b5] backdrop-blur" style="--i:0">
                     <span class="grid size-6 place-items-center rounded-full bg-gradient-to-br from-[#ffd36b] to-coral text-brand-900"><x-icon name="sparkle" class="size-3.5" /></span>
                     {{ $lead?->eyebrow ?: 'Latest trends' }}
                 </p>
@@ -67,7 +67,7 @@
                 </h1>
                 <p class="enter mt-5 max-w-md text-[16px] leading-[1.75] text-white/75" style="--i:2">{{ $lead?->subtitle ?: $settings['site_tagline'] }}</p>
                 <div class="enter mt-8 flex flex-wrap items-center gap-x-7 gap-y-4" style="--i:3">
-                    <a href="{{ $lead?->cta_url ?: route('search', ['sort' => 'newest']) }}" class="btn min-h-12 gap-2 rounded-full bg-gradient-to-r from-[#ff5c8a] via-coral to-[#ffb36b] px-8 font-semibold text-brand-900 shadow-[0_14px_36px_-10px_rgb(255_92_138/0.75)] transition hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0">
+                    <a href="{{ $lead?->cta_url ?: route('search', ['sort' => 'newest']) }}" class="btn min-h-12 gap-2 rounded-full bg-gradient-to-r from-[#e0a020] via-coral to-[#f0c040] px-8 font-semibold text-brand-900 shadow-[0_14px_36px_-10px_rgb(224_160_32/0.75)] transition hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0">
                         {{ $lead?->cta_label ?: 'Shop now' }} <x-icon name="arrow-right" class="size-4" />
                     </a>
                     @if (H::on('how_show'))<a href="#how-it-works" class="link-draw text-sm font-medium text-white/90">How buying works</a>@endif
@@ -93,7 +93,7 @@
             @if ($heroImage)
                 <div class="enter relative mx-auto h-[24rem] w-full max-w-[34rem] sm:h-[29rem] lg:h-[31rem]" style="--i:2" data-hero="{{ $heroCutout ? 'cutout' : 'framed' }}">
                     {{-- Vivid gradient circle, a dashed ring, leaves and floating accents --}}
-                    <span class="absolute bottom-[4%] left-1/2 size-[20rem] -translate-x-1/2 rounded-full bg-[conic-gradient(from_200deg,#ff5c8a,#ffb36b,#ffd36b,#b57bff,#ff5c8a)] shadow-[0_0_90px_-10px_rgb(255_92_138/0.7),inset_0_0_70px_rgb(255_255_255/0.35)] sm:size-[25rem] lg:size-[27rem]" aria-hidden="true"></span>
+                    <span class="absolute bottom-[4%] left-1/2 size-[20rem] -translate-x-1/2 rounded-full bg-[conic-gradient(from_200deg,#e0a020,#f0c040,#ffd36b,#b57bff,#e0a020)] shadow-[0_0_90px_-10px_rgb(224_160_32/0.7),inset_0_0_70px_rgb(255_255_255/0.35)] sm:size-[25rem] lg:size-[27rem]" aria-hidden="true"></span>
                     <span class="absolute bottom-[1%] left-1/2 size-[22.5rem] -translate-x-1/2 rounded-full border-2 border-dashed border-white/25 sm:size-[28rem] lg:size-[30rem]" aria-hidden="true"></span>
                     <x-leaf-sprig class="absolute left-[3%] top-[10%] h-36 w-24 -rotate-[30deg] text-[#ff8fb1]/70 sm:left-[6%] sm:h-48 sm:w-32" />
                     <x-leaf-sprig class="absolute bottom-[6%] right-[4%] h-32 w-20 rotate-[28deg] scale-x-[-1] text-lilac/60 sm:h-40 sm:w-24" />
@@ -105,7 +105,7 @@
                     @if ($heroCutout)
                         <div class="absolute inset-x-0 bottom-0 top-[1%] flex justify-center">
                             <x-picture :image="$heroImage" :width="800" sizes="(min-width:1024px) 24rem, 18rem" :priority="true" :alt="$heroAlt ?: ''"
-                                       class="relative h-full w-auto max-w-none object-contain object-bottom drop-shadow-[0_24px_30px_rgb(20_2_10/0.45)]" />
+                                       class="relative h-full w-auto max-w-none object-contain object-bottom drop-shadow-[0_24px_30px_rgb(5_10_30/0.45)]" />
                         </div>
                     @else
                         <div class="group absolute bottom-0 left-1/2 h-[92%] w-[16.5rem] -translate-x-1/2 overflow-hidden rounded-t-full border-[6px] border-white/90 bg-sand-dark shadow-lift sm:w-[21rem] lg:w-[23rem]">
@@ -115,7 +115,7 @@
 
                     @if ($maxDeal)
                         {{-- Turning discount sticker: the real best discount in the catalogue --}}
-                        <a href="{{ H::on('deals_show') ? '#deals-heading' : route('search', ['sort' => 'price_asc']) }}" class="absolute right-0 top-[30%] grid size-24 place-items-center rounded-full bg-gradient-to-br from-[#ffe27a] via-[#ffb36b] to-coral text-brand-900 shadow-[0_16px_40px_-12px_rgb(255_179_107/0.8)] transition hover:scale-105 sm:right-2 sm:size-28" aria-label="Deals up to {{ $maxDeal }}% off">
+                        <a href="{{ H::on('deals_show') ? '#deals-heading' : route('search', ['sort' => 'price_asc']) }}" class="absolute right-0 top-[30%] grid size-24 place-items-center rounded-full bg-gradient-to-br from-[#ffe27a] via-[#f0c040] to-coral text-brand-900 shadow-[0_16px_40px_-12px_rgb(240_192_64/0.8)] transition hover:scale-105 sm:right-2 sm:size-28" aria-label="Deals up to {{ $maxDeal }}% off">
                             <svg viewBox="0 0 100 100" class="spin-slow absolute inset-1.5 size-[calc(100%-0.75rem)]" aria-hidden="true">
                                 <defs><path id="sticker-ring" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs>
                                 <text font-size="9" font-weight="600" fill="currentColor"><textPath href="#sticker-ring" textLength="232" lengthAdjust="spacing">COMPARE • SAVE • COMPARE • SAVE •</textPath></text>
@@ -155,9 +155,9 @@
         @php
             // Each tile gets its own colour, so the row reads like a box of sweets.
             $tileColours = [
-                ['from-[#ffd6e2] to-[#ff9dbb]', 'bg-[#ff5c8a]'],
+                ['from-[#ffd6e2] to-[#f0c040]', 'bg-[#e0a020]'],
                 ['from-[#ffe4cc] to-[#ffb37d]', 'bg-[#f08a3c]'],
-                ['from-[#eadcff] to-[#c3a1ff]', 'bg-[#8e5bd0]'],
+                ['from-[#eadcff] to-[#3050b0]', 'bg-[#8e5bd0]'],
                 ['from-[#d3f5e4] to-[#86dbb3]', 'bg-[#25a36b]'],
                 ['from-[#d7ebff] to-[#97c6ff]', 'bg-[#3b82f6]'],
                 ['from-[#fff1bf] to-[#ffd45e]', 'bg-[#d39a00]'],
@@ -178,7 +178,7 @@
                     @foreach ($tiles as $tile)
                         @php $img = $tileImages[$tile->id] ?? null; $count = $tileCounts[$tile->id] ?? 0; [$grad, $dot] = $tileColours[$loop->index % count($tileColours)]; @endphp
                         <li>
-                            <a href="{{ $tile->url() }}" class="group block rounded-[1.75rem] bg-gradient-to-br {{ $grad }} p-2.5 shadow-[0_14px_30px_-18px_rgb(77_15_39/0.45)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_40px_-18px_rgb(77_15_39/0.55)]">
+                            <a href="{{ $tile->url() }}" class="group block rounded-[1.75rem] bg-gradient-to-br {{ $grad }} p-2.5 shadow-[0_14px_30px_-18px_rgb(1_7_42/0.45)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_40px_-18px_rgb(1_7_42/0.55)]">
                                 <span class="relative block overflow-hidden rounded-[1.3rem] ring-4 ring-white/70">
                                     @if ($img)
                                         <x-picture :image="$img" :width="400" sizes="(min-width:1024px) 14vw, 45vw" alt="" class="aspect-[4/5] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.05]" />
@@ -236,9 +236,9 @@
     @if (! empty($budgets))
         @php
             $coupons = [
-                ['bg-[linear-gradient(135deg,#4d0f27_0%,#931c45_55%,#ff5c8a_100%)] text-white', 'bg-[#ffd36b] text-brand-900', 'text-[#ffd0de]', 'bg-white text-brand-800'],
+                ['bg-[linear-gradient(135deg,#4d0f27_0%,#102070_55%,#e0a020_100%)] text-white', 'bg-[#ffd36b] text-brand-900', 'text-[#f3e3b5]', 'bg-white text-brand-800'],
                 ['bg-[linear-gradient(135deg,#ff6a3d_0%,#ff8f5a_50%,#ffc35a_100%)] text-white', 'bg-white text-[#c2410c]', 'text-white/85', 'bg-brand-900 text-white'],
-                ['bg-[linear-gradient(135deg,#5b2a9e_0%,#8e5bd0_50%,#e0457b_100%)] text-white', 'bg-[#ffd36b] text-[#3b1470]', 'text-[#eadcff]', 'bg-white text-[#5b2a9e]'],
+                ['bg-[linear-gradient(135deg,#102070_0%,#8e5bd0_50%,#e0457b_100%)] text-white', 'bg-[#ffd36b] text-[#3b1470]', 'text-[#eadcff]', 'bg-white text-[#102070]'],
             ];
         @endphp
         <section class="container-page pb-16 md:pb-24 {{ $edits->isEmpty() ? 'pt-16 md:pt-24' : '' }}" aria-labelledby="budget-heading">
@@ -250,7 +250,7 @@
             <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
                 @foreach ($budgets as $max => $b)
                     @php [$bg, $badge, $soft, $btn] = $coupons[$loop->index % 3]; @endphp
-                    <a href="{{ route('search', ['max' => $max]) }}" class="group relative flex flex-col overflow-hidden rounded-[1.75rem] {{ $bg }} shadow-[0_22px_44px_-22px_rgb(77_15_39/0.6)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_30px_50px_-22px_rgb(77_15_39/0.7)]">
+                    <a href="{{ route('search', ['max' => $max]) }}" class="group relative flex flex-col overflow-hidden rounded-[1.75rem] {{ $bg }} shadow-[0_22px_44px_-22px_rgb(1_7_42/0.6)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_30px_50px_-22px_rgb(1_7_42/0.7)]">
                         <span class="pointer-events-none absolute -right-14 -top-14 size-48 rounded-full bg-white/10" aria-hidden="true"></span>
                         <span class="pointer-events-none absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.09)_1px,transparent_1px)] [background-size:18px_18px]" aria-hidden="true"></span>
 
@@ -338,13 +338,13 @@
     @if (H::on('how_show'))
         @php
             $steps = [
-                1 => ['search', 'from-brand-700 to-[#ff5c8a]', 'text-brand-700', 'bg-[#ffe1ea]'],
-                2 => ['scale', 'from-[#ff6a3d] to-[#ffc35a]', 'text-[#c2410c]', 'bg-[#ffe9d6]'],
-                3 => ['store', 'from-[#5b2a9e] to-[#c3a1ff]', 'text-lilac-deep', 'bg-[#efe4ff]'],
+                1 => ['search', 'from-brand-700 to-[#e0a020]', 'text-brand-700', 'bg-[#ffe1ea]'],
+                2 => ['scale', 'from-[#ff6a3d] to-[#ffc35a]', 'text-[#c2410c]', 'bg-[#fbf3dc]'],
+                3 => ['store', 'from-[#102070] to-[#3050b0]', 'text-lilac-deep', 'bg-[#e3e8f5]'],
             ];
         @endphp
-        <section id="how-it-works" class="reveal relative overflow-hidden bg-[linear-gradient(120deg,#fff0f5_0%,#fff4ea_50%,#f3ecff_100%)] py-16 md:py-24" aria-labelledby="how-heading">
-            <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(rgb(147_28_69/0.07)_1px,transparent_1px)] [background-size:22px_22px]" aria-hidden="true"></div>
+        <section id="how-it-works" class="reveal relative overflow-hidden bg-[linear-gradient(120deg,#f3f5fb_0%,#fff4ea_50%,#f3ecff_100%)] py-16 md:py-24" aria-labelledby="how-heading">
+            <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(rgb(16_32_112/0.07)_1px,transparent_1px)] [background-size:22px_22px]" aria-hidden="true"></div>
             <div class="container-page relative">
                 <div class="text-center">
                     <p class="inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-700 shadow-card"><x-icon name="sparkle" class="size-3.5" /> {{ H::get('how_eyebrow') }}</p>
@@ -356,7 +356,7 @@
                     <span class="absolute left-[16.6%] right-[16.6%] top-10 hidden border-t-[3px] border-dashed border-brand-500/30 md:block" aria-hidden="true"></span>
                     @foreach ($steps as $n => [$icon, $grad, $tint, $chip])
                         <li class="step-pop relative flex flex-col items-center text-center" style="--i:{{ $n - 1 }}">
-                            <span class="relative grid size-20 place-items-center rounded-full bg-gradient-to-br {{ $grad }} text-white shadow-[0_18px_34px_-14px_rgb(77_15_39/0.6)] ring-8 ring-white" aria-hidden="true">
+                            <span class="relative grid size-20 place-items-center rounded-full bg-gradient-to-br {{ $grad }} text-white shadow-[0_18px_34px_-14px_rgb(1_7_42/0.6)] ring-8 ring-white" aria-hidden="true">
                                 <x-icon :name="$icon" class="size-8" />
                                 <span class="absolute -right-1 -top-1 grid size-8 place-items-center rounded-full bg-white text-[13px] font-bold shadow-card {{ $tint }}">{{ $n }}</span>
                             </span>
@@ -387,7 +387,7 @@
                 </ol>
 
                 <div class="mt-12 text-center">
-                    <a href="{{ route('search', ['sort' => 'newest']) }}" class="btn min-h-12 gap-2 rounded-full bg-gradient-to-r from-brand-700 via-brand-500 to-coral px-8 font-semibold text-white shadow-[0_14px_30px_-12px_rgb(194_51_95/0.8)] transition hover:-translate-y-0.5 hover:brightness-110">Start browsing <x-icon name="arrow-right" class="size-4" /></a>
+                    <a href="{{ route('search', ['sort' => 'newest']) }}" class="btn min-h-12 gap-2 rounded-full bg-gold-shine shine-sweep px-8 font-semibold text-brand-900 shadow-[0_14px_30px_-12px_rgb(160_96_0/0.6)] transition hover:-translate-y-0.5 hover:brightness-110">Start browsing <x-icon name="arrow-right" class="size-4" /></a>
                 </div>
             </div>
         </section>
@@ -425,7 +425,7 @@
             $fitSteps = [['ruler', 'Add your measurements', 'bg-[#ffe1ea] text-brand-700'], ['scale', 'We match the garment’s own chart', 'bg-apricot/70 text-[#b4532a]'], ['check', 'Get your size, with a fit note', 'bg-lilac text-lilac-deep']];
         @endphp
         <section class="container-page pb-16 md:pb-24" aria-labelledby="fit-heading">
-            <div class="relative grid items-center gap-10 overflow-hidden rounded-[2rem] bg-[linear-gradient(125deg,#fff0f5_0%,#ffeede_50%,#efe4ff_100%)] p-6 sm:p-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:p-14">
+            <div class="relative grid items-center gap-10 overflow-hidden rounded-[2rem] bg-[linear-gradient(125deg,#f3f5fb_0%,#ffeede_50%,#e3e8f5_100%)] p-6 sm:p-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:p-14">
                 <span class="pointer-events-none absolute -left-20 -top-24 size-72 rounded-full bg-gold-light/40 blur-3xl" aria-hidden="true"></span>
                 <span class="pointer-events-none absolute -bottom-24 right-10 size-80 rounded-full bg-lilac/70 blur-3xl" aria-hidden="true"></span>
 
@@ -444,7 +444,7 @@
                             </li>
                         @endforeach
                     </ol>
-                    <a href="{{ $fitPick->url() }}#fit" class="btn mt-8 min-h-12 gap-2 rounded-full bg-gradient-to-r from-brand-700 via-brand-500 to-coral px-7 font-semibold text-white shadow-[0_14px_30px_-12px_rgb(194_51_95/0.8)] transition hover:-translate-y-0.5 hover:brightness-110">Try it on {{ $fitPick->name }} <x-icon name="arrow-right" class="size-4" /></a>
+                    <a href="{{ $fitPick->url() }}#fit" class="btn mt-8 min-h-12 gap-2 rounded-full bg-gold-shine shine-sweep px-7 font-semibold text-brand-900 shadow-[0_14px_30px_-12px_rgb(160_96_0/0.6)] transition hover:-translate-y-0.5 hover:brightness-110">Try it on {{ $fitPick->name }} <x-icon name="arrow-right" class="size-4" /></a>
                 </div>
 
                 @if ($fitImage)
@@ -454,7 +454,7 @@
                 @else
                     {{-- A size check result, the way the Smart Fit panel shows it --}}
                     <div class="relative" aria-hidden="true">
-                        <div class="relative rounded-3xl bg-white p-5 shadow-[0_30px_60px_-30px_rgb(77_15_39/0.45)] sm:p-7">
+                        <div class="relative rounded-3xl bg-white p-5 shadow-[0_30px_60px_-30px_rgb(1_7_42/0.45)] sm:p-7">
                             <div class="flex items-center gap-4">
                                 @if ($fitPick->primaryImage)
                                     <x-picture :image="$fitPick->primaryImage" :width="400" sizes="4rem" alt="" class="size-16 shrink-0 rounded-2xl object-cover" />
@@ -475,7 +475,7 @@
                             </ol>
 
                             <dl class="mt-6 space-y-3.5 text-[13px]">
-                                @foreach ([['Chest', '38 in', 'w-[72%]', 'from-[#ff5c8a] to-coral'], ['Waist', '32 in', 'w-[58%]', 'from-[#ffb36b] to-[#ffd36b]'], ['Hip', '40 in', 'w-[80%]', 'from-lilac-deep to-[#c3a1ff]']] as [$label, $value, $w, $g])
+                                @foreach ([['Chest', '38 in', 'w-[72%]', 'from-[#e0a020] to-coral'], ['Waist', '32 in', 'w-[58%]', 'from-[#f0c040] to-[#ffd36b]'], ['Hip', '40 in', 'w-[80%]', 'from-lilac-deep to-[#3050b0]']] as [$label, $value, $w, $g])
                                     <div>
                                         <div class="flex justify-between"><dt class="text-muted">{{ $label }}</dt><dd class="font-semibold text-ink">{{ $value }}</dd></div>
                                         <div class="mt-1.5 h-2 rounded-full bg-brand-50"><div class="h-2 rounded-full bg-gradient-to-r {{ $g }} {{ $w }}"></div></div>

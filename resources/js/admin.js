@@ -205,7 +205,7 @@ Alpine.data('bulk', () => ({
 Alpine.data('swatch', () => ({
     value: '',
     init() {
-        this.value = this.$el.dataset.value || '#931c45';
+        this.value = this.$el.dataset.value || '#102070';
     },
 }));
 

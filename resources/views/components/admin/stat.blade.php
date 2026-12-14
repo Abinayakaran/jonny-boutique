@@ -3,14 +3,14 @@
     // Each metric gets its own colour; the tone follows the icon unless one is given.
     $tone ??= ['eye' => 'pink', 'users' => 'blue', 'click' => 'orange', 'trend-up' => 'purple'][$icon] ?? 'pink';
     $bg = [
-        'pink' => 'bg-[linear-gradient(135deg,#931c45_0%,#e0457b_60%,#ff7f7a_100%)]',
+        'pink' => 'bg-[linear-gradient(135deg,#102070_0%,#e0457b_60%,#ff7f7a_100%)]',
         'blue' => 'bg-[linear-gradient(135deg,#1d4ed8_0%,#3b82f6_60%,#60c3ff_100%)]',
         'orange' => 'bg-[linear-gradient(135deg,#ea580c_0%,#ff8a3d_55%,#ffc35a_100%)]',
-        'purple' => 'bg-[linear-gradient(135deg,#5b2a9e_0%,#8e5bd0_60%,#e0457b_100%)]',
+        'purple' => 'bg-[linear-gradient(135deg,#102070_0%,#8e5bd0_60%,#e0457b_100%)]',
         'green' => 'bg-[linear-gradient(135deg,#15803d_0%,#22c55e_60%,#86efac_100%)]',
     ][$tone];
 @endphp
-<div {{ $attributes->merge(['class' => "relative overflow-hidden rounded-2xl p-4 text-white shadow-[0_18px_36px_-20px_rgb(77_15_39/0.6)] transition hover:-translate-y-0.5 sm:p-5 {$bg}"]) }}>
+<div {{ $attributes->merge(['class' => "relative overflow-hidden rounded-2xl p-4 text-white shadow-[0_18px_36px_-20px_rgb(1_7_42/0.6)] transition hover:-translate-y-0.5 sm:p-5 {$bg}"]) }}>
     <span class="pointer-events-none absolute -right-8 -top-10 size-32 rounded-full bg-white/15" aria-hidden="true"></span>
     <span class="pointer-events-none absolute -bottom-12 right-10 size-24 rounded-full bg-white/10" aria-hidden="true"></span>
     <div class="relative flex items-start justify-between gap-3">

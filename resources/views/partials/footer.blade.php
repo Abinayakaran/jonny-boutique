@@ -1,58 +1,20 @@
 @php
     $socials = collect(['social_instagram' => ['instagram', 'Instagram'], 'social_facebook' => ['facebook', 'Facebook'], 'social_youtube' => ['youtube', 'YouTube']])
         ->filter(fn ($v, $key) => filled($settings[$key] ?? null));
-    // Error pages render without the session middleware, so the error bag may be missing.
-    $newsletterError = isset($errors) ? $errors->getBag('newsletter')->first('email') : null;
+    // Policy pages (title has "Policy" or "Terms") get their own column, in reading order; the rest stay under Customer care.
+    $policyOrder = ['terms-of-use', 'privacy-policy', 'cookie-policy', 'payment-security-policy', 'shipping-delivery-policy', 'return-exchange-policy', 'refund-policy', 'cancellation-policy', 'grievance-redressal'];
+    [$policyPages, $carePages] = $footerPages->partition(fn ($p) => in_array($p->slug, $policyOrder, true) || preg_match('/\b(polic(y|ies)|terms)\b/i', $p->title));
+    $policyPages = $policyPages->sortBy(fn ($p) => array_search($p->slug, $policyOrder, true) === false ? 99 : array_search($p->slug, $policyOrder, true))->values();
 @endphp
 
-{{-- Newsletter --}}
-<section id="newsletter" class="bg-blushbg" aria-labelledby="newsletter-heading">
-    <div class="container-page grid items-center gap-6 py-8 lg:grid-cols-[1fr_auto_auto] lg:gap-10">
-        <div class="flex items-center gap-4">
-            <span class="grid size-12 shrink-0 place-items-center rounded-full bg-white text-brand-700 shadow-card"><x-icon name="mail" class="size-6" /></span>
-            <div>
-                <h2 id="newsletter-heading" class="text-lg font-semibold text-ink">Subscribe to our newsletter</h2>
-                <p class="text-sm text-muted">New arrivals and price drops, about twice a month. Unsubscribe any time.</p>
-            </div>
-        </div>
-
-        <form method="post" action="{{ route('newsletter.subscribe') }}" class="w-full lg:w-[28rem]" novalidate>
-            @csrf
-            <input type="hidden" name="source" value="footer">
-            {{-- Honeypot: hidden from people, filled by bots --}}
-            <div class="absolute -left-[9999px]" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-            <label for="newsletter-email" class="sr-only">Email address</label>
-            <div class="flex h-12 items-center rounded-full border border-white bg-white pl-5 pr-1 shadow-card focus-within:border-brand-500">
-                <input id="newsletter-email" name="email" type="email" required maxlength="190" autocomplete="email" value="{{ $newsletterError ? old('email') : '' }}"
-                       placeholder="Enter your email address"
-                       class="min-w-0 flex-1 border-0 bg-transparent text-sm text-ink placeholder:text-muted focus:outline-none"
-                       @if ($newsletterError) aria-invalid="true" aria-describedby="newsletter-msg" @endif>
-                <button type="submit" class="h-10 rounded-full bg-brand-700 px-6 text-sm font-medium text-white transition hover:bg-brand-800 active:scale-[0.98]">Subscribe</button>
-            </div>
-            <p id="newsletter-msg" class="mt-2 min-h-5 pl-5 text-sm" role="status">
-                @if (session('newsletter'))<span class="text-brand-800">{{ session('newsletter') }}</span>@endif
-                @if ($newsletterError)<span class="text-deal">{{ $newsletterError }}</span>@endif
-            </p>
-        </form>
-
-        @if ($socials->isNotEmpty())
-            <ul class="flex items-center gap-2.5" aria-label="Follow us">
-                @foreach ($socials as $key => [$icon, $label])
-                    <li><a href="{{ $settings[$key] }}" rel="noopener me" target="_blank" class="grid size-10 place-items-center rounded-full bg-white text-ink shadow-card transition hover:-translate-y-0.5 hover:text-brand-700" aria-label="{{ $label }}"><x-icon :name="$icon" class="size-5" /></a></li>
-                @endforeach
-            </ul>
-        @endif
-    </div>
-</section>
-
-<footer class="bg-charcoal text-white/75">
-    <div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
+<footer class="bg-navy-velvet border-t-2 gold-hairline text-white/75">
+    <div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.9fr_1fr_1.25fr_1.2fr]">
         <div>
             <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5 text-white">
-                <x-icon name="hanger" class="size-9" />
+                <img src="{{ asset('images/logo-128.png') }}" alt="" width="64" height="64" class="size-16 gold-glow shrink-0 rounded-full">
                 <span class="leading-none">
-                    <span class="block text-[1.3rem] font-bold">{{ \App\Support\HomeContent::get('footer_wordmark') ?: $settings['site_name'] }}</span>
-                    <span class="script mt-0.5 block text-[15px] text-gold-light">Compare · Choose · Wear</span>
+                    <span class="block text-[1.3rem] font-bold text-gold-shine">{{ \App\Support\HomeContent::get('footer_wordmark') ?: $settings['site_name'] }}</span>
+                    <span class="script mt-0.5 block text-[15px] text-gold-light">Your Style. Your Journey.</span>
                 </span>
             </a>
             <p class="mt-5 max-w-xs text-sm leading-6">{{ $settings['site_tagline'] }} We list every style on Amazon, Flipkart and Meesho, so you can buy wherever the price is best.</p>
@@ -73,7 +35,16 @@
         <nav aria-label="Customer care">
             <h2 class="mb-4 text-[15px] font-semibold text-white">Customer care</h2>
             <ul class="space-y-2.5 text-sm">
-                @foreach ($footerPages as $page)
+                @foreach ($carePages as $page)
+                    <li><a href="{{ $page->url() }}" class="transition hover:text-white">{{ $page->title }}</a></li>
+                @endforeach
+            </ul>
+        </nav>
+
+        <nav aria-label="Policies">
+            <h2 class="mb-4 text-[15px] font-semibold text-white">Policies</h2>
+            <ul class="space-y-2.5 text-sm">
+                @foreach ($policyPages as $page)
                     <li><a href="{{ $page->url() }}" class="transition hover:text-white">{{ $page->title }}</a></li>
                 @endforeach
             </ul>
@@ -88,7 +59,6 @@
                 @if ($settings['contact_phone'])
                     <li><a href="tel:{{ preg_replace('/[^0-9+]/', '', $settings['contact_phone']) }}" class="transition hover:text-white">{{ $settings['contact_phone'] }}</a></li>
                 @endif
-                <li><a href="#newsletter" class="transition hover:text-white">Join the newsletter</a></li>
             </ul>
             @if ($socials->isNotEmpty())
                 <ul class="mt-5 flex gap-2.5" aria-label="Social media">
