@@ -3,6 +3,7 @@
 use App\Http\Controllers\Storefront\CartController;
 use App\Http\Controllers\Storefront\CategoryController;
 use App\Http\Controllers\Storefront\CheckoutController;
+use App\Http\Controllers\Storefront\ContactController;
 use App\Http\Controllers\Storefront\HomeController;
 use App\Http\Controllers\Storefront\MarketplaceRedirectController;
 use App\Http\Controllers\Storefront\OrderController;
@@ -54,6 +55,9 @@ Route::post('/checkout/verify', [CheckoutController::class, 'verify'])->middlewa
 Route::get('/order/{number}', [OrderController::class, 'show'])->where('number', 'JB-[0-9]{4}-[A-Z0-9]{6}')->middleware(['signed', 'throttle:60,1'])->name('order.show');
 // Server-to-server from Razorpay (signature-checked, exempt from CSRF in bootstrap/app.php).
 Route::post('/webhooks/razorpay', RazorpayWebhookController::class)->middleware('throttle:120,1')->name('webhooks.razorpay');
+
+// Contact Us page enquiry form (emails the shop's contact address).
+Route::post('/contact', [ContactController::class, 'send'])->middleware('throttle:5,1')->name('contact.send');
 
 Route::get('/robots.txt', RobotsController::class)->name('robots');
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap.index');
