@@ -63,8 +63,12 @@ jobs:
             echo "ssh-keyscan attempt $i failed, retrying..."; sleep 5
           done
           cat /tmp/hostkeys >> ~/.ssh/known_hosts || true
-          printf 'Host %s\n  User %s\n  Port %s\n  IdentityFile ~/.ssh/deploy_key\n  IdentitiesOnly yes\n  StrictHostKeyChecking accept-new\n  ServerAliveInterval 30\n' "$SSH_HOST" "$SSH_USER" "$SSH_PORT" > ~/.ssh/config
-          ssh "$SSH_HOST" 'echo "SSH OK as $(whoami)"; php -v | head -1'
+          printf 'Host %s\n  User %s\n  Port %s\n  IdentityFile ~/.ssh/deploy_key\n  IdentitiesOnly yes\n  StrictHostKeyChecking accept-new\n  ServerAliveInterval 30\n  ConnectTimeout 25\n  ConnectionAttempts 3\n' "$SSH_HOST" "$SSH_USER" "$SSH_PORT" > ~/.ssh/config
+          for i in 1 2 3 4 5 6; do
+            ssh "$SSH_HOST" 'echo "SSH OK as $(whoami)"; php -v | head -1' && break
+            if [ "$i" = 6 ]; then echo "::error::Cannot connect to the server over SSH. Check that SSH is enabled in the GoDaddy hosting settings."; exit 1; fi
+            echo "SSH attempt $i failed, waiting 20s..."; sleep 20
+          done
 
       - name: Prepare folders on the server
         run: |
