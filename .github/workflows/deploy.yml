@@ -47,11 +47,24 @@ jobs:
           npm run build
 
       - name: Set up SSH key
+        env:
+          SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
         run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          if [ -z "$SSH_KEY" ]; then echo "::error::SSH_PRIVATE_KEY secret is empty or missing"; exit 1; fi
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts
+          if ! ssh-keygen -y -f ~/.ssh/deploy_key > /dev/null; then
+            echo "::error::SSH_PRIVATE_KEY is not a valid private key. Paste the whole file including the BEGIN and END lines."
+            exit 1
+          fi
+          for i in 1 2 3 4 5; do
+            ssh-keyscan -T 15 -p "$SSH_PORT" "$SSH_HOST" > /tmp/hostkeys 2>/dev/null && [ -s /tmp/hostkeys ] && break
+            echo "ssh-keyscan attempt $i failed, retrying..."; sleep 5
+          done
+          cat /tmp/hostkeys >> ~/.ssh/known_hosts || true
+          printf 'Host %s\n  User %s\n  Port %s\n  IdentityFile ~/.ssh/deploy_key\n  IdentitiesOnly yes\n  StrictHostKeyChecking accept-new\n  ServerAliveInterval 30\n' "$SSH_HOST" "$SSH_USER" "$SSH_PORT" > ~/.ssh/config
+          ssh "$SSH_HOST" 'echo "SSH OK as $(whoami)"; php -v | head -1'
 
       - name: Prepare folders on the server
         run: |
