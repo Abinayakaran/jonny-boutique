@@ -6,6 +6,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      seed:
+        description: "Load the demo catalogue, photos, size charts and policy pages (same as local migrate --seed). Replaces demo products."
+        type: boolean
+        default: false
 
 concurrency:
   group: production-deploy
@@ -119,6 +124,14 @@ jobs:
             fi
             $PHP_BIN artisan package:discover --ansi
             $PHP_BIN artisan migrate --force
+            if [ '${{ inputs.seed }}' = 'true' ]; then
+              echo 'Seeding demo data (takes a couple of minutes: it renders images)...'
+              $PHP_BIN artisan config:clear
+              # --env=local: the demo seeders refuse to run in production
+              $PHP_BIN artisan db:seed --force --env=local
+              $PHP_BIN artisan db:seed --class=PolicyPagesSeeder --force --env=local
+              $PHP_BIN artisan cache:clear
+            fi
             ln -sfn '$APP_DIR'/storage/app/public '$PUBLIC_DIR'/storage
             $PHP_BIN artisan optimize:clear
             # no route:cache: cached routes break the home page when the site lives in a subfolder (/test/)
