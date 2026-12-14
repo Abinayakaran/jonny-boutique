@@ -15,13 +15,15 @@
     </div>
 @endif
 
-<header class="z-40 border-b border-line bg-white/95 backdrop-blur-md md:sticky md:top-0" x-data="toggle" data-lock="true">
-    <div class="container-page flex h-[76px] items-center gap-6">
-        <a href="{{ route('home') }}" class="group flex shrink-0 items-center gap-2.5" aria-label="{{ $settings['site_name'] }} home">
-            <img src="{{ asset('images/logo-128.png') }}" alt="" width="56" height="56" class="size-14 gold-glow transition group-hover:scale-105 shrink-0 rounded-full">
-            <span class="leading-none">
-                <span class="block text-[1.35rem] font-bold tracking-tight text-ink">Style <span class="text-gold-shine">Journey</span></span>
-                <span class="script mt-0.5 block text-[15px] text-gold">Your Style. Your Journey.</span>
+{{-- No backdrop blur below lg: backdrop-filter makes the header the containing block for its fixed children,
+     which trapped the mobile menu and search panel inside the 76px header. --}}
+<header class="z-40 border-b border-line bg-white/95 md:sticky md:top-0 lg:backdrop-blur-md" x-data="toggle" data-lock="true">
+    <div class="container-page flex h-[68px] items-center gap-3 sm:h-[76px] sm:gap-6">
+        <a href="{{ route('home') }}" class="group flex min-w-0 shrink items-center gap-2 sm:shrink-0 sm:gap-2.5" aria-label="{{ $settings['site_name'] }} home">
+            <img src="{{ asset('images/logo-128.png') }}" alt="" width="56" height="56" class="size-11 gold-glow transition group-hover:scale-105 shrink-0 rounded-full sm:size-14">
+            <span class="min-w-0 leading-none">
+                <span class="block whitespace-nowrap text-[1.15rem] font-bold tracking-tight text-ink sm:text-[1.35rem]">Style <span class="text-gold-shine">Journey</span></span>
+                <span class="script mt-0.5 block whitespace-nowrap text-[13px] text-gold sm:text-[15px]">Your Style. Your Journey.</span>
             </span>
         </a>
 
@@ -87,10 +89,10 @@
             <a href="{{ route('page.show', 'contact-us') }}" class="transition {{ $navLink(request()->is('page/contact-us')) }}">Contact</a>
         </nav>
 
-        <div class="ml-auto flex items-center gap-1 lg:ml-0">
+        <div class="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1 lg:ml-0">
             {{-- Search: a panel drops below the header --}}
             <div class="relative" x-data="toggle">
-                <button type="button" class="grid size-11 place-items-center rounded-full text-ink transition hover:bg-brand-50 hover:text-brand-700" @click="toggle" :aria-expanded="open" aria-controls="search-panel" aria-label="Search">
+                <button type="button" class="grid size-10 place-items-center rounded-full text-ink transition hover:bg-brand-50 hover:text-brand-700 sm:size-11" @click="toggle" :aria-expanded="open" aria-controls="search-panel" aria-label="Search">
                     <x-icon name="search" class="size-[22px]" />
                 </button>
                 <div id="search-panel" x-show="open" x-cloak x-transition.opacity @click.outside="close" @keydown.escape="close"
@@ -126,37 +128,44 @@
             </div>
 
             <a href="{{ route('wishlist') }}" x-data="wishlistCount" aria-label="Wishlist"
-               class="relative grid size-11 place-items-center rounded-full text-ink transition hover:bg-brand-50 hover:text-brand-700">
+               class="relative hidden size-11 place-items-center rounded-full text-ink transition hover:bg-brand-50 hover:text-brand-700 sm:grid">
                 <x-icon name="heart" class="size-[22px]" />
                 <span x-show="show" x-cloak x-text="count"
                       class="absolute right-1 top-1 grid min-w-[18px] place-items-center rounded-full bg-brand-700 px-1 text-[10px] font-semibold text-white ring-2 ring-white"></span>
             </a>
 
             <a href="{{ route('cart.index') }}" aria-label="Shopping bag{{ ($bagCount ?? 0) > 0 ? ', '.$bagCount.' '.\Illuminate\Support\Str::plural('item', $bagCount) : '' }}"
-               class="relative grid size-11 place-items-center rounded-full text-ink transition hover:bg-brand-50 hover:text-brand-700">
+               class="relative grid size-10 place-items-center rounded-full text-ink transition hover:bg-brand-50 hover:text-brand-700 sm:size-11">
                 <x-icon name="bag" class="size-[22px]" />
                 @if (($bagCount ?? 0) > 0)
                     <span class="absolute right-0.5 top-0.5 grid min-w-[18px] place-items-center rounded-full bg-gradient-to-r from-brand-700 to-coral px-1 text-[10px] font-semibold text-white ring-2 ring-white">{{ $bagCount > 99 ? '99+' : $bagCount }}</span>
                 @endif
             </a>
 
-            <button type="button" class="grid size-11 place-items-center rounded-full text-ink transition hover:bg-brand-50 lg:hidden" @click="toggle" :aria-expanded="open" aria-controls="all-menu" aria-label="Menu">
+            <button type="button" class="grid size-10 place-items-center rounded-full text-ink transition hover:bg-brand-50 sm:size-11 lg:hidden" @click="toggle" :aria-expanded="open" aria-controls="all-menu" aria-label="Menu">
                 <x-icon name="menu" class="size-6" />
             </button>
         </div>
     </div>
 
         {{-- Off-canvas "All" menu --}}
-        <div x-show="open" x-cloak class="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="All categories" @keydown.escape.window="close">
+        <div x-show="open" x-cloak class="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Menu" @keydown.escape.window="close">
             <div class="absolute inset-0 bg-brand-900/50 backdrop-blur-sm" x-show="open" x-transition.opacity @click="close"></div>
             <div id="all-menu" class="absolute inset-y-0 left-0 flex w-[min(360px,88vw)] flex-col bg-white text-ink shadow-2xl"
                  x-show="open" x-transition:enter="transition duration-300 ease-out" x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0"
                  x-transition:leave="transition duration-200 ease-in" x-transition:leave-start="translate-x-0" x-transition:leave-end="-translate-x-full">
                 <div class="flex items-center justify-between bg-brand-900 px-5 py-5 text-cream">
-                    <span class="font-display text-xl uppercase tracking-[0.12em]">Shop by category</span>
+                    <span class="font-display text-xl uppercase tracking-[0.12em]">Menu</span>
                     <button type="button" class="grid size-10 place-items-center rounded-full hover:bg-white/10" @click="close" aria-label="Close menu"><x-icon name="close" /></button>
                 </div>
-                <nav class="flex-1 overflow-y-auto py-2" aria-label="All categories">
+                <nav class="flex-1 overflow-y-auto overscroll-contain py-2" aria-label="Mobile">
+                    @php $mLink = fn (bool $on) => 'flex items-center justify-between px-5 py-3 font-semibold '.($on ? 'bg-brand-50 text-brand-700' : 'hover:bg-sand-dark'); @endphp
+                    <a href="{{ route('home') }}" class="{{ $mLink(request()->routeIs('home')) }}" @if (request()->routeIs('home')) aria-current="page" @endif>Home</a>
+                    <a href="{{ route('search', ['sort' => 'newest']) }}" class="{{ $mLink(request()->routeIs('search') && request('sort') === 'newest') }}">New Arrivals</a>
+                    <a href="{{ route('page.show', 'about-us') }}" class="{{ $mLink(request()->is('page/about-us')) }}">About</a>
+                    <a href="{{ route('page.show', 'contact-us') }}" class="{{ $mLink(request()->is('page/contact-us')) }}">Contact</a>
+                    <hr class="my-2 border-line">
+                    <p class="px-5 pb-1 pt-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">Shop by category</p>
                     @foreach ($navCategories as $cat)
                         <a href="{{ $cat->url() }}" class="flex items-center justify-between px-5 py-3 font-semibold hover:bg-sand-dark">{{ $cat->name }} <x-icon name="chevron-right" class="size-4 text-muted" /></a>
                         @foreach ($cat->children as $child)
