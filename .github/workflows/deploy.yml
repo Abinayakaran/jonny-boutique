@@ -11,6 +11,10 @@ on:
         description: "Load the demo catalogue, photos, size charts and policy pages (same as local migrate --seed). Replaces demo products."
         type: boolean
         default: false
+      enable_selling:
+        description: "Test site: switch on selling for every product and give each size sample stock (never lowers real stock)"
+        type: boolean
+        default: false
       admin_email:
         description: "Create an owner admin account for this email (leave empty to skip). A password-reset link is emailed to it."
         type: string
@@ -122,7 +126,15 @@ jobs:
             public/ "$SSH_USER@$SSH_HOST:$PUBLIC_DIR/"
 
       - name: Run Laravel deploy steps
+        env:
+          # A push whose commit message contains [enable-selling] (or a manual run with the box ticked)
+          # also switches on selling for every product with sample stock. Passed via env, never inlined.
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          ENABLE_SELLING_INPUT: ${{ inputs.enable_selling }}
         run: |
+          ENABLE_SELLING=false
+          case "$COMMIT_MSG" in *"[enable-selling]"*) ENABLE_SELLING=true ;; esac
+          if [ "$ENABLE_SELLING_INPUT" = "true" ]; then ENABLE_SELLING=true; fi
           ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "
             set -e
             cd '$APP_DIR'
@@ -139,6 +151,10 @@ jobs:
               $PHP_BIN artisan db:seed --force --env=local
               $PHP_BIN artisan db:seed --class=PolicyPagesSeeder --force --env=local
               $PHP_BIN artisan cache:clear
+            fi
+            if [ '$ENABLE_SELLING' = 'true' ]; then
+              echo 'Switching on selling for every product, with sample stock...'
+              $PHP_BIN artisan shop:enable-selling --stock=10 --force
             fi
             ln -sfn '$APP_DIR'/storage/app/public '$PUBLIC_DIR'/storage
             $PHP_BIN artisan optimize:clear
