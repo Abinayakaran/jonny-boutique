@@ -34,6 +34,7 @@ class CategoryController extends Controller
     {
         $data = $this->validated($request);
         $data['media_id'] = $media->apply($request, 'photo', null, 'categories', $request->user());
+        $data['size_chart_media_id'] = $media->apply($request, 'size_chart', null, 'size-charts', $request->user());
         Category::create($data);
 
         return redirect()->route('admin.categories.index')->with('success', 'Category created.');
@@ -48,6 +49,7 @@ class CategoryController extends Controller
     {
         $data = $this->validated($request, $category);
         $data['media_id'] = $media->apply($request, 'photo', $category->media, 'categories', $request->user());
+        $data['size_chart_media_id'] = $media->apply($request, 'size_chart', $category->sizeChartMedia, 'size-charts', $request->user());
         $category->update($data);
 
         return redirect()->route('admin.categories.edit', $category)->with('success', 'Category saved.');
@@ -60,8 +62,10 @@ class CategoryController extends Controller
         }
 
         $photo = $category->media;
+        $chart = $category->sizeChartMedia;
         $category->delete();
         app(MediaService::class)->delete($photo);
+        app(MediaService::class)->delete($chart);
 
         return redirect()->route('admin.categories.index')->with('success', 'Category deleted.');
     }
@@ -79,8 +83,14 @@ class CategoryController extends Controller
             'meta_title' => ['nullable', 'string', 'max:70'],
             'meta_description' => ['nullable', 'string', 'max:170'],
             ...MediaService::rules('photo'),
-        ], MediaService::messages('photo', 'Photo'));
-        unset($data['photo'], $data['photo_alt'], $data['photo_remove']);
+            'size_chart' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:10240', 'dimensions:min_width=400'],
+            'size_chart_alt' => ['nullable', 'string', 'max:160'],
+            'size_chart_remove' => ['nullable', 'boolean'],
+        ], MediaService::messages('photo', 'Photo') + [
+            'size_chart.mimes' => 'Size chart picture: upload a JPG, PNG or WebP image.',
+            'size_chart.dimensions' => 'Size chart picture: use an image at least 400 pixels wide so it stays readable.',
+        ]);
+        unset($data['photo'], $data['photo_alt'], $data['photo_remove'], $data['size_chart'], $data['size_chart_alt'], $data['size_chart_remove']);
 
         // Prevent cycles: a category can't be placed under one of its own descendants.
         if ($category && ! empty($data['parent_id']) && in_array((int) $data['parent_id'], $category->descendantIds(), true)) {

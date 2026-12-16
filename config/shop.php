@@ -14,6 +14,12 @@ return [
     // Stock is held for an unpaid order this long, then released by `shop:release-expired`.
     'hold_minutes' => 30,
 
+    // Direct UPI (scan a QR) is offered only while Razorpay has no keys. The owner confirms each payment in the admin.
+    'upi' => [
+        'id' => env('UPI_ID', 'janakiramanchand2000-2@okicici'),
+        'name' => env('UPI_NAME', 'Sriman Jonny'),
+    ],
+
     'razorpay' => [
         // From Razorpay Dashboard → Account & Settings → API keys (use the Test mode keys while testing).
         'key_id' => env('RAZORPAY_KEY_ID'),

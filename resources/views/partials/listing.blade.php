@@ -25,6 +25,7 @@
     }
     foreach ($f['size'] as $v) { $applied->push(['Size '.$v, $without('size', $v)]); }
     foreach ($f['colour'] as $v) { $applied->push([$v, $without('colour', $v)]); }
+    if ($f['rating']) { $applied->push([\App\Services\Catalog\ProductQuery::RATINGS[$f['rating']], $without('rating')]); }
     foreach ($f['marketplace'] as $v) { $applied->push([\App\Enums\Marketplace::tryFrom($v)?->label() ?? $v, $without('marketplace', $v)]); }
     if ($f['in_stock']) { $applied->push(['In stock', $without('in_stock')]); }
     $clearUrl = $action.($f['q'] ? '?q='.urlencode($f['q']) : '');
@@ -32,7 +33,7 @@
 <div class="grid gap-6 lg:grid-cols-[260px_1fr] lg:gap-8">
     <aside class="hidden lg:block" aria-label="Filters">
         <div class="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto rounded-2xl border border-line/70 bg-white shadow-card">
-            <div class="flex items-center justify-between gap-2 border-b border-line/70 bg-[linear-gradient(120deg,#f3f5fb,#eef1fa)] px-5 py-4">
+            <div class="flex items-center justify-between gap-2 border-b border-line/70 bg-[linear-gradient(120deg,#eef1f7,#eef1f7)] px-5 py-4">
                 <p class="flex items-center gap-2 text-[15px] font-bold uppercase tracking-[0.08em] text-ink"><x-icon name="filter" class="size-5 text-brand-700" /> Filters</p>
                 @if ($applied->isNotEmpty())<a href="{{ $clearUrl }}" class="text-[12.5px] font-semibold text-brand-700 hover:underline">Clear all ({{ $applied->count() }})</a>@endif
             </div>

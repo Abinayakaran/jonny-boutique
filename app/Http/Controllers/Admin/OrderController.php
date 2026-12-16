@@ -73,10 +73,23 @@ class OrderController extends Controller
         ActivityLogger::log('updated', $order, ['status' => ['to' => $data['status']]]);
 
         $message = $data['status'] === Order::CANCELLED
-            ? 'Order cancelled and its stock put back. Refund the payment from the Razorpay dashboard.'
+            ? 'Order cancelled and its stock put back.'.($order->isDirectUpi() ? '' : ' Refund the payment from the Razorpay dashboard.')
             : 'Order marked '.strtolower($order->fresh()->statusLabel()).'.';
 
         return back()->with('status', $message);
+    }
+
+    /** The owner saw the UPI money arrive (matching the customer's transaction id): the order becomes paid. */
+    public function confirmUpi(Order $order, OrderService $orders): RedirectResponse
+    {
+        if (! $order->awaitingUpiCheck()) {
+            return back()->withErrors(['status' => 'This order has no UPI payment waiting to be confirmed.']);
+        }
+
+        $orders->markPaid($order, null, 'upi');
+        ActivityLogger::log('updated', $order, ['status' => ['to' => Order::PAID], 'upi_reference' => $order->upi_reference]);
+
+        return back()->with('status', 'UPI payment confirmed. The order is now paid and the customer has been emailed.');
     }
 
     public function note(Request $request, Order $order): RedirectResponse

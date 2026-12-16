@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Storefront\AccountAuthController;
+use App\Http\Controllers\Storefront\AccountController;
 use App\Http\Controllers\Storefront\CartController;
 use App\Http\Controllers\Storefront\CategoryController;
 use App\Http\Controllers\Storefront\CheckoutController;
@@ -42,7 +44,8 @@ Route::get('/go/{listing}', MarketplaceRedirectController::class)
     ->name('go');
 
 // Own-site shopping: bag → checkout → Razorpay payment → order page. All noindex.
-Route::middleware('throttle:60,1')->group(function () {
+// Anyone can browse; the cart and checkout need a verified shopper account.
+Route::middleware(['auth:customer', 'throttle:60,1'])->group(function () {
     Route::get('/bag', [CartController::class, 'index'])->name('cart.index');
     Route::post('/bag', [CartController::class, 'store'])->name('cart.store');
     Route::patch('/bag/{variant}', [CartController::class, 'update'])->whereNumber('variant')->name('cart.update');
@@ -50,8 +53,33 @@ Route::middleware('throttle:60,1')->group(function () {
     Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout.show');
     Route::get('/checkout/pay/{number}', [CheckoutController::class, 'pay'])->where('number', 'JB-[0-9]{4}-[A-Z0-9]{6}')->name('checkout.pay');
 });
-Route::post('/checkout', [CheckoutController::class, 'store'])->middleware('throttle:10,1')->name('checkout.store');
-Route::post('/checkout/verify', [CheckoutController::class, 'verify'])->middleware('throttle:20,1')->name('checkout.verify');
+Route::post('/checkout', [CheckoutController::class, 'store'])->middleware(['auth:customer', 'throttle:10,1'])->name('checkout.store');
+Route::post('/checkout/upi/{number}', [CheckoutController::class, 'upi'])->where('number', 'JB-[0-9]{4}-[A-Z0-9]{6}')->middleware(['auth:customer', 'throttle:10,1'])->name('checkout.upi');
+Route::post('/checkout/verify', [CheckoutController::class, 'verify'])->middleware(['auth:customer', 'throttle:20,1'])->name('checkout.verify');
+
+// Shopper accounts: sign up with an emailed 6-digit code, log in, reset password, profile and orders.
+Route::prefix('account')->name('account.')->group(function () {
+    Route::middleware('guest:customer')->group(function () {
+        Route::get('/login', [AccountAuthController::class, 'showLogin'])->name('login');
+        Route::post('/login', [AccountAuthController::class, 'login'])->middleware('throttle:10,1');
+        Route::get('/register', [AccountAuthController::class, 'showRegister'])->name('register');
+        Route::post('/register', [AccountAuthController::class, 'register'])->middleware('throttle:5,1');
+        Route::get('/verify', [AccountAuthController::class, 'showVerify'])->name('verify.show');
+        Route::post('/verify', [AccountAuthController::class, 'verify'])->middleware('throttle:10,1')->name('verify');
+        Route::post('/verify/resend', [AccountAuthController::class, 'resendVerify'])->middleware('throttle:3,1')->name('verify.resend');
+        Route::get('/forgot-password', [AccountAuthController::class, 'showForgot'])->name('forgot');
+        Route::post('/forgot-password', [AccountAuthController::class, 'forgot'])->middleware('throttle:3,1');
+        Route::get('/reset-password', [AccountAuthController::class, 'showReset'])->name('reset');
+        Route::post('/reset-password', [AccountAuthController::class, 'reset'])->middleware('throttle:10,1');
+    });
+    Route::middleware('auth:customer')->group(function () {
+        Route::get('/', [AccountController::class, 'show'])->name('show');
+        Route::put('/', [AccountController::class, 'update'])->name('update');
+        Route::put('/password', [AccountController::class, 'password'])->middleware('throttle:10,1')->name('password');
+        Route::get('/orders', [AccountController::class, 'orders'])->name('orders');
+        Route::post('/logout', [AccountAuthController::class, 'logout'])->name('logout');
+    });
+});
 Route::get('/order/{number}', [OrderController::class, 'show'])->where('number', 'JB-[0-9]{4}-[A-Z0-9]{6}')->middleware(['signed', 'throttle:60,1'])->name('order.show');
 // Server-to-server from Razorpay (signature-checked, exempt from CSRF in bootstrap/app.php).
 Route::post('/webhooks/razorpay', RazorpayWebhookController::class)->middleware('throttle:120,1')->name('webhooks.razorpay');

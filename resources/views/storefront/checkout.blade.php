@@ -1,6 +1,6 @@
 <x-layouts.storefront :seo="$seo">
     @php
-        $saved = session('checkout_details', []);
+        $saved ??= session('checkout_details', []);
         $val = fn (string $key) => old($key, $saved[$key] ?? '');
         $input = 'mt-1.5 h-12 w-full rounded-xl border border-line bg-white px-4 text-[15px] text-ink placeholder:text-muted/70 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 aria-[invalid=true]:border-deal';
     @endphp
@@ -21,7 +21,7 @@
                     @csrf
 
                     @if (! $paymentsReady)
-                        <p class="rounded-2xl bg-[#ffedd5] px-4 py-3 text-sm font-semibold text-[#c2410c]" role="alert">Online payment is being set up. Please check back soon, or buy on a marketplace from the product page.</p>
+                        <p class="rounded-2xl bg-[#f5f0e6] px-4 py-3 text-sm font-semibold text-[#14244a]" role="alert">Online payment is being set up. Please check back soon, or buy on a marketplace from the product page.</p>
                     @endif
                     @error('payment')<p class="rounded-2xl bg-[#fee2e2] px-4 py-3 text-sm font-semibold text-[#b91c1c]" role="alert">{{ $message }}</p>@enderror
 
@@ -50,7 +50,7 @@
                     </section>
 
                     <section class="rounded-2xl bg-white p-5 shadow-card ring-1 ring-brand-100 sm:p-6" aria-labelledby="h-address">
-                        <h2 id="h-address" class="flex items-center gap-2.5 text-lg font-semibold"><span class="grid size-8 place-items-center rounded-full bg-gradient-to-br from-[#f08a3c] to-[#f0c040] text-white"><x-icon name="truck" class="size-4" /></span> Delivery address</h2>
+                        <h2 id="h-address" class="flex items-center gap-2.5 text-lg font-semibold"><span class="grid size-8 place-items-center rounded-full bg-gradient-to-br from-[#2f4573] to-[#c2a25a] text-white"><x-icon name="truck" class="size-4" /></span> Delivery address</h2>
                         <div class="mt-4 grid gap-4 sm:grid-cols-6">
                             <div class="sm:col-span-6">
                                 <label for="c-a1" class="text-sm font-semibold">House no., building, street</label>
@@ -84,11 +84,11 @@
                         </div>
                     </section>
 
-                    <div class="rounded-2xl bg-[linear-gradient(120deg,#f3f5fb,#fff4ea_50%,#eef1fa)] p-5 sm:p-6">
-                        <button type="submit" @disabled(! $paymentsReady) class="btn min-h-14 w-full gap-2 rounded-full bg-gold-shine shine-sweep text-base font-semibold text-brand-900 shadow-[0_14px_30px_-12px_rgb(160_96_0/0.6)] transition hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">
+                    <div class="rounded-2xl bg-[linear-gradient(120deg,#eef1f7,#f5f0e6_50%,#eef1f7)] p-5 sm:p-6">
+                        <button type="submit" @disabled(! $paymentsReady) class="btn min-h-14 w-full gap-2 rounded-full bg-gold-shine shine-sweep text-base font-semibold text-brand-900 shadow-card transition hover:-translate-y-0.5 hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50">
                             <x-icon name="lock" class="size-5" /> Continue to payment · ₹{{ number_format($totals['total'], 2) }}
                         </button>
-                        <p class="mt-3 text-center text-xs text-muted">You'll pay securely with Razorpay on the next step. By placing the order you agree to our terms.</p>
+                        <p class="mt-3 text-center text-xs text-muted">You'll pay securely by UPI on the next step. By placing the order you agree to our terms.</p>
                     </div>
                 </form>
 

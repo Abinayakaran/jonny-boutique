@@ -37,12 +37,21 @@
                 <input id="cf-phone" type="tel" name="phone" value="{{ old('phone') }}" maxlength="20" inputmode="tel" autocomplete="tel" class="{{ $input }}" @error('phone') aria-invalid="true" aria-describedby="cf-e-phone" @enderror>
                 @error('phone')<p id="cf-e-phone" class="mt-1 text-sm text-deal">{{ $message }}</p>@enderror
             </div>
-            <div>
-                <label for="cf-subject" class="text-sm font-semibold">Subject <span class="font-normal text-muted">(optional)</span></label>
-                <input id="cf-subject" name="subject" value="{{ old('subject') }}" maxlength="150" class="{{ $input }}" @error('subject') aria-invalid="true" aria-describedby="cf-e-subject" @enderror>
-                @error('subject')<p id="cf-e-subject" class="mt-1 text-sm text-deal">{{ $message }}</p>@enderror
-            </div>
         </div>
+        @php $picked = (array) old('topics', []); @endphp
+        <fieldset @error('topics') aria-describedby="cf-e-topics" @enderror>
+            <legend class="text-sm font-semibold">What can we help you with? <span class="font-normal text-muted">Select all that apply</span></legend>
+            <div class="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach (\App\Http\Controllers\Storefront\ContactController::TOPICS as $i => $topic)
+                    <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-line bg-white px-3.5 py-2 text-[14px] transition hover:border-brand-500 has-[:checked]:border-brand-700 has-[:checked]:bg-brand-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500/40">
+                        <input type="checkbox" name="topics[]" value="{{ $topic }}" @checked(in_array($topic, $picked, true)) class="size-4 shrink-0 rounded border-line accent-brand-700">
+                        <span>{{ $topic }}</span>
+                    </label>
+                @endforeach
+            </div>
+            @error('topics')<p id="cf-e-topics" class="mt-1 text-sm text-deal">{{ $message }}</p>@enderror
+            @error('topics.*')<p class="mt-1 text-sm text-deal">{{ $message }}</p>@enderror
+        </fieldset>
         <div>
             <label for="cf-message" class="text-sm font-semibold">Message</label>
             <textarea id="cf-message" name="message" rows="5" required minlength="10" maxlength="3000" class="{{ str_replace('h-12 ', '', $input) }} py-3" @error('message') aria-invalid="true" aria-describedby="cf-e-message" @enderror>{{ old('message') }}</textarea>

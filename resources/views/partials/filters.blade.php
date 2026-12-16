@@ -60,26 +60,27 @@
         </details>
     @endif
 
-    @if ($facets['colours']->isNotEmpty())
-        <details class="{{ $group }}" open>
-            <summary class="{{ $summary }}">
-                <span>Colour @if ($f['colour'])<span class="ml-1 rounded-full bg-brand-700 px-1.5 text-[11px] text-white">{{ count($f['colour']) }}</span>@endif</span>
-                <x-icon name="chevron-down" class="size-4 text-muted transition group-open/f:rotate-180" />
-            </summary>
-            <div class="mt-3 grid grid-cols-3 gap-x-2 gap-y-3">
-                @foreach ($facets['colours'] as $colour)
-                    <label class="group/c flex cursor-pointer flex-col items-center gap-1.5 text-center">
-                        <input type="checkbox" name="colour[]" value="{{ $colour->colour }}" @change="submit" @checked(in_array($colour->colour, $f['colour'], true)) class="peer sr-only">
-                        <span class="grid size-9 place-items-center rounded-full ring-1 ring-black/10 ring-offset-2 transition group-hover/c:ring-brand-500 peer-checked:ring-2 peer-checked:ring-brand-700 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 [&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100"
-                              style="background: {{ preg_match('/^#[0-9a-f]{6}$/i', (string) $colour->colour_hex) ? $colour->colour_hex : '#ccc' }}">
-                            <x-icon name="check" class="size-4 text-white drop-shadow-[0_1px_1px_rgb(0_0_0/0.6)]" />
-                        </span>
-                        <span class="line-clamp-2 text-[11.5px] leading-tight text-ink">{{ $colour->colour }} <span class="text-muted">({{ $colour->total }})</span></span>
-                    </label>
-                @endforeach
-            </div>
-        </details>
-    @endif
+    {{-- Customer rating --}}
+    <details class="{{ $group }}" open>
+        <summary class="{{ $summary }}">
+            <span>Customer rating @if ($f['rating'])<span class="ml-1 rounded-full bg-brand-700 px-1.5 text-[11px] text-white">1</span>@endif</span>
+            <x-icon name="chevron-down" class="size-4 text-muted transition group-open/f:rotate-180" />
+        </summary>
+        <div class="mt-3 space-y-2">
+            @foreach (\App\Services\Catalog\ProductQuery::RATINGS as $stars => $label)
+                @php $count = $facets['ratings'][$stars] ?? 0; @endphp
+                <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-line bg-white px-3 py-2.5 text-sm transition hover:border-brand-500 has-[:checked]:border-brand-700 has-[:checked]:bg-brand-50 {{ $count || $f['rating'] === $stars ? '' : 'opacity-60' }}">
+                    <input type="radio" name="rating" value="{{ $stars }}" @change="submit" @checked($f['rating'] === $stars) class="size-4 border-line accent-brand-700">
+                    <x-stars :rating="$stars" size="size-3.5" />
+                    <span class="font-medium text-ink">{{ $label }}</span>
+                    <span class="ml-auto text-xs text-muted">{{ $count }}</span>
+                </label>
+            @endforeach
+            @if ($f['rating'])
+                <a href="{{ request()->fullUrlWithQuery(['rating' => null, 'page' => null]) }}" class="inline-block text-[12.5px] font-semibold text-brand-700 hover:underline">Any rating</a>
+            @endif
+        </div>
+    </details>
 
     <details class="{{ $group }}" open>
         <summary class="{{ $summary }}">Available on <x-icon name="chevron-down" class="size-4 text-muted transition group-open/f:rotate-180" /></summary>

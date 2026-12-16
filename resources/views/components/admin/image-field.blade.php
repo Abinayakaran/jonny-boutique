@@ -1,4 +1,4 @@
-@props(['name', 'label', 'media' => null, 'help' => null, 'ratio' => 'aspect-[4/3]'])
+@props(['name', 'label', 'media' => null, 'help' => null, 'ratio' => 'aspect-[4/3]', 'empty' => 'No photo yet — a product photo is used.'])
 {{-- Photo upload with preview, alt text and remove. Inputs: {name}, {name}_alt, {name}_remove. --}}
 <div {{ $attributes->merge(['class' => 'rounded-xl border border-line bg-sand/40 p-4']) }}>
     <p class="admin-label">{{ $label }}</p>
@@ -8,7 +8,7 @@
                 <img src="{{ $media->urlFor(400) }}" alt="" width="400" height="{{ $media->heightFor(400) }}" class="{{ $ratio }} w-full object-cover" loading="lazy">
             @else
                 <div class="grid {{ $ratio }} w-full place-items-center px-3 text-center text-xs text-muted">
-                    <span><x-icon name="image" class="mx-auto mb-1 size-6 opacity-50" />No photo yet — a product photo is used.</span>
+                    <span><x-icon name="image" class="mx-auto mb-1 size-6 opacity-50" />{{ $empty }}</span>
                 </div>
             @endif
         </div>

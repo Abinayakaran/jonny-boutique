@@ -29,6 +29,7 @@ class Product extends Model
         'category_id', 'name', 'slug', 'sku', 'short_description', 'description', 'gender',
         'fabric', 'care', 'colour', 'colour_hex', 'mrp', 'price', 'sell_online', 'status', 'is_featured', 'published_at',
         'meta_title', 'meta_description', 'focus_keyword', 'noindex',
+        'size_chart_media_id', 'colour_group', 'rating', 'rating_count',
     ];
 
     protected function casts(): array
@@ -43,6 +44,8 @@ class Product extends Model
             'in_stock' => 'boolean',
             'noindex' => 'boolean',
             'published_at' => 'datetime',
+            'rating' => 'decimal:1',
+            'rating_count' => 'integer',
         ];
     }
 
@@ -73,6 +76,37 @@ class Product extends Model
     public function primaryImage(): HasOne
     {
         return $this->hasOne(ProductImage::class)->orderBy('sort_order')->orderBy('id');
+    }
+
+    /** Size chart picture uploaded for this product; see sizeChartImage() for the category fallback. */
+    public function sizeChartMedia(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Media::class, 'size_chart_media_id');
+    }
+
+    /** The product's own size chart picture, else its category's (or the parent category's). */
+    public function sizeChartImage(): ?Media
+    {
+        return $this->sizeChartMedia
+            ?? $this->category?->sizeChartMedia
+            ?? $this->category?->parent?->sizeChartMedia;
+    }
+
+    /**
+     * The same style in other colours: visible products sharing this product's colour group, this one included.
+     *
+     * @return \Illuminate\Support\Collection<int, self>
+     */
+    public function colourSiblings(): \Illuminate\Support\Collection
+    {
+        if (blank($this->colour_group)) {
+            return collect();
+        }
+
+        return self::visible()->where('colour_group', $this->colour_group)
+            ->with('primaryImage')
+            ->orderBy('colour')->orderBy('id')
+            ->get(['id', 'name', 'slug', 'colour', 'colour_hex', 'in_stock']);
     }
 
     public function sizeChart(): \Illuminate\Database\Eloquent\Relations\HasOne
@@ -113,6 +147,7 @@ class Product extends Model
         $query->select([
             'id', 'category_id', 'name', 'slug', 'mrp', 'min_price', 'max_price', 'in_stock',
             'colour', 'colour_hex', 'fabric', 'is_featured', 'published_at', 'views_count', 'clicks_count',
+            'rating', 'rating_count',
         ])->with([
             'primaryImage',
             'offers' => fn ($q) => $q->select(['id', 'product_id', 'marketplace', 'price', 'in_stock']),

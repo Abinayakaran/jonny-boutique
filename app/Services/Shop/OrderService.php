@@ -30,7 +30,7 @@ class OrderService
     {
         $lines = $lines->filter(fn (CartLine $l) => $l->quantity > 0)->values();
         if ($lines->isEmpty()) {
-            throw new RuntimeException('Your bag is empty.');
+            throw new RuntimeException('Your cart is empty.');
         }
 
         $order = DB::transaction(function () use ($customer, $lines, $totals) {
@@ -39,6 +39,9 @@ class OrderService
                 'shipping' => $totals['shipping'],
                 'total' => $totals['total'],
             ]);
+            if ($account = auth('customer')->user()) {
+                $order->forceFill(['customer_id' => $account->getKey()])->save();
+            }
 
             foreach ($lines as $line) {
                 $order->items()->create([
@@ -60,6 +63,13 @@ class OrderService
             return $order;
         });
 
+        // No Razorpay keys yet: the customer pays by scanning the shop's UPI QR instead.
+        if (! $this->razorpay->isConfigured()) {
+            $order->forceFill(['payment_method' => 'upi'])->save();
+
+            return $order;
+        }
+
         try {
             $order->forceFill(['razorpay_order_id' => $this->razorpay->createOrder($order)])->save();
         } catch (RuntimeException $e) {
@@ -75,7 +85,7 @@ class OrderService
      * Record a successful payment. Safe to call twice (browser callback and webhook both arrive).
      * Returns true only the first time.
      */
-    public function markPaid(Order $order, string $paymentId, ?string $method = null): bool
+    public function markPaid(Order $order, ?string $paymentId, ?string $method = null): bool
     {
         $newlyPaid = DB::transaction(function () use ($order, $paymentId, $method) {
             $order = Order::whereKey($order->id)->lockForUpdate()->firstOrFail();
@@ -96,7 +106,7 @@ class OrderService
                 'status' => Order::PAID,
                 'paid_at' => now(),
                 'cancelled_at' => null,
-                'razorpay_payment_id' => $paymentId,
+                'razorpay_payment_id' => $paymentId ?? $order->razorpay_payment_id,
                 'payment_method' => $method ? mb_substr($method, 0, 30) : $order->payment_method,
             ])->save();
 
@@ -115,6 +125,7 @@ class OrderService
     {
         $count = 0;
         Order::where('status', Order::PENDING)
+            ->whereNull('upi_reference') // the customer says they paid by UPI: the owner decides
             ->where('created_at', '<', now()->subMinutes((int) config('shop.hold_minutes')))
             ->orderBy('id')
             ->each(function (Order $order) use (&$count) {

@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\Route;
 | section is protected by a role ability (see App\Enums\Role).
 */
 
-Route::middleware(['web', 'auth', EnsureAdminAccess::class])
+Route::middleware(['web', 'auth:web', EnsureAdminAccess::class])
     ->prefix('admin')->name('admin.')
     ->group(function () {
         Route::get('/', DashboardController::class)->name('dashboard');
@@ -72,6 +72,7 @@ Route::middleware(['web', 'auth', EnsureAdminAccess::class])
             Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
             Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
             Route::patch('/orders/{order}', [OrderController::class, 'update'])->name('orders.update');
+            Route::post('/orders/{order}/confirm-upi', [OrderController::class, 'confirmUpi'])->name('orders.confirm-upi');
             Route::put('/orders/{order}/note', [OrderController::class, 'note'])->name('orders.note');
         });
 

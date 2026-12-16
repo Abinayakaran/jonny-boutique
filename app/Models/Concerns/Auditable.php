@@ -30,7 +30,8 @@ trait Auditable
 
     protected function writeAudit(string $event, ?array $changes = null): void
     {
-        if (Auth::check()) {
+        // Staff only: a shopper's own actions (on the customer guard) are not admin activity.
+        if (Auth::guard('web')->check()) {
             ActivityLogger::log($event, $this, $changes);
         }
     }

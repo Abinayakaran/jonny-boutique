@@ -9,23 +9,23 @@
         <div class="container-page relative py-8 lg:py-12">
             @include('storefront.partials.checkout-steps', ['step' => 1])
 
-            <h1 class="mt-6 text-[2rem] font-bold leading-tight text-ink sm:text-[2.4rem]">Your <span class="script text-gradient text-[1.25em] font-normal">bag</span></h1>
+            <h1 class="mt-6 text-[2rem] font-bold leading-tight text-ink sm:text-[2.4rem]">Your <span class="script text-gradient text-[1.25em] font-normal">cart</span></h1>
 
             @error('bag')<p class="mt-4 rounded-2xl bg-[#fee2e2] px-4 py-3 text-sm font-semibold text-[#b91c1c]" role="alert">{{ $message }}</p>@enderror
 
             @if ($lines->isEmpty())
-                <div class="mt-8 rounded-[2rem] bg-[linear-gradient(120deg,#f3f5fb,#fff4ea_50%,#eef1fa)] px-6 py-14 text-center">
+                <div class="mt-8 rounded-[2rem] bg-[linear-gradient(120deg,#eef1f7,#f5f0e6_50%,#eef1f7)] px-6 py-14 text-center">
                     <span class="mx-auto grid size-16 place-items-center rounded-full bg-gradient-to-br from-brand-700 to-coral text-white shadow-lift"><x-icon name="bag" class="size-8" /></span>
-                    <p class="mt-5 text-xl font-semibold text-ink">Your bag is empty</p>
+                    <p class="mt-5 text-xl font-semibold text-ink">Your cart is empty</p>
                     <p class="mt-1 text-muted">Look for the “Buy from {{ \App\Models\Setting::get('site_name') }}” box on a product to add it here.</p>
-                    <a href="{{ route('home') }}" class="btn mt-6 rounded-full bg-gold-shine shine-sweep px-7 font-semibold text-brand-900 shadow-card hover:brightness-110">Start shopping <x-icon name="arrow-right" class="size-4" /></a>
+                    <a href="{{ route('home') }}" class="btn mt-6 rounded-full bg-gold-shine shine-sweep px-7 font-semibold text-brand-900 shadow-card hover:brightness-105">Start shopping <x-icon name="arrow-right" class="size-4" /></a>
                 </div>
             @else
                 <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-8">
-                    <ul class="space-y-3" role="list" aria-label="Items in your bag">
+                    <ul class="space-y-3" role="list" aria-label="Items in your cart">
                         @foreach ($lines as $line)
                             <li class="flex gap-4 rounded-2xl bg-white p-3 shadow-card ring-1 ring-brand-100 sm:p-4 {{ $line->soldOut() ? 'opacity-80' : '' }}">
-                                <a href="{{ $line->product->url() }}" class="block w-24 shrink-0 overflow-hidden rounded-xl bg-[linear-gradient(135deg,#ffd6e2,#eadcff)] sm:w-28">
+                                <a href="{{ $line->product->url() }}" class="block w-24 shrink-0 overflow-hidden rounded-xl bg-[linear-gradient(135deg,#f5f0e6,#e4e8f1)] sm:w-28">
                                     <x-picture :image="$line->product->primaryImage" :width="200" sizes="112px" class="aspect-[4/5] w-full object-cover" :alt="$line->product->name" />
                                 </a>
                                 <div class="flex min-w-0 flex-1 flex-col">
@@ -40,9 +40,9 @@
                                     @if ($line->soldOut())
                                         <p class="mt-2 inline-flex w-fit rounded-full bg-[#fee2e2] px-3 py-1 text-xs font-semibold text-[#b91c1c]">Sold out. Remove it to continue.</p>
                                     @elseif ($line->reduced())
-                                        <p class="mt-2 inline-flex w-fit rounded-full bg-[#ffedd5] px-3 py-1 text-xs font-semibold text-[#c2410c]">Only {{ $line->quantity }} left, so we changed the quantity.</p>
+                                        <p class="mt-2 inline-flex w-fit rounded-full bg-[#f5f0e6] px-3 py-1 text-xs font-semibold text-[#14244a]">Only {{ $line->quantity }} left, so we changed the quantity.</p>
                                     @elseif ($line->variant->isLowStock())
-                                        <p class="mt-2 inline-flex w-fit rounded-full bg-[#ffedd5] px-3 py-1 text-xs font-semibold text-[#c2410c]">Only {{ $line->variant->stock }} left</p>
+                                        <p class="mt-2 inline-flex w-fit rounded-full bg-[#f5f0e6] px-3 py-1 text-xs font-semibold text-[#14244a]">Only {{ $line->variant->stock }} left</p>
                                     @endif
 
                                     <div class="mt-auto flex items-center justify-between gap-3 pt-3">

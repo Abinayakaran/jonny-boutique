@@ -7,14 +7,14 @@
     $policyPages = $policyPages->sortBy(fn ($p) => array_search($p->slug, $policyOrder, true) === false ? 99 : array_search($p->slug, $policyOrder, true))->values();
 @endphp
 
-<footer class="bg-navy-velvet border-t-2 gold-hairline text-white/75">
+<footer class="bg-navy-velvet border-t gold-hairline text-white/75">
     <div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.9fr_1fr_1.25fr_1.2fr]">
         <div>
             <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5 text-white">
                 <img src="{{ asset('images/logo-128.png') }}" alt="" width="64" height="64" class="size-16 gold-glow shrink-0 rounded-full">
                 <span class="leading-none">
-                    <span class="block text-[1.3rem] font-bold text-gold-shine">{{ \App\Support\HomeContent::get('footer_wordmark') ?: $settings['site_name'] }}</span>
-                    <span class="script mt-0.5 block text-[15px] text-gold-light">Your Style. Your Journey.</span>
+                    <span class="block text-[1.3rem] font-semibold font-display text-gold-shine">{{ \App\Support\HomeContent::get('footer_wordmark') ?: $settings['site_name'] }}</span>
+                    <span class="script mt-0.5 block text-[15px] text-gold-light">Your Style, Our Journey</span>
                 </span>
             </a>
             <p class="mt-5 max-w-xs text-sm leading-6">{{ $settings['site_tagline'] }} We list every style on Amazon, Flipkart and Meesho, so you can buy wherever the price is best.</p>

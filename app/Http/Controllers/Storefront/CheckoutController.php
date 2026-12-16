@@ -37,7 +37,8 @@ class CheckoutController extends Controller
             'lines' => $lines,
             'totals' => $cart->totals($lines),
             'states' => IndianStates::ALL,
-            'paymentsReady' => $razorpay->isConfigured(),
+            'saved' => $this->savedDetails(request()),
+            'paymentsReady' => $this->paymentsReady($razorpay),
             'seo' => SeoData::make('Checkout', 'Secure checkout.')->noindex(),
         ]);
     }
@@ -60,7 +61,7 @@ class CheckoutController extends Controller
             'customer_name' => 'full name', 'address_line1' => 'address',
         ]);
 
-        if (! $razorpay->isConfigured()) {
+        if (! $this->paymentsReady($razorpay)) {
             return back()->withInput()->withErrors(['payment' => 'Online payment is not set up yet. Please try again later.']);
         }
 
@@ -70,7 +71,7 @@ class CheckoutController extends Controller
         $lines = $cart->lines();
         $totals = $cart->totals($lines);
         if ($totals['count'] === 0) {
-            return redirect()->route('cart.index')->with('bag_status', 'The items in your bag have sold out.');
+            return redirect()->route('cart.index')->with('bag_status', 'The items in your cart have sold out.');
         }
 
         try {
@@ -96,8 +97,11 @@ class CheckoutController extends Controller
         if ($order->isPaid()) {
             return redirect()->to($order->customerUrl());
         }
-        if ($order->status !== Order::PENDING || ! $order->razorpay_order_id) {
+        if ($order->status !== Order::PENDING || (! $order->razorpay_order_id && ! $order->isDirectUpi())) {
             return redirect()->route('cart.index')->withErrors(['bag' => 'That payment has expired. Please check out again.']);
+        }
+        if ($order->isDirectUpi()) {
+            return $this->upiPage($order);
         }
 
         $response = response()->view('storefront.pay', [
@@ -148,6 +152,72 @@ class CheckoutController extends Controller
         $cart->clear();
 
         return redirect()->to($order->customerUrl())->with('just_paid', true);
+    }
+
+    /** The customer paid by scanning the UPI QR and gives the transaction id, so the owner can match it. */
+    public function upi(Request $request, string $number, Cart $cart): RedirectResponse
+    {
+        $order = $this->ownOrder($request, $number);
+        if ($order->isPaid() || $order->awaitingUpiCheck()) {
+            return redirect()->to($order->customerUrl());
+        }
+        // An expired hold still accepts the transaction id: the customer may have paid late. The owner checks stock on confirming.
+        if (! in_array($order->status, [Order::PENDING, Order::EXPIRED], true) || ! $order->isDirectUpi()) {
+            return redirect()->route('cart.index')->withErrors(['bag' => 'That payment has expired. Please check out again.']);
+        }
+
+        $request->merge(['upi_reference' => strtoupper(preg_replace('/\s+/', '', (string) $request->input('upi_reference')))]);
+        $data = $request->validate([
+            'upi_reference' => ['required', 'regex:/^[A-Z0-9]{10,30}$/', Rule::unique('orders', 'upi_reference')],
+        ], [
+            'upi_reference.required' => 'Enter the UPI transaction ID from your payment app.',
+            'upi_reference.regex' => 'Enter the UPI transaction ID (UTR) exactly as your payment app shows it: usually 12 digits.',
+            'upi_reference.unique' => 'That transaction ID is already used on another order. Please check it.',
+        ]);
+
+        $order->forceFill(['upi_reference' => $data['upi_reference'], 'status' => Order::PENDING, 'cancelled_at' => null])->save();
+        $cart->clear();
+
+        return redirect()->to($order->customerUrl())->with('upi_submitted', true);
+    }
+
+    private function upiPage(Order $order): Response
+    {
+        $upi = config('shop.upi');
+        $amount = number_format((float) $order->total, 2, '.', '');
+        // The UPI ID keeps its "@" as is: some UPI apps don't decode "%40" in pa.
+        $link = 'upi://pay?pa='.$upi['id'].'&'.http_build_query([
+            'pn' => $upi['name'], 'am' => $amount, 'cu' => 'INR', 'tn' => 'Order '.$order->number,
+        ], '', '&', PHP_QUERY_RFC3986);
+
+        return response()->view('storefront.pay-upi', [
+            'order' => $order->load('items'),
+            'upi' => $upi,
+            'upiLink' => $link,
+            'holdMinutes' => (int) config('shop.hold_minutes'),
+            'seo' => SeoData::make('Payment', 'Pay by UPI.')->noindex(),
+        ])->withHeaders(['Cache-Control' => 'no-store, private']);
+    }
+
+    /** Fill the form from this visit's last checkout, else the account and its last delivery address. */
+    private function savedDetails(Request $request): array
+    {
+        if ($details = $request->session()->get('checkout_details')) {
+            return $details;
+        }
+        $account = $request->user('customer');
+        if (! $account) {
+            return [];
+        }
+        $last = $account->orders()->latest('id')->first(['address_line1', 'address_line2', 'city', 'state', 'pincode']);
+
+        return ['customer_name' => $account->name, 'email' => $account->email, 'phone' => $account->phone] + ($last?->only(['address_line1', 'address_line2', 'city', 'state', 'pincode']) ?? []);
+    }
+
+    /** Razorpay when its keys are set; until then, a direct UPI QR if a UPI ID is configured. */
+    private function paymentsReady(Razorpay $razorpay): bool
+    {
+        return $razorpay->isConfigured() || filled(config('shop.upi.id'));
     }
 
     private function ownOrder(Request $request, string $number): Order

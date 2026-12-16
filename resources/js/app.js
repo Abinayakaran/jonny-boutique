@@ -1,6 +1,7 @@
 // Alpine CSP build: no eval, so it runs under our strict nonce-based Content-Security-Policy.
 import Alpine from '@alpinejs/csp';
 import collapse from '@alpinejs/collapse';
+import QRCode from 'qrcode';
 import { registerSmartFit } from './smart-fit/component.js';
 
 document.documentElement.classList.add('js');
@@ -178,14 +179,57 @@ Alpine.data('marquee', () => ({
     },
 }));
 
-/* ---------- Product gallery ---------- */
+/* ---------- Product gallery: swipe (scroll-snap) on touch, arrows / thumbnails / keys elsewhere ---------- */
 Alpine.data('gallery', () => ({
     current: 0,
+    count: 0,
+    init() {
+        this.count = this.$refs.track ? this.$refs.track.children.length : 0;
+    },
+    go(index) {
+        const track = this.$refs.track;
+        if (!track || !this.count) return;
+        this.current = (index + this.count) % this.count;
+        track.scrollTo({ left: this.current * track.clientWidth, behavior: reducedMotion ? 'auto' : 'smooth' });
+    },
     select(event) {
-        this.current = Number(event.currentTarget.dataset.index);
+        this.go(Number(event.currentTarget.dataset.index));
+    },
+    prev() {
+        this.go(this.current - 1);
+    },
+    next() {
+        this.go(this.current + 1);
+    },
+    // Keeps the thumbnails and dots in step when the shopper swipes.
+    onScroll() {
+        const track = this.$refs.track;
+        if (track && track.clientWidth) this.current = Math.round(track.scrollLeft / track.clientWidth);
     },
     isCurrent(i) {
         return this.current === Number(i);
+    },
+    get position() {
+        return `${this.current + 1} / ${this.count}`;
+    },
+}));
+
+/* ---------- Size chart picture in a dialog ---------- */
+Alpine.data('sizeChartTrigger', () => ({
+    open() {
+        window.dispatchEvent(new CustomEvent('open-size-chart'));
+    },
+}));
+Alpine.data('sizeChart', () => ({
+    open() {
+        this.$refs.dialog.showModal();
+    },
+    close() {
+        this.$refs.dialog.close();
+    },
+    // A click on the dark backdrop (the dialog element itself) closes it.
+    backdrop(event) {
+        if (event.target === this.$refs.dialog) this.close();
     },
 }));
 
@@ -221,7 +265,7 @@ Alpine.data('buyBox', () => ({
     },
     get stockClass() {
         if (this.left < 1) return 'text-deal';
-        return this.left <= this.low ? 'text-[#c2410c]' : 'text-[#15803d]';
+        return this.left <= this.low ? 'text-[#14244a]' : 'text-[#15803d]';
     },
     openFit() {
         window.dispatchEvent(new CustomEvent('open-fit'));
@@ -260,6 +304,20 @@ Alpine.data('buyBox', () => ({
 }));
 
 /* ---------- Razorpay Checkout (payment page only; checkout.js is loaded there with the CSP nonce) ---------- */
+// Direct UPI payment: draws the QR for the upi:// link (amount included) and copies the UPI ID.
+Alpine.data('upiQr', () => ({
+    copyLabel: 'Copy',
+    init() {
+        QRCode.toCanvas(this.$refs.canvas, this.$el.dataset.link, { width: 240, margin: 1, errorCorrectionLevel: 'M', color: { dark: '#0a1330', light: '#ffffff' } });
+    },
+    copy() {
+        navigator.clipboard?.writeText(this.$refs.id.textContent.trim()).then(() => {
+            this.copyLabel = 'Copied';
+            setTimeout(() => { this.copyLabel = 'Copy'; }, 2000);
+        });
+    },
+}));
+
 Alpine.data('razorpayPay', () => ({
     options: {},
     busy: false,

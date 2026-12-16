@@ -26,7 +26,9 @@ class ProductController extends Controller
         }
 
         $product->load([
-            'category.parent',
+            'category.sizeChartMedia',
+            'category.parent.sizeChartMedia',
+            'sizeChartMedia',
             'images',
             'variants' => fn ($q) => $q->where('is_active', true),
             'offers',
@@ -64,6 +66,8 @@ class ProductController extends Controller
             'fitChart' => $product->sizeChart?->isLive()
                 ? $product->sizeChart->toEnginePayload($product->variants->pluck('size')->all())
                 : null,
+            'sizeChartImage' => $product->sizeChartImage(),
+            'colours' => $product->colourSiblings(),
             'sizeGuide' => \App\Models\Page::where('slug', 'size-guide')->where('is_published', true)->first(['slug', 'title']),
             'related' => $related,
             'crumbs' => $crumbs,

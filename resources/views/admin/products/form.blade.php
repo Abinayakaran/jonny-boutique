@@ -13,7 +13,7 @@
 
     // Tabs: each error opens the tab that holds its field.
     $tabFields = [
-        'details' => ['name', 'sku', 'category_id', 'gender', 'mrp', 'short_description', 'description', 'fabric', 'care', 'colour', 'colour_hex'],
+        'details' => ['name', 'sku', 'category_id', 'gender', 'mrp', 'short_description', 'description', 'fabric', 'care', 'colour', 'colour_hex', 'colour_group', 'rating', 'rating_count', 'size_chart', 'size_chart_alt'],
         'links' => ['offers', 'status', 'price', 'sell_online'],
         'sizes' => ['sizes', 'size_links', 'stock'],
         'photos' => ['images', 'alt'],
@@ -118,13 +118,20 @@
                     <x-admin.field name="care" label="Care" :value="$product->care" maxlength="255" placeholder="e.g. Gentle machine wash cold" />
                     <x-admin.field name="colour" label="Colour name" :value="$product->colour" maxlength="40" placeholder="e.g. Mustard Yellow" />
                     <div x-data="swatch" data-value="{{ old('colour_hex', $product->colour_hex) }}">
-                        <label for="f-colour_hex" class="admin-label">Colour swatch (for filters)</label>
+                        <label for="f-colour_hex" class="admin-label">Colour swatch</label>
                         <div class="flex gap-2">
                             <span class="size-10 shrink-0 rounded-lg border border-line" :style="{ background: value }"></span>
                             <input id="f-colour_hex" name="colour_hex" type="text" x-model="value" maxlength="7" placeholder="#c9a227" class="admin-input font-mono" pattern="#[0-9a-fA-F]{6}">
                         </div>
                         @error('colour_hex')<p class="admin-error">{{ $message }}</p>@enderror
                     </div>
+                    <x-admin.field name="colour_group" label="Colour group code" :value="$product->colour_group" maxlength="60" placeholder="e.g. ANARKALI-ZARI" class="sm:col-span-2"
+                        help="Give every colour of the same design the same code. Shoppers then see all colours as swatches on the product page and can switch between them." />
+                    <x-admin.field name="rating" type="number" label="Customer rating (out of 5)" :value="$product->rating !== null ? (float) $product->rating : null" min="1" max="5" step="0.1" inputmode="decimal" placeholder="e.g. 4.3"
+                        help="Optional. The average rating, e.g. from your marketplace listings. Used by the rating filter." />
+                    <x-admin.field name="rating_count" type="number" label="Number of ratings" :value="$product->rating_count ?: null" min="0" step="1" inputmode="numeric" placeholder="e.g. 128" />
+                    <x-admin.image-field name="size_chart" label="Size chart picture" :media="$product->sizeChartMedia" ratio="aspect-[4/3]" class="sm:col-span-2" empty="No size chart yet — the category's chart is used, if it has one."
+                        help="JPG, PNG or WebP, at least 400 px wide. Shown on the product page under “Size chart”. Leave empty to use the category's size chart." />
                 </div>
             </section>
 

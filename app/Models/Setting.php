@@ -63,6 +63,7 @@ class Setting extends Model
     public const STOREFRONT_FALLBACKS = [
         'contact_email' => 'janakiramanchand2000@gmail.com',
         'contact_phone' => '+91 95972 20346',
+        'social_instagram' => 'https://www.instagram.com/stylejourney.in/',
     ];
 
     public static function storefrontValues(): array

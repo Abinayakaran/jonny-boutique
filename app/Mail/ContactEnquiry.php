@@ -13,7 +13,7 @@ class ContactEnquiry extends Mailable
 {
     use Queueable;
 
-    /** @param array{name: string, email: string, phone?: ?string, subject?: ?string, message: string} $enquiry */
+    /** @param array{name: string, email: string, phone?: ?string, topics?: array<string>, subject?: ?string, message: string} $enquiry */
     public function __construct(public array $enquiry) {}
 
     public function envelope(): Envelope
@@ -22,7 +22,7 @@ class ContactEnquiry extends Mailable
 
         return new Envelope(
             replyTo: [new Address($this->enquiry['email'], $this->enquiry['name'])],
-            subject: 'Website enquiry from '.$this->enquiry['name'].($subject !== '' ? ': '.$subject : ''),
+            subject: ($subject !== '' ? $subject : 'Website enquiry').' – '.$this->enquiry['name'],
         );
     }
 

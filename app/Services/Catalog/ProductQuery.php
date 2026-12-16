@@ -9,7 +9,6 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\DB;
 
 /**
  * Builds the storefront listing query from validated request filters.
@@ -27,7 +26,10 @@ final class ProductQuery
 
     public const PER_PAGE = 24;
 
-    /** @var array{size:array<string>,colour:array<string>,marketplace:array<string>,min:?int,max:?int,in_stock:bool,sort:string,q:?string} */
+    /** Customer rating filter: minimum average stars => label. */
+    public const RATINGS = [4 => '4★ & above', 3 => '3★ & above'];
+
+    /** @var array{size:array<string>,colour:array<string>,marketplace:array<string>,min:?int,max:?int,rating:?int,in_stock:bool,sort:string,q:?string} */
     public array $filters;
 
     public function __construct(array $filters)
@@ -60,6 +62,7 @@ final class ProductQuery
             'marketplace' => array_values(array_intersect($list('marketplace'), array_map(fn ($m) => $m->value, Marketplace::cases()))),
             'min' => $int('min'),
             'max' => $int('max'),
+            'rating' => array_key_exists((int) $request->query('rating'), self::RATINGS) ? (int) $request->query('rating') : null,
             'in_stock' => $request->boolean('in_stock'),
             'sort' => array_key_exists($sort, self::SORTS) ? $sort : 'relevance',
             'q' => is_string($q) ? mb_substr(trim($q), 0, 100) : null,
@@ -71,7 +74,7 @@ final class ProductQuery
     {
         $f = $this->filters;
 
-        return $f['size'] || $f['colour'] || $f['marketplace'] || $f['min'] !== null || $f['max'] !== null || $f['in_stock'];
+        return $f['size'] || $f['colour'] || $f['marketplace'] || $f['min'] !== null || $f['max'] !== null || $f['rating'] !== null || $f['in_stock'];
     }
 
     public function isSorted(): bool
@@ -100,6 +103,7 @@ final class ProductQuery
             ->when($f['marketplace'], fn (Builder $q) => $q->whereHas('offers', fn ($o) => $o->whereIn('marketplace', $f['marketplace'])))
             ->when($f['min'] !== null, fn (Builder $q) => $q->where('min_price', '>=', $f['min']))
             ->when($f['max'] !== null, fn (Builder $q) => $q->where('min_price', '<=', $f['max']))
+            ->when($f['rating'] !== null, fn (Builder $q) => $q->where('rating', '>=', $f['rating']))
             ->when($f['in_stock'], fn (Builder $q) => $q->where('in_stock', true));
 
         match ($f['sort']) {
@@ -146,7 +150,7 @@ final class ProductQuery
      * Facet values available within the given categories (for the filter sidebar).
      *
      * @param  array<int>|null  $categoryIds
-     * @return array{sizes:Collection,colours:Collection,price:array{min:int,max:int}}
+     * @return array{sizes:Collection,ratings:array<int,int>,price:array{min:int,max:int}}
      */
     public function facets(?array $categoryIds = null): array
     {
@@ -156,15 +160,15 @@ final class ProductQuery
             ->distinct()->pluck('size')
             ->sortBy(fn ($s) => ProductVariant::sortIndex($s))->values();
 
-        $colours = Product::whereIn('id', $ids)->whereNotNull('colour')
-            ->select('colour', 'colour_hex', DB::raw('COUNT(*) as total'))
-            ->groupBy('colour', 'colour_hex')->orderBy('colour')->get();
+        // How many products reach each rating step (shown next to the rating filter).
+        $rated = Product::whereIn('id', $ids)->whereNotNull('rating')
+            ->selectRaw('SUM(rating >= 4) as four, SUM(rating >= 3) as three')->first();
 
         $range = Product::whereIn('id', $ids)->selectRaw('MIN(min_price) lo, MAX(min_price) hi')->first();
 
         return [
             'sizes' => $sizes,
-            'colours' => $colours,
+            'ratings' => [4 => (int) $rated?->four, 3 => (int) $rated?->three],
             'price' => ['min' => (int) floor((float) $range?->lo), 'max' => (int) ceil((float) $range?->hi)],
         ];
     }

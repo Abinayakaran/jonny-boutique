@@ -1,4 +1,4 @@
-@php $steps = [1 => ['Bag', 'bag'], 2 => ['Address', 'truck'], 3 => ['Payment', 'card'], 4 => ['Done', 'check']]; @endphp
+@php $steps = [1 => ['Cart', 'bag'], 2 => ['Address', 'truck'], 3 => ['Payment', 'card'], 4 => ['Done', 'check']]; @endphp
 <nav aria-label="Checkout steps">
     <ol class="flex items-center gap-1.5 sm:gap-3">
         @foreach ($steps as $n => [$label, $icon])

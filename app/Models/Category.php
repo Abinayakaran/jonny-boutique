@@ -16,7 +16,7 @@ class Category extends Model
     use Auditable, HasFactory, HasSlugHistory;
 
     protected $fillable = [
-        'parent_id', 'name', 'slug', 'description', 'image_path', 'media_id', 'sort_order',
+        'parent_id', 'name', 'slug', 'description', 'image_path', 'media_id', 'size_chart_media_id', 'sort_order',
         'is_active', 'show_in_menu', 'meta_title', 'meta_description', 'noindex',
     ];
 
@@ -38,6 +38,12 @@ class Category extends Model
     public function media(): BelongsTo
     {
         return $this->belongsTo(Media::class);
+    }
+
+    /** Size chart picture shown on product pages in this category (a product's own chart wins). */
+    public function sizeChartMedia(): BelongsTo
+    {
+        return $this->belongsTo(Media::class, 'size_chart_media_id');
     }
 
     public function parent(): BelongsTo

@@ -3,6 +3,7 @@
 namespace Tests\Feature\Storefront;
 
 use App\Mail\NewOrderForOwner;
+use App\Models\Customer;
 use App\Mail\OrderConfirmation;
 use App\Models\Order;
 use App\Models\PaymentEvent;
@@ -34,6 +35,11 @@ class ShopCheckoutTest extends TestCase
             'shop.free_shipping_over' => 999,
         ]);
         Mail::fake();
+
+        // The cart and checkout need a verified shopper account.
+        $shopper = Customer::create(['name' => 'Priya Kumar', 'email' => 'priya@example.test', 'phone' => '9876543210', 'password' => 'secret123']);
+        $shopper->forceFill(['email_verified_at' => now()])->save();
+        $this->actingAs($shopper, 'customer');
     }
 
     /** A product sold on the website at ₹599 with stock per size. */
@@ -115,10 +121,10 @@ class ShopCheckoutTest extends TestCase
     public function test_product_page_shows_buy_box_only_when_sold_online(): void
     {
         $product = $this->sellable();
-        $this->get($product->url())->assertOk()->assertSee('Buy from')->assertSee('Add to bag')->assertSee('Buy now');
+        $this->get($product->url())->assertOk()->assertSee('Buy from')->assertSee('Add to cart')->assertSee('Buy now');
 
         $product->forceFill(['sell_online' => false])->save();
-        $this->get($product->url())->assertOk()->assertDontSee('Add to bag');
+        $this->get($product->url())->assertOk()->assertDontSee('Add to cart');
     }
 
     public function test_add_to_bag_caps_quantity_at_stock_and_shows_count(): void
@@ -129,7 +135,7 @@ class ShopCheckoutTest extends TestCase
             ->assertRedirect()->assertSessionHas('bag_status');
 
         $this->assertSame([$this->variant($product, 'M')->id => 2], session('bag'));
-        $this->get('/bag')->assertOk()->assertSee($product->name)->assertSee('Shopping bag, 2 items');
+        $this->get('/bag')->assertOk()->assertSee($product->name)->assertSee('Shopping cart, 2 items');
     }
 
     public function test_sold_out_or_unsold_sizes_cannot_be_added(): void
@@ -236,9 +242,9 @@ class ShopCheckoutTest extends TestCase
         $this->assertSame(Order::EXPIRED, Order::sole()->status);
     }
 
-    public function test_checkout_is_blocked_until_razorpay_keys_are_set(): void
+    public function test_checkout_is_blocked_without_razorpay_keys_or_a_upi_id(): void
     {
-        config(['shop.razorpay.key_id' => null]);
+        config(['shop.razorpay.key_id' => null, 'shop.upi.id' => null]);
         $product = $this->sellable();
         $this->post('/bag', ['variant_id' => $this->variant($product, 'M')->id]);
 

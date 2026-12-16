@@ -19,11 +19,11 @@ class CartController extends Controller
         return view('storefront.bag', [
             'lines' => $lines,
             'totals' => $cart->totals($lines),
-            'seo' => SeoData::make('Your bag', 'Your shopping bag.')->noindex(),
+            'seo' => SeoData::make('Your cart', 'Your shopping cart.')->noindex(),
         ]);
     }
 
-    /** Add a size to the bag ("Add to bag"), or add it and go straight to checkout ("Buy now"). */
+    /** Add a size to the bag ("Add to cart"), or add it and go straight to checkout ("Buy now"). */
     public function store(Request $request, Cart $cart): RedirectResponse
     {
         $data = $request->validate([
@@ -44,13 +44,13 @@ class CartController extends Controller
 
         $wanted = $cart->quantityOf($variant->id) + (int) ($data['quantity'] ?? 1);
         $added = $cart->put($variant, $wanted);
-        $note = $added < $wanted ? " Only {$added} available, so your bag has {$added}." : '';
+        $note = $added < $wanted ? " Only {$added} available, so your cart has {$added}." : '';
 
         if ($request->boolean('buy_now')) {
             return redirect()->route('checkout.show')->with('bag_status', trim($note) ?: null);
         }
 
-        return back()->with('bag_status', "Added {$variant->product->name} (size {$variant->size}) to your bag.{$note}")
+        return back()->with('bag_status', "Added {$variant->product->name} (size {$variant->size}) to your cart.{$note}")
             ->with('bag_added', true);
     }
 
@@ -67,14 +67,14 @@ class CartController extends Controller
 
         $set = $cart->put($found, (int) $data['quantity']);
 
-        return back()->with('bag_status', $set < (int) $data['quantity'] ? "Only {$set} left in size {$found->size}." : 'Bag updated.');
+        return back()->with('bag_status', $set < (int) $data['quantity'] ? "Only {$set} left in size {$found->size}." : 'Cart updated.');
     }
 
     public function destroy(Cart $cart, int $variant): RedirectResponse
     {
         $cart->remove($variant);
 
-        return back()->with('bag_status', 'Removed from your bag.');
+        return back()->with('bag_status', 'Removed from your cart.');
     }
 
     private function sellable(int $id): ?ProductVariant

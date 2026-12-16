@@ -15,7 +15,7 @@ class ActivityLogger
     public static function log(string $event, ?Model $subject = null, ?array $changes = null, ?User $user = null, ?string $label = null): void
     {
         $request = app()->runningInConsole() ? null : request();
-        $user ??= Auth::user();
+        $user ??= Auth::guard('web')->user(); // staff only, never a signed-in shopper
 
         ActivityLog::create([
             'user_id' => $user?->getKey(),

@@ -23,7 +23,7 @@ class ContactFormTest extends TestCase
         $this->contactPage();
         Page::create(['title' => 'Privacy Policy', 'slug' => 'privacy-policy', 'body' => '<p>Privacy.</p>', 'is_published' => true]);
 
-        $this->get('/page/contact-us')->assertOk()->assertSee('Send us a message')->assertSee('action="'.route('contact.send').'"', false);
+        $this->get('/page/contact-us')->assertOk()->assertSee('Send us a message')->assertSee('What can we help you with?')->assertSee('Bulk Order Enquiry')->assertSee('action="'.route('contact.send').'"', false);
         $this->get('/page/privacy-policy')->assertOk()->assertDontSee('Send us a message');
     }
 
@@ -37,14 +37,14 @@ class ContactFormTest extends TestCase
             'name' => 'Priya',
             'email' => 'priya@example.com',
             'phone' => '98765 43210',
-            'subject' => 'Size question',
+            'topics' => ['Order Status', 'Size & Colour Availability'],
             'message' => 'Is the lavender midi dress true to size?',
         ])->assertRedirect($page->url().'#contact-form')->assertSessionHas('contact_sent');
 
         Mail::assertSent(ContactEnquiry::class, function (ContactEnquiry $mail) {
             return $mail->hasTo('support@example.test')
                 && $mail->hasReplyTo('priya@example.com')
-                && str_contains($mail->envelope()->subject, 'Priya')
+                && $mail->envelope()->subject === 'Size & Colour Availability, Order Status – Priya'
                 && str_contains($mail->render(), 'Is the lavender midi dress true to size?');
         });
     }
@@ -54,7 +54,7 @@ class ContactFormTest extends TestCase
         Mail::fake();
         config(['mail.from.address' => 'hello@example.test']);
 
-        $this->post('/contact', ['name' => 'Ravi', 'email' => 'ravi@example.com', 'message' => 'Do you ship to Madurai?'])
+        $this->post('/contact', ['name' => 'Ravi', 'email' => 'ravi@example.com', 'topics' => ['Shipping & Delivery'], 'message' => 'Do you ship to Madurai?'])
             ->assertSessionHas('contact_sent');
 
         Mail::assertSent(ContactEnquiry::class, fn (ContactEnquiry $mail) => $mail->hasTo('hello@example.test'));
@@ -65,7 +65,11 @@ class ContactFormTest extends TestCase
         Mail::fake();
 
         $this->post('/contact', ['name' => '', 'email' => 'not-an-email', 'message' => 'short'])
-            ->assertSessionHasErrors(['name', 'email', 'message']);
+            ->assertSessionHasErrors(['name', 'email', 'message', 'topics']);
+
+        // Only the listed topics are accepted.
+        $this->post('/contact', ['name' => 'Asha', 'email' => 'asha@example.com', 'topics' => ['Free gift'], 'message' => 'Please send me something.'])
+            ->assertSessionHasErrors('topics.0');
 
         Mail::assertNothingSent();
     }

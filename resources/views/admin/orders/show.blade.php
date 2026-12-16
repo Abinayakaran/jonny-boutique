@@ -35,6 +35,22 @@
 
     <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div class="space-y-6">
+            {{-- Direct UPI: the owner checks the money arrived before the order counts as paid --}}
+            @if ($order->awaitingUpiCheck())
+                <section class="admin-card overflow-hidden border-2 border-[#16a34a]" aria-labelledby="h-upi">
+                    <div class="p-5">
+                        <h2 id="h-upi" class="flex items-center gap-2.5 font-semibold"><x-icon name="card" class="size-5 text-[#16a34a]" /> Check the UPI payment</h2>
+                        <p class="mt-2 text-sm text-muted">The customer says they paid <strong class="text-ink">₹{{ number_format((float) $order->total, 2) }}</strong> by UPI. Open your UPI app or bank statement and look for this transaction ID:</p>
+                        <p class="mt-3 inline-block rounded-xl bg-[#f1f5f9] px-4 py-2 font-mono text-lg font-bold tracking-wider text-ink">{{ $order->upi_reference }}</p>
+                        <form method="POST" action="{{ route('admin.orders.confirm-upi', $order) }}" class="mt-4">
+                            @csrf
+                            <button type="submit" class="btn h-11 gap-2 rounded-full bg-[#16a34a] px-5 text-sm font-semibold text-white shadow-card hover:bg-[#15803d]"><x-icon name="check" class="size-4" /> Payment received: mark paid</button>
+                        </form>
+                        <p class="mt-3 text-xs text-muted">If the money never arrived, cancel the order below. Its stock goes back on sale.</p>
+                    </div>
+                </section>
+            @endif
+
             {{-- Next step --}}
             @if ($next)
                 <section class="admin-card overflow-hidden" aria-labelledby="h-next">
@@ -133,9 +149,10 @@
                     @if ($order->razorpay_payment_id)
                         <div class="flex justify-between gap-3"><dt class="text-muted">Payment id</dt><dd><a href="https://dashboard.razorpay.com/app/payments/{{ $order->razorpay_payment_id }}" target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-semibold text-brand-700 hover:underline">{{ $order->razorpay_payment_id }}</a></dd></div>
                     @endif
+                    @if ($order->upi_reference)<div class="flex justify-between gap-3"><dt class="text-muted">UPI transaction ID</dt><dd class="font-mono text-xs font-semibold">{{ $order->upi_reference }}</dd></div>@endif
                     @if ($order->razorpay_order_id)<div class="flex justify-between gap-3"><dt class="text-muted">Razorpay order</dt><dd class="font-mono text-xs">{{ $order->razorpay_order_id }}</dd></div>@endif
                 </dl>
-                @if ($order->status === Order::CANCELLED && $order->isPaid())
+                @if ($order->status === Order::CANCELLED && $order->isPaid() && ! $order->isDirectUpi())
                     <p class="mx-5 mb-5 rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-900">Refund this payment from the Razorpay dashboard (open the payment id above → Issue refund).</p>
                 @endif
             </section>

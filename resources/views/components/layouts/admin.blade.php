@@ -36,12 +36,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#102070">
+    <meta name="theme-color" content="#14244a">
     <title>{{ $title }} · Style Journey Admin</title>
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     @vite(['resources/css/app.css', 'resources/js/admin.js'])
 </head>
-<body class="min-h-screen bg-[#fdf6f8] text-ink" x-data="toggle">
+<body class="min-h-screen bg-[#fbf8f1] text-ink" x-data="toggle">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
 
     {{-- Mobile top bar --}}

@@ -2,11 +2,11 @@
     $notes = collect(\App\Support\HomeContent::announcements())->take(3)->values();
     $noteIcons = ['scale', 'ruler', 'shield'];
     $navLink = fn (bool $on) => $on
-        ? 'rounded-full bg-brand-700 px-5 py-2 text-white shadow-[0_8px_18px_-10px_rgb(16_32_112/0.8)]'
+        ? 'rounded-full bg-brand-700 px-5 py-2 text-white shadow-[0_8px_18px_-10px_rgb(20_36_74/0.8)]'
         : 'rounded-full px-4 py-2 text-ink hover:text-brand-700';
 @endphp
 @if ($notes->isNotEmpty())
-    <div class="bg-navy-velvet border-b-2 gold-hairline text-white" role="region" aria-label="Store highlights">
+    <div class="bg-navy-velvet border-b gold-hairline text-white" role="region" aria-label="Store highlights">
         <ul class="container-page flex items-center justify-center gap-10 py-2.5 text-[12.5px]">
             @foreach ($notes as $i => $note)
                 <li class="items-center gap-2 {{ $i === 0 ? 'flex' : 'hidden md:flex' }}"><x-icon :name="$noteIcons[$i]" class="size-4 text-gold-light" /> {{ $note }}</li>
@@ -23,7 +23,7 @@
             <img src="{{ asset('images/logo-128.png') }}" alt="" width="56" height="56" class="size-11 gold-glow transition group-hover:scale-105 shrink-0 rounded-full sm:size-14">
             <span class="min-w-0 leading-none">
                 <span class="block whitespace-nowrap text-[1.15rem] font-bold tracking-tight text-ink sm:text-[1.35rem]">Style <span class="text-gold-shine">Journey</span></span>
-                <span class="script mt-0.5 block whitespace-nowrap text-[13px] text-gold sm:text-[15px]">Your Style. Your Journey.</span>
+                <span class="script mt-0.5 block whitespace-nowrap text-[13px] text-gold sm:text-[15px]">Your Style, Our Journey</span>
             </span>
         </a>
 
@@ -34,7 +34,7 @@
                 <a href="{{ $navCategories->first()?->url() ?? route('search') }}" class="inline-flex items-center gap-1 transition {{ $navLink(request()->routeIs('category.*')) }}">Shop <x-icon name="chevron-down" class="size-4 transition group-hover/shop:rotate-180" /></a>
                 {{-- Mega menu: full width under the header, a photo tile for every category and an offer card --}}
                 <div class="invisible absolute inset-x-0 top-full z-50 translate-y-2 opacity-0 transition duration-200 group-hover/shop:visible group-hover/shop:translate-y-0 group-hover/shop:opacity-100 group-focus-within/shop:visible group-focus-within/shop:translate-y-0 group-focus-within/shop:opacity-100">
-                    <div class="border-y border-line bg-white shadow-[0_30px_50px_-30px_rgb(1_7_42/0.35)]">
+                    <div class="border-y border-line bg-white shadow-[0_30px_50px_-30px_rgb(10_19_48/0.35)]">
                         <div class="container-page grid gap-8 py-8 xl:grid-cols-[1fr_19rem]">
                             <div class="grid gap-8 {{ $navCategories->count() > 1 ? 'md:grid-cols-2' : '' }}">
                                 @foreach ($navCategories as $cat)
@@ -63,9 +63,9 @@
                                     </div>
                                 @endforeach
                             </div>
-                            <div class="relative hidden overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#4d0f27_0%,#102070_55%,#e0a020_100%)] p-6 text-white xl:block">
+                            <div class="relative hidden overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#0a1330_0%,#14244a_55%,#c2a25a_100%)] p-6 text-white xl:block">
                                 <span class="pointer-events-none absolute -right-10 -top-10 size-36 rounded-full bg-white/10" aria-hidden="true"></span>
-                                <p class="inline-flex items-center gap-1.5 rounded-full bg-[#ffd36b] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-900"><x-icon name="sparkle" class="size-3" /> Today’s offers</p>
+                                <p class="inline-flex items-center gap-1.5 rounded-full bg-[#c2a25a] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-900"><x-icon name="sparkle" class="size-3" /> Today’s offers</p>
                                 @if ($navExtras['deal'] > 0)
                                     <p class="mt-4 text-[13px] text-white/80">Save up to</p>
                                     <p class="text-[2.6rem] font-bold leading-none">{{ $navExtras['deal'] }}% <span class="text-lg font-semibold">off MRP</span></p>
@@ -127,6 +127,40 @@
                 </div>
             </div>
 
+            @php $shopper = auth('customer')->user(); @endphp
+            <div class="group relative">
+                <a href="{{ $shopper ? route('account.show') : route('account.login') }}" aria-label="{{ $shopper ? 'My account, '.$shopper->name : 'Log in or sign up' }}"
+                   class="relative grid size-10 place-items-center rounded-full text-ink transition hover:bg-brand-50 hover:text-brand-700 sm:size-11 {{ $shopper ? 'ring-2 ring-[#c9a95e]' : '' }}">
+                    @if ($shopper)
+                        <span class="bg-gold-shine grid size-8 place-items-center rounded-full font-display text-[15px] font-bold text-brand-900" aria-hidden="true">{{ mb_strtoupper(mb_substr($shopper->name, 0, 1)) }}</span>
+                    @else
+                        <x-icon name="user" class="size-[22px]" />
+                    @endif
+                </a>
+                <div class="invisible absolute right-0 top-full z-40 w-64 pt-2 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                    <div class="overflow-hidden rounded-2xl bg-white text-ink shadow-[0_24px_50px_-18px_rgb(10_19_48/0.45)] ring-1 ring-line">
+                        @if ($shopper)
+                            <p class="border-b border-line bg-sand px-4 py-3 text-sm">Hello, <strong>{{ $shopper->name }}</strong></p>
+                        @else
+                            <div class="flex items-center justify-between gap-2 border-b border-line bg-sand px-4 py-3 text-sm">
+                                <span>New customer?</span><a href="{{ route('account.register') }}" class="font-bold text-brand-800 hover:underline">Sign up</a>
+                            </div>
+                        @endif
+                        <ul role="list" class="py-1 text-[15px]">
+                            @unless ($shopper)<li><a href="{{ route('account.login') }}" class="flex items-center gap-3 px-4 py-2.5 font-semibold hover:bg-sand-dark"><x-icon name="user" class="size-5 text-brand-700" /> Log in</a></li>@endunless
+                            <li><a href="{{ route('account.show') }}" class="flex items-center gap-3 px-4 py-2.5 font-semibold hover:bg-sand-dark"><x-icon name="user" class="size-5 text-brand-700" /> My profile</a></li>
+                            <li><a href="{{ route('account.orders') }}" class="flex items-center gap-3 px-4 py-2.5 font-semibold hover:bg-sand-dark"><x-icon name="box" class="size-5 text-brand-700" /> My orders</a></li>
+                            <li><a href="{{ route('wishlist') }}" class="flex items-center gap-3 px-4 py-2.5 font-semibold hover:bg-sand-dark"><x-icon name="heart" class="size-5 text-brand-700" /> Wishlist</a></li>
+                            @if ($shopper)
+                                <li class="border-t border-line">
+                                    <form method="POST" action="{{ route('account.logout') }}">@csrf<button type="submit" class="flex w-full items-center gap-3 px-4 py-2.5 text-left font-semibold text-[#b91c1c] hover:bg-[#fef2f2]"><x-icon name="logout" class="size-5" /> Log out</button></form>
+                                </li>
+                            @endif
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
             <a href="{{ route('wishlist') }}" x-data="wishlistCount" aria-label="Wishlist"
                class="relative hidden size-11 place-items-center rounded-full text-ink transition hover:bg-brand-50 hover:text-brand-700 sm:grid">
                 <x-icon name="heart" class="size-[22px]" />
@@ -134,7 +168,7 @@
                       class="absolute right-1 top-1 grid min-w-[18px] place-items-center rounded-full bg-brand-700 px-1 text-[10px] font-semibold text-white ring-2 ring-white"></span>
             </a>
 
-            <a href="{{ route('cart.index') }}" aria-label="Shopping bag{{ ($bagCount ?? 0) > 0 ? ', '.$bagCount.' '.\Illuminate\Support\Str::plural('item', $bagCount) : '' }}"
+            <a href="{{ route('cart.index') }}" aria-label="Shopping cart{{ ($bagCount ?? 0) > 0 ? ', '.$bagCount.' '.\Illuminate\Support\Str::plural('item', $bagCount) : '' }}"
                class="relative grid size-10 place-items-center rounded-full text-ink transition hover:bg-brand-50 hover:text-brand-700 sm:size-11">
                 <x-icon name="bag" class="size-[22px]" />
                 @if (($bagCount ?? 0) > 0)
@@ -174,6 +208,13 @@
                         <hr class="my-2 border-line">
                     @endforeach
                     <a href="{{ route('wishlist') }}" class="block px-5 py-3 font-semibold hover:bg-sand-dark">Your wishlist</a>
+                    @if (auth('customer')->check())
+                        <a href="{{ route('account.orders') }}" class="block px-5 py-3 font-semibold hover:bg-sand-dark">My orders</a>
+                        <a href="{{ route('account.show') }}" class="block px-5 py-3 font-semibold hover:bg-sand-dark">My account</a>
+                    @else
+                        <a href="{{ route('account.login') }}" class="block px-5 py-3 font-semibold hover:bg-sand-dark">Log in</a>
+                        <a href="{{ route('account.register') }}" class="block px-5 py-3 font-semibold hover:bg-sand-dark">Create account</a>
+                    @endif
                 </nav>
             </div>
         </div>

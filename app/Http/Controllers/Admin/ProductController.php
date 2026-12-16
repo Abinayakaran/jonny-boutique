@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Services\Audit\ActivityLogger;
 use App\Services\Catalog\ProductWriter;
+use App\Services\Media\MediaService;
 use App\Services\Media\ProductImageService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -79,9 +80,12 @@ class ProductController extends Controller
         ])));
     }
 
-    public function store(ProductRequest $request, ProductWriter $writer, ProductImageService $images): RedirectResponse
+    public function store(ProductRequest $request, ProductWriter $writer, ProductImageService $images, MediaService $media): RedirectResponse
     {
         $product = $writer->save(new Product, $request->validated());
+        if ($error = $this->saveSizeChart($request, $product, $media)) {
+            return redirect()->route('admin.products.edit', $product)->withErrors(['size_chart' => $error]);
+        }
 
         // Photos chosen on the form: converted to WebP, in the order picked (the first is the main photo).
         $uploaded = 0;
@@ -101,14 +105,17 @@ class ProductController extends Controller
 
     public function edit(Product $product): View
     {
-        $product->load(['images', 'variants', 'listings.variant']);
+        $product->load(['images', 'variants', 'listings.variant', 'sizeChartMedia']);
 
         return view('admin.products.form', $this->formData($product));
     }
 
-    public function update(ProductRequest $request, Product $product, ProductWriter $writer): RedirectResponse
+    public function update(ProductRequest $request, Product $product, ProductWriter $writer, MediaService $media): RedirectResponse
     {
         $writer->save($product, $request->validated());
+        if ($error = $this->saveSizeChart($request, $product, $media)) {
+            return redirect()->route('admin.products.edit', $product)->withErrors(['size_chart' => $error]);
+        }
 
         return redirect()->route('admin.products.edit', $product)->with('success', 'Product saved.');
     }
@@ -154,6 +161,22 @@ class ProductController extends Controller
         }
 
         return back()->with('success', $message);
+    }
+
+    /** Upload, replace or remove the product's size chart picture. Returns an error message, or null. */
+    private function saveSizeChart(ProductRequest $request, Product $product, MediaService $media): ?string
+    {
+        try {
+            $id = $media->apply($request, 'size_chart', $product->sizeChartMedia, 'size-charts', $request->user());
+        } catch (RuntimeException $e) {
+            return 'The product was saved, but the size chart picture could not be processed: '.$e->getMessage();
+        }
+
+        if ($id !== $product->size_chart_media_id) {
+            $product->forceFill(['size_chart_media_id' => $id])->save();
+        }
+
+        return null;
     }
 
     private function formData(Product $product): array

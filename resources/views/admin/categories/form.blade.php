@@ -48,6 +48,8 @@
             <section class="admin-card">
                 <div class="admin-card-head rounded-t-2xl bg-[linear-gradient(90deg,#fff4ea,transparent)]"><h2 class="flex items-center gap-2.5 font-semibold"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#ea580c] to-[#ffc35a] text-white shadow-card"><x-icon name="image" class="size-4" /></span>Photo</h2></div>
                 <div class="p-5"><x-admin.image-field name="photo" label="Category photo (shown in the arch on the home page)" :media="$category->media" ratio="aspect-[3/4]" /></div>
+                <div class="border-t border-line p-5"><x-admin.image-field name="size_chart" label="Size chart picture (shown on every product page in this category)" :media="$category->sizeChartMedia" ratio="aspect-[4/3]"
+                    empty="No size chart yet." help="JPG, PNG or WebP, at least 400 px wide. A product's own size chart, if it has one, is shown instead. Sub-categories without a chart use this one." /></div>
             </section>
         </div>
         <aside class="space-y-6">

@@ -87,7 +87,20 @@ class Order extends Model
 
     public function scopeNeedsAction(Builder $query): void
     {
-        $query->whereIn('status', [self::PAID, self::PACKED]);
+        $query->where(fn (Builder $q) => $q->whereIn('status', [self::PAID, self::PACKED])
+            ->orWhere(fn (Builder $w) => $w->where('status', self::PENDING)->whereNotNull('upi_reference')));
+    }
+
+    /** Paid by scanning the shop's UPI QR (no Razorpay): the owner confirms the money arrived. */
+    public function isDirectUpi(): bool
+    {
+        return $this->payment_method === 'upi' && $this->razorpay_order_id === null;
+    }
+
+    /** The customer says they paid by UPI and gave a transaction id, but the owner hasn't confirmed yet. */
+    public function awaitingUpiCheck(): bool
+    {
+        return $this->status === self::PENDING && $this->upi_reference !== null;
     }
 
     public function auditLabel(): string
@@ -102,6 +115,10 @@ class Order extends Model
 
     public function statusLabel(): string
     {
+        if ($this->awaitingUpiCheck()) {
+            return 'UPI payment to confirm';
+        }
+
         return self::STATUSES[$this->status][0] ?? ucfirst($this->status);
     }
 
@@ -113,6 +130,10 @@ class Order extends Model
     /** @return array<int,string> */
     public function nextStatuses(): array
     {
+        if ($this->awaitingUpiCheck()) {
+            return [self::CANCELLED];
+        }
+
         return self::NEXT[$this->status] ?? [];
     }
 
