@@ -67,10 +67,10 @@
                 </h1>
                 <p class="enter mt-5 max-w-md text-[16px] leading-[1.75] text-white/75" style="--i:2">{{ $lead?->subtitle ?: $settings['site_tagline'] }}</p>
                 <div class="enter mt-8 flex flex-wrap items-center gap-x-7 gap-y-4" style="--i:3">
-                    <a href="{{ $lead?->cta_url ?: route('search', ['sort' => 'newest']) }}" class="btn min-h-14 gap-2.5 whitespace-nowrap rounded-full bg-gold-shine shine-sweep px-9 text-[17px] font-bold text-brand-900 ring-2 ring-[#f2e9d3]/80 shadow-[0_0_0_6px_rgb(201_169_94/0.25),0_18px_40px_-10px_rgb(201_169_94/0.9)] transition hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0">
-                        {{ $lead?->cta_label ?: 'Shop now' }} <x-icon name="arrow-right" class="size-5" />
+                    <a href="{{ $lead?->cta_url ?: route('search', ['sort' => 'newest']) }}" class="btn min-h-11 gap-2 whitespace-nowrap rounded-full bg-gold-shine shine-sweep px-6 text-[15px] font-semibold text-brand-900 ring-1 ring-[#f2e9d3]/70 shadow-[0_10px_24px_-10px_rgb(201_169_94/0.8)] transition hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0">
+                        {{ $lead?->cta_label ?: 'Shop now' }} <x-icon name="arrow-right" class="size-4" />
                     </a>
-                    @if (H::on('how_show'))<a href="#how-it-works" class="btn min-h-14 whitespace-nowrap rounded-full border-2 border-white/80 px-7 text-[15px] font-semibold text-white transition hover:bg-white hover:text-brand-900">How buying works</a>@endif
+                    @if (H::on('how_show'))<a href="#how-it-works" class="btn min-h-11 whitespace-nowrap rounded-full border-[1.5px] border-white/80 px-5 text-[15px] font-semibold text-white transition hover:bg-white hover:text-brand-900">How buying works</a>@endif
                 </div>
                 @if (H::on('hero_stats_show') && $features->isNotEmpty())
                     <ul class="enter mt-7 grid max-w-lg grid-cols-3 gap-3 sm:gap-5" style="--i:4">
