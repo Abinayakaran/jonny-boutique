@@ -165,16 +165,24 @@ jobs:
             $PHP_BIN artisan up
           "
 
-      - name: Create admin account (manual runs with admin_email only)
-        if: ${{ inputs.admin_email != '' }}
+      - name: Create admin account (manual run with admin_email, or a push whose message has [create-admin:EMAIL])
+        if: ${{ inputs.admin_email != '' || contains(github.event.head_commit.message, '[create-admin:') }}
         env:
-          ADMIN_EMAIL: ${{ inputs.admin_email }}
-          ADMIN_NAME: ${{ inputs.admin_name }}
+          INPUT_EMAIL: ${{ inputs.admin_email }}
+          INPUT_NAME: ${{ inputs.admin_name }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
         run: |
-          echo "$ADMIN_EMAIL" | grep -Eq '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$' || { echo "::error::admin_email is not a valid email address"; exit 1; }
+          ADMIN_EMAIL="$INPUT_EMAIL"
+          if [ -z "$ADMIN_EMAIL" ]; then
+            ADMIN_EMAIL=$(printf '%s' "$COMMIT_MSG" | sed -n 's/.*\[create-admin:\([^] ]*\)\].*/\1/p' | head -1)
+          fi
+          ADMIN_NAME="${INPUT_NAME:-Store Owner}"
+          echo "$ADMIN_EMAIL" | grep -Eq '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$' || { echo "::error::admin email is not a valid email address"; exit 1; }
           echo "$ADMIN_NAME" | grep -Eq "^[A-Za-z0-9 .'-]{1,100}$" || { echo "::error::admin_name may only contain letters, numbers, spaces, dots, hyphens and apostrophes"; exit 1; }
           NAME_Q=$(printf '%q' "$ADMIN_NAME")
           # The password is random and never shown; the owner sets their own through the emailed reset link.
-          ssh "$SSH_HOST" "cd '$APP_DIR' && PW=\$(head -c 256 /dev/urandom | tr -dc 'A-Za-z0-9' | head -c 24)Aa9 && $PHP_BIN artisan admin:create --name=$NAME_Q --email='$ADMIN_EMAIL' --role=owner --password=\"\$PW\""
+          # If the account already exists, creating fails harmlessly and a fresh reset link is still sent.
+          ssh "$SSH_HOST" "cd '$APP_DIR' && PW=\$(head -c 256 /dev/urandom | tr -dc 'A-Za-z0-9' | head -c 24)Aa9 && $PHP_BIN artisan admin:create --name=$NAME_Q --email='$ADMIN_EMAIL' --role=owner --password=\"\$PW\"" \
+            || echo "::warning::Account was not created (it may already exist). Sending a password link anyway."
           ssh "$SSH_HOST" "cd '$APP_DIR' && $PHP_BIN artisan tinker --execute=\"echo Password::sendResetLink(['email' => '$ADMIN_EMAIL']);\"" \
             || echo "::warning::Could not email the reset link. Open https://stylejourney.in/test/admin/forgot-password and request one."
