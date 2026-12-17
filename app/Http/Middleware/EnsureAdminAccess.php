@@ -9,13 +9,10 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Gate for every /admin page after login:
- *  - deactivated accounts are signed out immediately (even mid-session);
- *  - when two-factor is required, staff must finish authenticator setup before anything else.
+ *  - deactivated accounts are signed out immediately (even mid-session).
  */
 class EnsureAdminAccess
 {
-    private const SETUP_ROUTES = ['admin.security'];
-
     public function handle(Request $request, Closure $next): Response
     {
         $user = $request->user();
@@ -26,11 +23,6 @@ class EnsureAdminAccess
             $request->session()->regenerateToken();
 
             return redirect()->route('login')->withErrors(['email' => 'Your account is not active. Please contact the store owner.']);
-        }
-
-        if (config('admin.require_two_factor') && ! $user->hasTwoFactorEnabled() && ! $request->routeIs(...self::SETUP_ROUTES)) {
-            return redirect()->route('admin.security')
-                ->with('warning', 'For security, please set up two-factor authentication before continuing.');
         }
 
         // Admin pages must never be cached by browsers or proxies, or indexed.

@@ -64,16 +64,6 @@ class TeamAndSettingsTest extends AdminTestCase
         $this->delete(route('admin.users.destroy', $owner))->assertStatus(422);
     }
 
-    public function test_owner_can_reset_a_colleagues_two_factor(): void
-    {
-        $this->admin();
-        $user = User::factory()->withTwoFactor()->create();
-
-        $this->delete(route('admin.users.reset-2fa', $user))->assertRedirect();
-        $this->assertFalse($user->fresh()->hasTwoFactorEnabled());
-        $this->assertDatabaseHas('activity_logs', ['event' => 'two_factor_reset', 'subject_id' => $user->id]);
-    }
-
     public function test_settings_are_validated_and_saved(): void
     {
         $this->admin();

@@ -26,9 +26,6 @@ return [
         // No public registration: owners create staff accounts from the admin.
         Features::resetPasswords(),
         Features::updatePasswords(),
-        Features::twoFactorAuthentication([
-            'confirm' => true,
-            'confirmPassword' => true,
-        ]),
+        // Two-step (authenticator) sign-in is switched off at the owner's request: email + password only.
     ],
 ];

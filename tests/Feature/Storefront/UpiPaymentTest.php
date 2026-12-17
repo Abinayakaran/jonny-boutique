@@ -83,7 +83,6 @@ class UpiPaymentTest extends TestCase
         $this->artisan('shop:release-expired')->assertSuccessful();
         $this->assertSame(Order::PENDING, $order->fresh()->status);
 
-        config(['admin.require_two_factor' => false]);
         $owner = User::factory()->role(Role::Owner)->create()->fresh();
         $this->actingAs($owner, 'web')->get("/admin/orders/{$order->id}")->assertOk()->assertSee('412345678901')->assertSee('Payment received: mark paid');
         $this->actingAs($owner, 'web')->post("/admin/orders/{$order->id}/confirm-upi")->assertRedirect();

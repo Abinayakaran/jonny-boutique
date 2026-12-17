@@ -32,7 +32,7 @@ Route::middleware(['web', 'auth:web', EnsureAdminAccess::class])
     ->group(function () {
         Route::get('/', DashboardController::class)->name('dashboard');
 
-        // Account security (always reachable so staff can finish 2FA setup).
+        // My security: change password.
         Route::get('/security', [SecurityController::class, 'show'])->name('security');
 
         Route::middleware('can:analytics.view')->group(function () {
@@ -100,7 +100,6 @@ Route::middleware(['web', 'auth:web', EnsureAdminAccess::class])
 
         Route::middleware('can:users.manage')->group(function () {
             Route::resource('users', UserController::class)->except('show');
-            Route::delete('/users/{user}/two-factor', [UserController::class, 'resetTwoFactor'])->name('users.reset-2fa');
         });
 
         Route::get('/activity', [ActivityLogController::class, 'index'])->middleware('can:audit.view')->name('activity');

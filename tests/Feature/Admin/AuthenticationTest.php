@@ -6,7 +6,6 @@ use App\Enums\Role;
 use App\Models\ActivityLog;
 use App\Models\User;
 use Illuminate\Support\Facades\RateLimiter;
-use PragmaRX\Google2FA\Google2FA;
 
 class AuthenticationTest extends AdminTestCase
 {
@@ -69,38 +68,16 @@ class AuthenticationTest extends AdminTestCase
         $this->assertGuest();
     }
 
-    public function test_user_with_two_factor_must_pass_the_challenge(): void
+    public function test_sign_in_goes_straight_to_the_dashboard_without_a_code(): void
     {
+        // Even an account that once set up an authenticator signs in with email + password only.
         $user = User::factory()->owner()->withTwoFactor()->create(['email' => 'tf@example.test']);
 
-        $this->post('/admin/login', ['email' => 'tf@example.test', 'password' => 'password'])->assertRedirect('/admin/two-factor-challenge');
-        $this->assertGuest();
-
-        $this->post('/admin/two-factor-challenge', ['code' => '000000'])->assertRedirect('/admin/two-factor-challenge');
-        $this->assertGuest();
-
-        $code = app(Google2FA::class)->getCurrentOtp(decrypt($user->two_factor_secret));
-        $this->post('/admin/two-factor-challenge', ['code' => $code])->assertRedirect('/admin');
+        $this->post('/admin/login', ['email' => 'tf@example.test', 'password' => 'password'])->assertRedirect('/admin');
         $this->assertAuthenticatedAs($user);
-    }
-
-    public function test_two_factor_setup_is_enforced_when_required(): void
-    {
-        config(['admin.require_two_factor' => true]);
-        $this->admin(Role::Owner);
-
-        $this->get('/admin/products')->assertRedirect(route('admin.security'));
-        $this->get('/admin/security')->assertOk()->assertSee('Set up two-factor');
-    }
-
-    public function test_two_factor_users_pass_when_required(): void
-    {
-        config(['admin.require_two_factor' => true]);
-        $this->actingAs(User::factory()->owner()->withTwoFactor()->create()->fresh());
-
-        $this->get('/admin')->assertOk()
-            ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
-            ->assertHeader('Cache-Control', 'no-store, private');
+        $this->get('/admin')->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+        $this->get('/admin/two-factor-challenge')->assertNotFound();
+        $this->get('/admin/security')->assertOk()->assertSee('Change password')->assertDontSee('Two-factor');
     }
 
     public function test_registration_is_not_available(): void

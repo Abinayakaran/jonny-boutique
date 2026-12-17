@@ -14,8 +14,6 @@ abstract class AdminTestCase extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        // Most tests focus on authorisation and features; the 2FA requirement has dedicated tests.
-        config(['admin.require_two_factor' => false]);
     }
 
     protected function admin(Role $role = Role::Owner, array $attributes = []): User

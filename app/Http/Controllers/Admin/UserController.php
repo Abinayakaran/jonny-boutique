@@ -30,7 +30,7 @@ class UserController extends Controller
         User::create($data);
 
         return redirect()->route('admin.users.index')
-            ->with('success', "Account created for {$data['email']}. Share the password securely; they will be asked to set up two-factor sign-in.");
+            ->with('success', "Account created for {$data['email']}. Share the password securely.");
     }
 
     public function edit(User $user): View
@@ -62,19 +62,6 @@ class UserController extends Controller
         return redirect()->route('admin.users.index')->with('success', 'User deleted.');
     }
 
-    /** Lets an owner reset a colleague's lost authenticator; they must set it up again at next sign-in. */
-    public function resetTwoFactor(User $user): RedirectResponse
-    {
-        $user->forceFill([
-            'two_factor_secret' => null,
-            'two_factor_recovery_codes' => null,
-            'two_factor_confirmed_at' => null,
-        ])->save();
-
-        ActivityLogger::log('two_factor_reset', $user);
-
-        return back()->with('success', "Two-factor sign-in reset for {$user->name}.");
-    }
 
     private function validated(Request $request, ?User $user): array
     {

@@ -31,20 +31,6 @@
 
         @if ($editing)
             <aside class="space-y-4">
-                <section class="admin-card p-5 text-sm">
-                    <h2 class="font-semibold">Two-factor sign-in</h2>
-                    @if ($user->hasTwoFactorEnabled())
-                        <p class="mt-1 text-muted">Enabled {{ $user->two_factor_confirmed_at?->diffForHumans() }}.</p>
-                        @unless ($self)
-                            <form method="POST" action="{{ route('admin.users.reset-2fa', $user) }}" class="mt-3" x-data="confirmSubmit" data-message="Reset {{ $user->name }}'s two-factor? They will need to set it up again." @submit="check">
-                                @csrf @method('DELETE')
-                                <button class="btn-ghost btn-sm">Reset (lost device)</button>
-                            </form>
-                        @endunless
-                    @else
-                        <p class="mt-1 text-muted">Not set up yet. {{ config('admin.require_two_factor') ? 'They will be asked to set it up on their next sign-in.' : '' }}</p>
-                    @endif
-                </section>
                 <section class="admin-card p-5 text-sm text-muted">
                     <p>Created {{ $user->created_at->format('j M Y') }}</p>
                     <p>Last sign-in {{ $user->last_login_at?->format('j M Y, g:i a') ?? 'never' }}</p>
