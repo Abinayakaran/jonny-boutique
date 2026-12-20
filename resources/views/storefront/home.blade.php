@@ -409,7 +409,7 @@
             $fitHeading = H::get('fit_heading');
             $fitWords = preg_split('/\s+/', trim($fitHeading));
             $fitLast = count($fitWords) > 1 ? array_pop($fitWords) : null;
-            $fitSteps = [['ruler', 'Add your measurements', 'bg-[#f5f0e6] text-brand-700'], ['scale', 'We match the garment’s own chart', 'bg-apricot/70 text-[#132569]'], ['check', 'Get your size, with a fit note', 'bg-lilac text-lilac-deep']];
+            $fitSteps = [['ruler', 'Share your measurements', 'bg-[#f5f0e6] text-brand-700'], ['scale', 'We find your best size', 'bg-apricot/70 text-[#132569]'], ['check', 'Wear it with confidence', 'bg-lilac text-lilac-deep']];
         @endphp
         <section class="container-page pb-16 md:pb-24" aria-labelledby="fit-heading">
             <div class="relative grid grid-cols-1 items-center gap-10 overflow-hidden rounded-[2rem] bg-[linear-gradient(125deg,#eef1fa_0%,#f5f0e6_50%,#e1e6f4_100%)] p-6 sm:p-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:p-14">
