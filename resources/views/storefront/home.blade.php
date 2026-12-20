@@ -154,22 +154,7 @@
 
     {{-- ============ Shop by category ============ --}}
     @if ($tiles->isNotEmpty() && H::on('categories_show'))
-        @php
-            // Each tile gets its own colour, so the row reads like a box of sweets.
-            $tileColours = [
-                ['from-[#f5f0e6] to-[#e0a93b]', 'bg-[#e0a93b]'],
-                ['from-[#f5f0e6] to-[#e0a93b]', 'bg-[#2f4797]'],
-                ['from-[#e1e6f4] to-[#2f4797]', 'bg-[#2f4797]'],
-                ['from-[#eef1fa] to-[#e1e6f4]', 'bg-[#132569]'],
-                ['from-[#eef1fa] to-[#e1e6f4]', 'bg-[#1c3380]'],
-                ['from-[#f5f0e6] to-[#e0a93b]', 'bg-[#8a5a0c]'],
-            ];
-        @endphp
-        <section class="relative overflow-hidden py-16 md:py-24" aria-labelledby="shop-by-category">
-            <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-                <span class="absolute -left-24 top-10 size-72 rounded-full bg-gold-light/30 blur-3xl"></span>
-                <span class="absolute -right-24 bottom-0 size-80 rounded-full bg-lilac/50 blur-3xl"></span>
-            </div>
+        <section class="bg-white py-16 md:py-24" aria-labelledby="shop-by-category">
             <div class="container-page relative">
                 <div class="text-center">
                     <p class="inline-flex items-center gap-2 rounded-full bg-brand-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-700"><x-icon name="sparkle" class="size-3.5" /> Browse the edit</p>
@@ -178,20 +163,20 @@
                 </div>
                 <ul class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-6">
                     @foreach ($tiles as $tile)
-                        @php $img = $tileImages[$tile->id] ?? null; $count = $tileCounts[$tile->id] ?? 0; [$grad, $dot] = $tileColours[$loop->index % count($tileColours)]; @endphp
+                        @php $img = $tileImages[$tile->id] ?? null; $count = $tileCounts[$tile->id] ?? 0; @endphp
                         <li>
-                            <a href="{{ $tile->url() }}" class="group block rounded-[1.75rem] bg-gradient-to-br {{ $grad }} p-2.5 shadow-[0_14px_30px_-18px_rgb(6_16_58/0.45)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_40px_-18px_rgb(6_16_58/0.55)]">
-                                <span class="relative block overflow-hidden rounded-[1.3rem] ring-4 ring-white/70">
+                            <a href="{{ $tile->url() }}" class="group block rounded-[1.75rem] border border-line bg-white p-2.5 shadow-[0_14px_30px_-18px_rgb(6_16_58/0.45)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_40px_-18px_rgb(6_16_58/0.55)]">
+                                <span class="relative block overflow-hidden rounded-[1.3rem]">
                                     @if ($img)
                                         <x-picture :image="$img" :width="400" sizes="(min-width:1024px) 14vw, 45vw" alt="" class="aspect-[4/5] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.05]" />
                                     @else
-                                        <span class="grid aspect-[4/5] place-items-center bg-white/60 text-4xl font-bold text-brand-700">{{ mb_substr($tile->name, 0, 1) }}</span>
+                                        <span class="grid aspect-[4/5] place-items-center bg-brand-50 text-4xl font-bold text-brand-700">{{ mb_substr($tile->name, 0, 1) }}</span>
                                     @endif
                                     <span class="absolute right-2 top-2 grid size-8 place-items-center rounded-full bg-white text-ink opacity-0 shadow-card transition duration-300 group-hover:opacity-100" aria-hidden="true"><x-icon name="arrow-right" class="size-4 -rotate-45" /></span>
                                 </span>
                                 <span class="flex items-center justify-between gap-2 px-1.5 pb-1 pt-3">
                                     <span class="min-w-0 truncate text-[14px] font-semibold text-ink sm:text-[15px]">{{ $tile->name }}</span>
-                                    <span class="shrink-0 rounded-full {{ $dot }} px-2 py-0.5 text-[11px] font-semibold text-white">{{ $count }} {{ \Illuminate\Support\Str::plural('style', $count) }}</span>
+                                    <span class="shrink-0 rounded-full bg-brand-700 px-2 py-0.5 text-[11px] font-semibold text-white">{{ $count }} {{ \Illuminate\Support\Str::plural('style', $count) }}</span>
                                 </span>
                             </a>
                         </li>
@@ -427,13 +412,13 @@
             $fitSteps = [['ruler', 'Add your measurements', 'bg-[#f5f0e6] text-brand-700'], ['scale', 'We match the garment’s own chart', 'bg-apricot/70 text-[#132569]'], ['check', 'Get your size, with a fit note', 'bg-lilac text-lilac-deep']];
         @endphp
         <section class="container-page pb-16 md:pb-24" aria-labelledby="fit-heading">
-            <div class="relative grid items-center gap-10 overflow-hidden rounded-[2rem] bg-[linear-gradient(125deg,#eef1fa_0%,#f5f0e6_50%,#e1e6f4_100%)] p-6 sm:p-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:p-14">
+            <div class="relative grid grid-cols-1 items-center gap-10 overflow-hidden rounded-[2rem] bg-[linear-gradient(125deg,#eef1fa_0%,#f5f0e6_50%,#e1e6f4_100%)] p-6 sm:p-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:p-14">
                 <span class="pointer-events-none absolute -left-20 -top-24 size-72 rounded-full bg-gold-light/40 blur-3xl" aria-hidden="true"></span>
                 <span class="pointer-events-none absolute -bottom-24 right-10 size-80 rounded-full bg-lilac/70 blur-3xl" aria-hidden="true"></span>
 
                 <div class="relative">
                     <p class="inline-flex items-center gap-2 rounded-full bg-white/80 py-1.5 pl-1.5 pr-4 text-xs font-semibold uppercase tracking-[0.16em] text-brand-700 shadow-card">
-                        <span class="grid size-6 place-items-center rounded-full bg-gradient-to-br from-brand-700 to-coral text-white"><x-icon name="ruler" class="size-3.5" /></span>
+                        <span class="grid size-6 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-700 to-coral text-white"><x-icon name="ruler" class="size-3.5" /></span>
                         {{ H::get('fit_eyebrow') }}
                     </p>
                     <h2 id="fit-heading" class="title-display mt-4">{{ implode(' ', $fitWords) }}@if ($fitLast) <span class="script text-gradient inline-block pr-1 text-[1.25em] font-normal leading-[0.9]">{{ $fitLast }}</span>@endif</h2>
