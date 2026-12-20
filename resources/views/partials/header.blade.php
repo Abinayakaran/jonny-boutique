@@ -18,12 +18,13 @@
 {{-- No backdrop blur below lg: backdrop-filter makes the header the containing block for its fixed children,
      which trapped the mobile menu and search panel inside the 76px header. --}}
 <header class="z-40 border-b border-line bg-white/95 md:sticky md:top-0 lg:backdrop-blur-md" x-data="toggle" data-lock="true">
-    <div class="container-page flex h-[68px] items-center gap-3 sm:h-[76px] sm:gap-6">
+    <div class="container-page flex h-[68px] items-center gap-2 sm:h-[76px] sm:gap-6">
         <a href="{{ route('home') }}" class="group flex min-w-0 shrink items-center gap-2 sm:shrink-0 sm:gap-2.5" aria-label="{{ $settings['site_name'] }} home">
-            <img src="{{ asset('images/logo-128.png') }}" alt="" width="56" height="56" class="size-11 gold-glow transition group-hover:scale-105 shrink-0 rounded-full sm:size-14">
+            <img src="{{ asset('images/logo-128.png') }}" alt="" width="56" height="56" class="size-10 gold-glow transition group-hover:scale-105 shrink-0 rounded-full sm:size-14">
             <span class="min-w-0 leading-none">
-                <span class="block whitespace-nowrap text-[1.15rem] font-bold tracking-tight text-ink sm:text-[1.35rem]">Style <span class="text-gold-shine">Journey</span></span>
-                <span class="script mt-0.5 block whitespace-nowrap text-[13px] text-gold sm:text-[15px]">Your Style, Our Journey</span>
+                {{-- On phones both lines scale with the screen width so they never reach the icons --}}
+                <span class="text-gold-shine block whitespace-nowrap text-[clamp(14px,calc((100vw-225px)/6.6),19.5px)] font-bold leading-[1.25] tracking-tight sm:text-[1.35rem]">Style Journey</span>
+                <span class="hidden whitespace-nowrap font-script text-[clamp(9.5px,calc((100vw-225px)/13.8),13px)] font-medium italic leading-tight text-gold min-[360px]:block sm:text-[15.6px]">Your Style, Our Journey</span>
             </span>
         </a>
 
@@ -128,7 +129,8 @@
             </div>
 
             @php $shopper = auth('customer')->user(); @endphp
-            <div class="group relative">
+            {{-- Phones: account links are in the menu, which leaves room for the logo --}}
+            <div class="group relative hidden sm:block">
                 <a href="{{ $shopper ? route('account.show') : route('account.login') }}" aria-label="{{ $shopper ? 'My account, '.$shopper->name : 'Log in or sign up' }}"
                    class="relative grid size-10 place-items-center rounded-full text-ink transition hover:bg-brand-50 hover:text-brand-700 sm:size-11 {{ $shopper ? 'ring-2 ring-[#e0a93b]' : '' }}">
                     @if ($shopper)
