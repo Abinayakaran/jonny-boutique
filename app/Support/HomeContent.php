@@ -43,8 +43,8 @@ class HomeContent
             'how_show' => ['toggle', 'Show this section', '1'],
             'how_eyebrow' => ['text', 'Small heading', 'How it works', 40],
             'how_heading' => ['text', 'Heading', 'Three steps to the right price', 80],
-            'how_1_title' => ['text', 'Step 1 title', 'Find your style', 40],
-            'how_1_text' => ['textarea', 'Step 1 text', 'Browse kurtas, dresses, tops and shirts, or search for exactly what you have in mind.', 200],
+            'how_1_title' => ['text', 'Step 1 title', 'Discover your look', 40],
+            'how_1_text' => ['textarea', 'Step 1 text', 'From easy everyday kurtas to elegant dresses and shirts, find the one that makes you smile.', 200],
             'how_2_title' => ['text', 'Step 2 title', 'Check size & compare', 40],
             'how_2_text' => ['textarea', 'Step 2 text', 'Get a free size suggestion from the garment’s own measurements, and see every marketplace price side by side.', 200],
             'how_3_title' => ['text', 'Step 3 title', 'Choose where you shop', 40],
@@ -63,8 +63,8 @@ class HomeContent
         'fit' => ['Smart Fit banner', 'Links to a product that has a verified size chart. Hidden when none has one.', [
             'fit_show' => ['toggle', 'Show this section', '1'],
             'fit_eyebrow' => ['text', 'Small heading', 'Smart Fit · Your fit, your confidence', 60],
-            'fit_heading' => ['text', 'Heading', 'Find your perfect fit.', 80],
-            'fit_text' => ['textarea', 'Text', 'Share a few simple measurements, or those of a piece you already love, and we’ll gently match them to this garment’s own size chart. It’s free, stays private on your phone and needs no login.', 260],
+            'fit_heading' => ['text', 'Heading', 'Find the fit you love.', 80],
+            'fit_text' => ['textarea', 'Text', 'Tell us your measurements, or measure an outfit you already love. We’ll help you pick the size that feels just right. It’s free, private and needs no login.', 260],
             'fit_image' => ['image', 'Photo (optional — replaces the size scale)'],
         ]],
         'new' => ['New arrivals', 'The eight most recently published products.', [
