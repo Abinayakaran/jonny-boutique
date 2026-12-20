@@ -1,23 +1,6 @@
 {{-- About Us. The story text is the page body, so it stays editable in Admin › Pages; the first paragraph is set large. --}}
 <x-layouts.storefront :seo="$seo">
-    {{-- Opening: brand line and emblem on navy --}}
-    <section class="relative overflow-hidden bg-navy-velvet text-white" data-theme="dark" aria-labelledby="about-title">
-        <div class="container-page grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:py-24">
-            <div class="text-center lg:text-left">
-                <p class="enter text-xs font-bold uppercase tracking-[0.28em] text-gold-light" style="--i:0">{{ $page->title }}</p>
-                <h1 id="about-title" class="enter mt-5 text-[2.6rem] font-medium leading-[1.1] tracking-[-0.02em] sm:text-[3.6rem] xl:text-[4.25rem]" style="--i:1">
-                    Your Style,<br><em class="text-gold-light">Our Journey</em>
-                </h1>
-                <span class="enter mx-auto mt-8 block h-px w-24 bg-gold-light lg:mx-0" style="--i:2" aria-hidden="true"></span>
-            </div>
-            <div class="enter order-first mx-auto lg:order-none" style="--i:2">
-                <div class="rounded-full border border-gold-light/40 p-3 sm:p-4">
-                    <img src="{{ asset('images/logo-512.png') }}" alt="{{ $settings['site_name'] }} logo" width="512" height="512" fetchpriority="high"
-                         class="size-36 rounded-full sm:size-56 lg:size-72">
-                </div>
-            </div>
-        </div>
-    </section>
+    @include('storefront.partials.page-banner', ['eyebrow' => $page->title, 'line1' => 'Your Style,', 'line2' => 'Our Journey'])
 
     {{-- The story --}}
     <section class="container-page pb-16 pt-6 sm:pb-24" aria-labelledby="about-story">
