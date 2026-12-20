@@ -32,6 +32,8 @@ class PageController extends Controller
             $seo->noindex();
         }
 
-        return view('storefront.page', compact('page', 'crumbs', 'seo'));
+        $view = $page->slug === 'about-us' ? 'storefront.about' : 'storefront.page';
+
+        return view($view, compact('page', 'crumbs', 'seo'));
     }
 }
