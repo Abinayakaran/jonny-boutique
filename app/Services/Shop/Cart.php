@@ -14,6 +14,9 @@ class Cart
 {
     private const KEY = 'bag';
 
+    /** Products that ship free when nothing else is in the bag (the Rs 1 payment test product). */
+    private const FREE_SHIPPING_SKUS = ['TEST-1RS'];
+
     /** @return array<int,int> */
     public function items(): array
     {
@@ -106,7 +109,8 @@ class Cart
         $subtotal = round($buyable->sum(fn (CartLine $l) => $l->lineTotal()), 2);
         $freeOver = (int) config('shop.free_shipping_over');
         $fee = (float) config('shop.shipping_fee');
-        $shipping = ($subtotal <= 0 || ($freeOver > 0 && $subtotal >= $freeOver)) ? 0.0 : $fee;
+        $shipsFree = $buyable->every(fn (CartLine $l) => in_array($l->product->sku, self::FREE_SHIPPING_SKUS, true));
+        $shipping = ($subtotal <= 0 || $shipsFree || ($freeOver > 0 && $subtotal >= $freeOver)) ? 0.0 : $fee;
 
         return [
             'subtotal' => $subtotal,
