@@ -160,6 +160,11 @@
     .prose-boutique ul { @apply mb-4 list-disc pl-6; }
     .prose-boutique a { @apply text-brand-700 underline underline-offset-2; }
 
+    /* About Us story: the opening paragraph reads as a statement */
+    .prose-story { @apply text-[17px]; }
+    .prose-story > p { @apply mb-6; }
+    .prose-story > p:first-child { @apply mb-9 font-display text-[1.45rem] leading-[1.55] text-brand-800 sm:text-[1.8rem]; }
+
     /* Product card hover: lift, image zoom, quick-compare chip slides up */
     .lift { transition: transform 0.4s var(--ease-out-soft), box-shadow 0.4s var(--ease-out-soft); }
     .lift:hover, .lift:focus-within { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
