@@ -95,7 +95,7 @@ jobs:
                      '$APP_DIR'/storage/framework/cache/data '$APP_DIR'/storage/framework/sessions \
                      '$APP_DIR'/storage/framework/views '$APP_DIR'/storage/logs '$APP_DIR'/bootstrap/cache \
                      '$PUBLIC_DIR'
-            cd '$APP_DIR' && [ -f vendor/autoload.php ] && [ -f .env ] && $PHP_BIN artisan down --retry=15 || true
+            cd '$APP_DIR' && [ -f vendor/autoload.php ] && [ -f .env ] && $PHP_BIN artisan down --retry=15 --refresh=10 || true
           "
 
       - name: Upload code
