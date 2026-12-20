@@ -42,7 +42,10 @@ class CartController extends Controller
             return back()->withErrors(['variant_id' => "Size {$variant->size} has just sold out."]);
         }
 
-        $wanted = $cart->quantityOf($variant->id) + (int) ($data['quantity'] ?? 1);
+        // "Add to cart" adds to what is there. "Buy now" on a size already in the cart must not add it twice.
+        $inCart = $cart->quantityOf($variant->id);
+        $quantity = (int) ($data['quantity'] ?? 1);
+        $wanted = $request->boolean('buy_now') ? max($inCart, $quantity) : $inCart + $quantity;
         $added = $cart->put($variant, $wanted);
         $note = $added < $wanted ? " Only {$added} available, so your cart has {$added}." : '';
 
