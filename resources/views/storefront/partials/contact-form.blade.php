@@ -1,7 +1,7 @@
 @php
     $input = 'mt-1.5 h-12 w-full rounded-xl border border-line bg-white px-4 text-[15px] text-ink placeholder:text-muted/70 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 aria-[invalid=true]:border-deal';
 @endphp
-<section id="contact-form" class="card mt-6 scroll-mt-28 p-6 sm:p-10" aria-labelledby="h-contact-form">
+<section id="contact-form" class="card scroll-mt-28 p-6 sm:p-10" aria-labelledby="h-contact-form">
     <h2 id="h-contact-form" class="flex items-center gap-2.5 text-2xl font-bold tracking-tight">
         <span class="grid size-9 place-items-center rounded-full bg-gradient-to-br from-brand-700 to-coral text-white"><x-icon name="mail" class="size-4" /></span>
         Send us a message
@@ -41,7 +41,7 @@
         @php $picked = (array) old('topics', []); @endphp
         <fieldset @error('topics') aria-describedby="cf-e-topics" @enderror>
             <legend class="text-sm font-semibold">What can we help you with? <span class="font-normal text-muted">Select all that apply</span></legend>
-            <div class="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-2 grid gap-2 sm:grid-cols-2">
                 @foreach (\App\Http\Controllers\Storefront\ContactController::TOPICS as $i => $topic)
                     <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-line bg-white px-3.5 py-2 text-[14px] transition hover:border-brand-500 has-[:checked]:border-brand-700 has-[:checked]:bg-brand-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500/40">
                         <input type="checkbox" name="topics[]" value="{{ $topic }}" @checked(in_array($topic, $picked, true)) class="size-4 shrink-0 rounded border-line accent-brand-700">
