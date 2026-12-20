@@ -3,7 +3,7 @@
         @include('storefront.partials.checkout-steps', ['step' => 3])
 
         <div class="mx-auto mt-8 max-w-xl">
-            <div class="overflow-hidden rounded-[1.75rem] bg-white shadow-[0_30px_60px_-30px_rgb(10_19_48/0.55)] ring-1 ring-brand-100">
+            <div class="overflow-hidden rounded-[1.75rem] bg-white shadow-[0_30px_60px_-30px_rgb(6_16_58/0.55)] ring-1 ring-brand-100">
                 <div class="bg-navy-velvet border-b gold-hairline px-6 py-7 text-center text-white">
                     <p class="text-[13px] font-semibold uppercase tracking-[0.16em] text-white/75">Order {{ $order->number }}</p>
                     <h1 class="mt-2 text-[1.9rem] font-bold leading-tight">Pay <span class="text-gold-shine">₹{{ number_format((float) $order->total, 2) }}</span> by UPI</h1>
@@ -24,7 +24,7 @@
                             <span x-ref="id">{{ $upi['id'] }}</span>
                             <button type="button" @click="copy" class="rounded-full border-2 border-brand-800 px-3 py-0.5 font-sans text-xs font-semibold text-brand-900 hover:bg-brand-800 hover:text-white"><span x-text="copyLabel">Copy</span></button>
                         </p>
-                        <a href="{{ $upiLink }}" class="btn mt-4 min-h-12 gap-2 whitespace-nowrap rounded-full bg-gold-shine shine-sweep px-6 text-base font-semibold text-brand-900 shadow-card lg:hidden">Pay in UPI app <x-icon name="arrow-right" class="size-4" /></a>
+                        <a href="{{ $upiLink }}" class="btn mt-4 min-h-12 gap-2 whitespace-nowrap rounded-full bg-gold-shine px-6 text-base font-semibold text-brand-900 shadow-card lg:hidden">Pay in UPI app <x-icon name="arrow-right" class="size-4" /></a>
                         <p class="mt-2 text-center text-xs text-muted lg:hidden">On this phone? Tap the button, or pay the UPI ID above from your app.</p>
                     </div>
 

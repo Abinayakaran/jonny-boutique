@@ -1,12 +1,12 @@
 {{-- Promo banner. $banner (Banner), $pic (?Media), $dark (bool: deep wine-to-coral gradient, else a blush-peach-lilac gradient). --}}
 @php $script = \App\Support\HomeContent::get('promo_script'); @endphp
-<div class="relative grid items-center overflow-hidden rounded-[2rem] md:grid-cols-[1.1fr_1fr] {{ $dark ? 'bg-[linear-gradient(115deg,#0a1330_0%,#0e1a3a_38%,#1d2f5a_72%,#2f4573_100%)] text-white' : 'bg-[linear-gradient(115deg,#f5f0e6_0%,#f5f0e6_50%,#e4e8f1_100%)] text-ink' }}">
+<div class="relative grid items-center overflow-hidden rounded-[2rem] md:grid-cols-[1.1fr_1fr] {{ $dark ? 'bg-[linear-gradient(115deg,#06103a_0%,#0b1a52_38%,#1c3380_72%,#2f4797_100%)] text-white' : 'bg-[linear-gradient(115deg,#f5f0e6_0%,#f5f0e6_50%,#e1e6f4_100%)] text-ink' }}">
     {{-- Colour glows, dots and sparkles --}}
     <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-        <span class="absolute -left-20 -top-24 size-80 rounded-full blur-3xl {{ $dark ? 'bg-[#1d2f5a]/35' : 'bg-gold-light/50' }}"></span>
-        <span class="absolute -bottom-28 left-[40%] size-80 rounded-full blur-3xl {{ $dark ? 'bg-[#c2a25a]/30' : 'bg-apricot/70' }}"></span>
+        <span class="absolute -left-20 -top-24 size-80 rounded-full blur-3xl {{ $dark ? 'bg-[#1c3380]/35' : 'bg-gold-light/50' }}"></span>
+        <span class="absolute -bottom-28 left-[40%] size-80 rounded-full blur-3xl {{ $dark ? 'bg-[#e0a93b]/30' : 'bg-apricot/70' }}"></span>
         <span class="absolute inset-0 [background-size:22px_22px] {{ $dark ? 'bg-[radial-gradient(rgb(255_255_255/0.08)_1px,transparent_1px)]' : 'bg-[radial-gradient(rgb(20_36_74/0.07)_1px,transparent_1px)]' }}"></span>
-        <x-icon name="sparkle" class="floaty absolute left-[46%] top-[14%] hidden size-5 md:block {{ $dark ? 'text-[#c2a25a]' : 'text-brand-500' }}" style="--d:0.6" />
+        <x-icon name="sparkle" class="floaty absolute left-[46%] top-[14%] hidden size-5 md:block {{ $dark ? 'text-[#e0a93b]' : 'text-brand-500' }}" style="--d:0.6" />
         <span class="floaty absolute bottom-[16%] left-[52%] hidden size-3 rounded-full md:block {{ $dark ? 'bg-lilac' : 'bg-coral' }}" style="--d:1.4"></span>
     </div>
 
@@ -17,7 +17,7 @@
         <h2 class="mt-4 max-w-md text-[1.9rem] font-bold leading-[1.2] sm:text-[2.5rem]">{{ $banner->title }}</h2>
         @if ($banner->subtitle)<p class="mt-3 max-w-md text-[15px] leading-relaxed {{ $dark ? 'text-white/80' : 'text-ink/70' }}">{{ $banner->subtitle }}</p>@endif
         @if ($banner->cta_url)
-            <a href="{{ $banner->cta_url }}" class="btn mt-7 min-h-12 gap-2 rounded-full px-7 text-sm font-semibold transition hover:-translate-y-0.5 {{ $dark ? 'bg-[#fbf8f1] text-brand-900 shadow-card hover:bg-white' : 'bg-gold-shine shine-sweep text-brand-900 shadow-card hover:brightness-105' }}">
+            <a href="{{ $banner->cta_url }}" class="btn mt-7 min-h-12 gap-2 rounded-full px-7 text-sm font-semibold transition {{ $dark ? 'bg-[#fbf8f1] text-brand-900 shadow-card hover:bg-white' : 'bg-gold-shine text-brand-900 shadow-card hover:brightness-105' }}">
                 {{ $banner->cta_label ?: 'Shop the collection' }} <x-icon name="arrow-right" class="size-4" />
             </a>
         @endif
@@ -25,14 +25,14 @@
     @if ($pic && $pic instanceof \App\Models\Media && $pic->is_cutout)
         {{-- A cut-out model stands free on a colour circle, with the handwritten line --}}
         <div class="relative h-96 md:h-full md:min-h-[26rem]">
-            <span class="pointer-events-none absolute bottom-[-20%] left-1/2 size-[20rem] -translate-x-1/2 rounded-full sm:size-[24rem] md:left-auto md:right-[2%] md:translate-x-0 {{ $dark ? 'bg-[conic-gradient(from_180deg,#c2a25a,#c2a25a,#c2a25a,#2f4573,#c2a25a)] opacity-90' : 'bg-[conic-gradient(from_180deg,#c2a25a,#f5f0e6,#2f4573,#c2a25a)]' }}" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute bottom-[-20%] left-1/2 size-[20rem] -translate-x-1/2 rounded-full sm:size-[24rem] md:left-auto md:right-[2%] md:translate-x-0 {{ $dark ? 'bg-[conic-gradient(from_180deg,#e0a93b,#e0a93b,#e0a93b,#2f4797,#e0a93b)] opacity-90' : 'bg-[conic-gradient(from_180deg,#e0a93b,#f5f0e6,#2f4797,#e0a93b)]' }}" aria-hidden="true"></span>
             <x-leaf-sprig class="absolute bottom-4 left-[12%] h-36 w-24 -rotate-[24deg] {{ $dark ? 'text-[#ece2c8]/50' : 'text-brand-500/50' }}" />
             <div class="absolute inset-x-0 bottom-0 top-16 flex justify-center md:top-5 md:justify-end md:pr-[14%]">
                 <x-picture :image="$pic" :width="800" sizes="(min-width:768px) 22rem, 60vw" alt="" class="h-full w-auto max-w-none object-contain object-bottom drop-shadow-[0_20px_24px_rgb(0_0_0/0.3)]" />
             </div>
             @if ($script !== '')
                 <p class="script absolute left-4 top-6 flex -rotate-6 items-center gap-2 text-[2.1rem] leading-none sm:left-2 sm:text-[2.6rem] md:top-[30%] {{ $dark ? 'text-gradient-warm' : 'text-gradient' }}">
-                    {{ $script }} <x-icon name="heart" class="size-6 fill-current {{ $dark ? 'text-[#c2a25a]' : 'text-coral' }}" />
+                    {{ $script }} <x-icon name="heart" class="size-6 fill-current {{ $dark ? 'text-[#e0a93b]' : 'text-coral' }}" />
                 </p>
             @endif
         </div>

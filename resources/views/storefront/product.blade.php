@@ -248,10 +248,10 @@
                                 </div>
                                 <div class="grid grid-cols-2 gap-2.5">
                                     <button type="submit" :disabled="!canBuy" class="btn min-h-12 gap-1.5 whitespace-nowrap rounded-full px-3 text-[15px] lg:px-2 lg:text-sm 2xl:px-3 2xl:text-[15px] bg-brand-800 font-semibold text-white shadow-[0_0_0_1.5px_var(--color-gold-light)] transition hover:bg-brand-900 disabled:cursor-not-allowed disabled:opacity-50"><x-icon name="bag" class="size-5 shrink-0 lg:hidden 2xl:block" /> Add to cart</button>
-                                    <button type="submit" name="buy_now" value="1" :disabled="!canBuy" class="btn min-h-12 gap-1.5 whitespace-nowrap rounded-full px-3 text-[15px] lg:px-2 lg:text-sm 2xl:px-3 2xl:text-[15px] bg-gold-shine shine-sweep font-semibold text-brand-900 transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50">Buy now <x-icon name="arrow-right" class="size-4 shrink-0" /></button>
+                                    <button type="submit" name="buy_now" value="1" :disabled="!canBuy" class="btn min-h-12 gap-1.5 whitespace-nowrap rounded-full px-3 text-[15px] lg:px-2 lg:text-sm 2xl:px-3 2xl:text-[15px] bg-gold-shine font-semibold text-brand-900 transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50">Buy now <x-icon name="arrow-right" class="size-4 shrink-0" /></button>
                                 </div>
                                 @guest('customer')
-                                    <p class="text-center text-xs text-muted"><a href="{{ route('account.login') }}" class="font-semibold text-brand-800 underline decoration-[#c9a95e] underline-offset-2">Log in</a> or <a href="{{ route('account.register') }}" class="font-semibold text-brand-800 underline decoration-[#c9a95e] underline-offset-2">create an account</a> to add to cart and buy.</p>
+                                    <p class="text-center text-xs text-muted"><a href="{{ route('account.login') }}" class="font-semibold text-brand-800 underline decoration-[#e0a93b] underline-offset-2">Log in</a> or <a href="{{ route('account.register') }}" class="font-semibold text-brand-800 underline decoration-[#e0a93b] underline-offset-2">create an account</a> to add to cart and buy.</p>
                                 @endguest
                                 <p class="text-center text-xs text-muted" x-show="!hasSize">Select a size to add it to your cart.</p>
                                 @error('variant_id')<p class="text-sm font-semibold text-deal" role="alert">{{ $message }}</p>@enderror
@@ -348,7 +348,7 @@
             <div class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 p-3 shadow-lift backdrop-blur lg:hidden" style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom))">
                 <div class="grid grid-cols-2 gap-2">
                     <a href="#buy-here" class="btn min-h-11 gap-1.5 whitespace-nowrap rounded-full px-3 bg-brand-800 font-semibold text-white shadow-[0_0_0_1.5px_var(--color-gold-light)]"><x-icon name="bag" class="size-4" /> Add to cart</a>
-                    <a href="#buy-here" class="btn min-h-11 gap-1.5 whitespace-nowrap rounded-full px-3 bg-gold-shine shine-sweep font-semibold text-brand-900">Buy now</a>
+                    <a href="#buy-here" class="btn min-h-11 gap-1.5 whitespace-nowrap rounded-full px-3 bg-gold-shine font-semibold text-brand-900">Buy now</a>
                 </div>
                 @if ($fitChart)
                     <button type="button" class="mt-2 w-full text-center text-sm font-semibold text-brand-700 underline underline-offset-4" x-data="fitTrigger" @click="open">Not sure of your size? Check My Size</button>
@@ -359,7 +359,7 @@
             <div class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 p-3 shadow-lift backdrop-blur lg:hidden" style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom))">
                 <div class="grid grid-cols-2 gap-2">
                     <button type="button" class="btn min-h-11 gap-2 rounded-full border-2 border-brand-800 bg-white font-semibold text-brand-800" x-data="fitTrigger" @click="open"><x-icon name="ruler" class="size-4" /> Check My Size</button>
-                    <a href="#compare-heading" class="btn min-h-11 rounded-full bg-gold-shine shine-sweep font-semibold text-brand-900">Compare prices</a>
+                    <a href="#compare-heading" class="btn min-h-11 rounded-full bg-gold-shine font-semibold text-brand-900">Compare prices</a>
                 </div>
             </div>
             <div class="h-20 lg:hidden" aria-hidden="true"></div>

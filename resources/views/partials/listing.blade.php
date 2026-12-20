@@ -33,7 +33,7 @@
 <div class="grid gap-6 lg:grid-cols-[260px_1fr] lg:gap-8">
     <aside class="hidden lg:block" aria-label="Filters">
         <div class="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto rounded-2xl border border-line/70 bg-white shadow-card">
-            <div class="flex items-center justify-between gap-2 border-b border-line/70 bg-[linear-gradient(120deg,#eef1f7,#eef1f7)] px-5 py-4">
+            <div class="flex items-center justify-between gap-2 border-b border-line/70 bg-[linear-gradient(120deg,#eef1fa,#eef1fa)] px-5 py-4">
                 <p class="flex items-center gap-2 text-[15px] font-bold uppercase tracking-[0.08em] text-ink"><x-icon name="filter" class="size-5 text-brand-700" /> Filters</p>
                 @if ($applied->isNotEmpty())<a href="{{ $clearUrl }}" class="text-[12.5px] font-semibold text-brand-700 hover:underline">Clear all ({{ $applied->count() }})</a>@endif
             </div>

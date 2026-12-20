@@ -23,7 +23,7 @@
                         @foreach ($links as $key => [$label, $icon, $url])
                             <li>
                                 <a href="{{ $url }}" @if ($active === $key) aria-current="page" @endif
-                                    class="flex items-center gap-3 px-4 py-3.5 text-[15px] font-semibold transition {{ $active === $key ? 'bg-[#eef1f7] text-brand-900 shadow-[inset_4px_0_0_#c9a95e]' : 'text-ink hover:bg-sand' }}">
+                                    class="flex items-center gap-3 px-4 py-3.5 text-[15px] font-semibold transition {{ $active === $key ? 'bg-[#eef1fa] text-brand-900 shadow-[inset_4px_0_0_#e0a93b]' : 'text-ink hover:bg-sand' }}">
                                     <x-icon :name="$icon" class="size-5 text-brand-700" /> {{ $label }}
                                     <x-icon name="arrow-right" class="ml-auto size-4 text-muted" />
                                 </a>

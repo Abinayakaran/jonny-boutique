@@ -34,7 +34,7 @@
                 <a href="{{ $navCategories->first()?->url() ?? route('search') }}" class="inline-flex items-center gap-1 transition {{ $navLink(request()->routeIs('category.*')) }}">Shop <x-icon name="chevron-down" class="size-4 transition group-hover/shop:rotate-180" /></a>
                 {{-- Mega menu: full width under the header, a photo tile for every category and an offer card --}}
                 <div class="invisible absolute inset-x-0 top-full z-50 translate-y-2 opacity-0 transition duration-200 group-hover/shop:visible group-hover/shop:translate-y-0 group-hover/shop:opacity-100 group-focus-within/shop:visible group-focus-within/shop:translate-y-0 group-focus-within/shop:opacity-100">
-                    <div class="border-y border-line bg-white shadow-[0_30px_50px_-30px_rgb(10_19_48/0.35)]">
+                    <div class="border-y border-line bg-white shadow-[0_30px_50px_-30px_rgb(6_16_58/0.35)]">
                         <div class="container-page grid gap-8 py-8 xl:grid-cols-[1fr_19rem]">
                             <div class="grid gap-8 {{ $navCategories->count() > 1 ? 'md:grid-cols-2' : '' }}">
                                 @foreach ($navCategories as $cat)
@@ -63,9 +63,9 @@
                                     </div>
                                 @endforeach
                             </div>
-                            <div class="relative hidden overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#0a1330_0%,#14244a_55%,#c2a25a_100%)] p-6 text-white xl:block">
+                            <div class="relative hidden overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#06103a_0%,#132569_55%,#e0a93b_100%)] p-6 text-white xl:block">
                                 <span class="pointer-events-none absolute -right-10 -top-10 size-36 rounded-full bg-white/10" aria-hidden="true"></span>
-                                <p class="inline-flex items-center gap-1.5 rounded-full bg-[#c2a25a] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-900"><x-icon name="sparkle" class="size-3" /> Today’s offers</p>
+                                <p class="inline-flex items-center gap-1.5 rounded-full bg-[#e0a93b] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-900"><x-icon name="sparkle" class="size-3" /> Today’s offers</p>
                                 @if ($navExtras['deal'] > 0)
                                     <p class="mt-4 text-[13px] text-white/80">Save up to</p>
                                     <p class="text-[2.6rem] font-bold leading-none">{{ $navExtras['deal'] }}% <span class="text-lg font-semibold">off MRP</span></p>
@@ -130,7 +130,7 @@
             @php $shopper = auth('customer')->user(); @endphp
             <div class="group relative">
                 <a href="{{ $shopper ? route('account.show') : route('account.login') }}" aria-label="{{ $shopper ? 'My account, '.$shopper->name : 'Log in or sign up' }}"
-                   class="relative grid size-10 place-items-center rounded-full text-ink transition hover:bg-brand-50 hover:text-brand-700 sm:size-11 {{ $shopper ? 'ring-2 ring-[#c9a95e]' : '' }}">
+                   class="relative grid size-10 place-items-center rounded-full text-ink transition hover:bg-brand-50 hover:text-brand-700 sm:size-11 {{ $shopper ? 'ring-2 ring-[#e0a93b]' : '' }}">
                     @if ($shopper)
                         <span class="bg-gold-shine grid size-8 place-items-center rounded-full font-display text-[15px] font-bold text-brand-900" aria-hidden="true">{{ mb_strtoupper(mb_substr($shopper->name, 0, 1)) }}</span>
                     @else
@@ -138,7 +138,7 @@
                     @endif
                 </a>
                 <div class="invisible absolute right-0 top-full z-40 w-64 pt-2 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                    <div class="overflow-hidden rounded-2xl bg-white text-ink shadow-[0_24px_50px_-18px_rgb(10_19_48/0.45)] ring-1 ring-line">
+                    <div class="overflow-hidden rounded-2xl bg-white text-ink shadow-[0_24px_50px_-18px_rgb(6_16_58/0.45)] ring-1 ring-line">
                         @if ($shopper)
                             <p class="border-b border-line bg-sand px-4 py-3 text-sm">Hello, <strong>{{ $shopper->name }}</strong></p>
                         @else

@@ -265,7 +265,7 @@ Alpine.data('buyBox', () => ({
     },
     get stockClass() {
         if (this.left < 1) return 'text-deal';
-        return this.left <= this.low ? 'text-[#14244a]' : 'text-[#15803d]';
+        return this.left <= this.low ? 'text-[#132569]' : 'text-[#15803d]';
     },
     openFit() {
         window.dispatchEvent(new CustomEvent('open-fit'));
@@ -308,7 +308,7 @@ Alpine.data('buyBox', () => ({
 Alpine.data('upiQr', () => ({
     copyLabel: 'Copy',
     init() {
-        QRCode.toCanvas(this.$refs.canvas, this.$el.dataset.link, { width: 240, margin: 1, errorCorrectionLevel: 'M', color: { dark: '#0a1330', light: '#ffffff' } });
+        QRCode.toCanvas(this.$refs.canvas, this.$el.dataset.link, { width: 240, margin: 1, errorCorrectionLevel: 'M', color: { dark: '#06103a', light: '#ffffff' } });
     },
     copy() {
         navigator.clipboard?.writeText(this.$refs.id.textContent.trim()).then(() => {

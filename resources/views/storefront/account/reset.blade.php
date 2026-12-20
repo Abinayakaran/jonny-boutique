@@ -13,7 +13,7 @@
         </div>
         <p class="-mt-2 text-xs text-muted">At least 8 characters, with letters and numbers.</p>
         @error('password')<p class="text-sm font-semibold text-[#b91c1c]">{{ $message }}</p>@enderror
-        <button type="submit" class="btn min-h-13 w-full gap-2 rounded-full bg-gold-shine shine-sweep text-base font-bold text-brand-900 shadow-card hover:brightness-105">Save new password <x-icon name="check" class="size-4" /></button>
+        <button type="submit" class="btn min-h-13 w-full gap-2 rounded-full bg-gold-shine text-base font-bold text-brand-900 shadow-card hover:brightness-105">Save new password <x-icon name="check" class="size-4" /></button>
     </form>
     <p class="mt-6 text-center text-sm"><a href="{{ route('account.forgot') }}" class="font-semibold text-brand-700 hover:underline">Send the code again</a></p>
 </x-account.auth-card>

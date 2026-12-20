@@ -6,7 +6,7 @@
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fbf8f1;padding:24px 12px">
 <tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden">
-    <tr><td style="background:#0e1a3a;padding:24px;color:#ffffff">
+    <tr><td style="background:#0b1a52;padding:24px;color:#ffffff">
         <p style="margin:0;font-size:13px;letter-spacing:2px;text-transform:uppercase;opacity:.8">{{ $site }}</p>
         <h1 style="margin:8px 0 0;font-size:22px">New website enquiry</h1>
         <p style="margin:6px 0 0;font-size:14px;opacity:.9">From the Contact Us page · {{ now()->format('j M Y, g:i A') }}</p>
@@ -14,9 +14,9 @@
     <tr><td style="padding:24px">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px">
             <tr><td style="padding:8px 0;border-bottom:1px solid #e9e3d6;color:#5e6577;width:90px">Name</td><td style="padding:8px 0;border-bottom:1px solid #e9e3d6">{{ $enquiry['name'] }}</td></tr>
-            <tr><td style="padding:8px 0;border-bottom:1px solid #e9e3d6;color:#5e6577">Email</td><td style="padding:8px 0;border-bottom:1px solid #e9e3d6"><a href="mailto:{{ $enquiry['email'] }}" style="color:#0e1a3a">{{ $enquiry['email'] }}</a></td></tr>
+            <tr><td style="padding:8px 0;border-bottom:1px solid #e9e3d6;color:#5e6577">Email</td><td style="padding:8px 0;border-bottom:1px solid #e9e3d6"><a href="mailto:{{ $enquiry['email'] }}" style="color:#0b1a52">{{ $enquiry['email'] }}</a></td></tr>
             @if (! empty($enquiry['phone']))
-                <tr><td style="padding:8px 0;border-bottom:1px solid #e9e3d6;color:#5e6577">Phone</td><td style="padding:8px 0;border-bottom:1px solid #e9e3d6"><a href="tel:{{ preg_replace('/[^0-9+]/', '', $enquiry['phone']) }}" style="color:#0e1a3a">{{ $enquiry['phone'] }}</a></td></tr>
+                <tr><td style="padding:8px 0;border-bottom:1px solid #e9e3d6;color:#5e6577">Phone</td><td style="padding:8px 0;border-bottom:1px solid #e9e3d6"><a href="tel:{{ preg_replace('/[^0-9+]/', '', $enquiry['phone']) }}" style="color:#0b1a52">{{ $enquiry['phone'] }}</a></td></tr>
             @endif
             @if (! empty($enquiry['subject']))
                 <tr><td style="padding:8px 0;border-bottom:1px solid #e9e3d6;color:#5e6577">Help with</td><td style="padding:8px 0;border-bottom:1px solid #e9e3d6">{{ $enquiry['subject'] }}</td></tr>

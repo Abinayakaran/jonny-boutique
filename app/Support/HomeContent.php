@@ -62,9 +62,9 @@ class HomeContent
         ]],
         'fit' => ['Smart Fit banner', 'Links to a product that has a verified size chart. Hidden when none has one.', [
             'fit_show' => ['toggle', 'Show this section', '1'],
-            'fit_eyebrow' => ['text', 'Small heading', 'Smart Fit · free size check', 60],
-            'fit_heading' => ['text', 'Heading', 'Know your size before you buy.', 80],
-            'fit_text' => ['textarea', 'Text', 'Enter your measurements, or measure a piece you already love. We compare them with this garment’s own chart. Nothing leaves your phone, and no login is needed.', 260],
+            'fit_eyebrow' => ['text', 'Small heading', 'Smart Fit · your personal size guide', 60],
+            'fit_heading' => ['text', 'Heading', 'Your perfect fit, made effortless.', 80],
+            'fit_text' => ['textarea', 'Text', 'Share a few simple measurements, or those of a piece you already love, and we’ll gently match them to this garment’s own size chart. It’s free, stays private on your phone and needs no login.', 260],
             'fit_image' => ['image', 'Photo (optional — replaces the size scale)'],
         ]],
         'new' => ['New arrivals', 'The eight most recently published products.', [

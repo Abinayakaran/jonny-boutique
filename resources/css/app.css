@@ -15,44 +15,44 @@
     --font-script: 'Noto Serif Variable', Georgia, serif;
 
     /* Style Journey palette: Ivory White, Midnight Navy Blue, minimal Gold accents */
-    --color-ink: #070f29;           /* midnight navy text */
+    --color-ink: #060d2e;           /* midnight navy text */
     --color-muted: #3f4659;         /* secondary text, still clearly readable */
     --color-line: #e6dfd0;          /* warm ivory hairline */
     --color-sand: #fbf8f1;          /* ivory page background */
     --color-sand-dark: #f3eee3;     /* behind photos */
     --color-sage: #f7f3ea;
 
-    --color-brand-50: #eef1f7;
-    --color-brand-100: #dce2ee;
-    --color-brand-200: #bac5db;
-    --color-brand-300: #8f9ebe;
-    --color-brand-400: #5f7298;
-    --color-brand-500: #2f4573;
-    --color-brand-600: #1d2f5a;
-    --color-brand-700: #14244a;
-    --color-brand-800: #0e1a3a;     /* midnight navy */
-    --color-brand-900: #0a1330;
+    --color-brand-50: #eef1fa;
+    --color-brand-100: #dde3f4;
+    --color-brand-200: #bac5e6;
+    --color-brand-300: #8b9bd0;
+    --color-brand-400: #5a6fb3;
+    --color-brand-500: #2f4797;
+    --color-brand-600: #1c3380;
+    --color-brand-700: #132569;
+    --color-brand-800: #0b1a52;     /* royal navy (logo) */
+    --color-brand-900: #06103a;
 
-    --color-gold: #7f611c;          /* gold for text on ivory (readable) */
-    --color-gold-light: #c9a95e;    /* gold on navy */
-    --color-gold-pale: #f2e9d3;
+    --color-gold: #8a5a0c;          /* logo gold, deepened so text on ivory stays readable */
+    --color-gold-light: #e0a93b;    /* logo gold (on navy) */
+    --color-gold-pale: #f8ecd2;
     --color-cream: #f5f0e6;
     --color-blushbg: #f3efe6;
-    --color-charcoal: #0a1330;
+    --color-charcoal: #06103a;
 
-    --color-accent: #14244a;
+    --color-accent: #132569;
     --color-deal: #b42318;
-    --color-fit: #14244a;
+    --color-fit: #132569;
 
     /* Older accent names, now quiet ivory / navy tones */
-    --color-peach: #f2e9d3;
+    --color-peach: #f8ecd2;
     --color-butter: #fbf8f1;
     --color-mint: #eef1f7;
     --color-blush: #e4e8f1;
-    --color-coral: #1d2f5a;
+    --color-coral: #1c3380;
     --color-apricot: #efe8da;
     --color-lilac: #e4e8f1;
-    --color-lilac-deep: #2f4573;
+    --color-lilac-deep: #2f4797;
     --color-mint-soft: #eef1f7;
 
     --color-amazon: #ffd27a;
@@ -110,7 +110,7 @@
 }
 
 @utility btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition duration-300 active:scale-[0.98] disabled:opacity-50;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors duration-150 disabled:opacity-50;
 }
 
 @utility chip {
@@ -129,12 +129,11 @@
 @layer components {
     .container-page { @apply mx-auto w-full max-w-[1440px] px-4 lg:px-8; }
 
-    /* Buttons: rounded pills; they rise on hover and press on click. */
     /* Buttons: clearly highlighted. Navy with a gold edge; ghost buttons get a firm navy outline. */
-    .btn-primary { @apply btn rounded-full bg-brand-800 px-6 font-semibold text-white shadow-[0_0_0_1.5px_var(--color-gold-light),0_10px_22px_-10px_rgb(10_19_48/0.75)] hover:-translate-y-0.5 hover:bg-brand-900; }
-    .btn-ghost { @apply btn rounded-full border-2 border-brand-800 bg-white font-semibold text-brand-800 hover:-translate-y-0.5 hover:bg-brand-50; }
-    .btn-line { @apply btn rounded-full border-2 border-current px-6 font-semibold hover:-translate-y-0.5; }
-    .btn-soft { @apply btn rounded-full bg-brand-100 px-6 font-semibold text-brand-800 hover:-translate-y-0.5 hover:bg-white; }
+    .btn-primary { @apply btn rounded-full bg-brand-800 px-6 font-semibold text-white shadow-[0_0_0_1.5px_var(--color-gold-light),0_10px_22px_-10px_rgb(10_19_48/0.75)] hover:bg-brand-900; }
+    .btn-ghost { @apply btn rounded-full border-2 border-brand-800 bg-white font-semibold text-brand-800 hover:bg-brand-50; }
+    .btn-line { @apply btn rounded-full border-2 border-current px-6 font-semibold; }
+    .btn-soft { @apply btn rounded-full bg-brand-100 px-6 font-semibold text-brand-800 hover:bg-white; }
 
     .card { @apply rounded-2xl border border-line bg-white; }
 
@@ -231,41 +230,23 @@
     .admin-table tbody tr:hover { background: var(--color-cream); }
 }
 
-/* ── Shining gold accents (metallic gradient that slowly glides; still on reduced motion) ── */
+/* ── Logo gold accents: a still metallic gradient (no animation) ── */
 @utility text-gold-shine {
-    background-image: linear-gradient(100deg, #7f611c 0%, #b08a3a 20%, #e9cf85 38%, #fff1c4 46%, #c9a95e 56%, #7f611c 74%, #b08a3a 88%, #e9cf85 100%);
-    background-size: 220% 100%;
+    background-image: linear-gradient(180deg, #f7d27a 0%, #e0a93b 48%, #b9780f 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: gold-shine 5s linear infinite;
 }
 @utility bg-gold-shine {
-    background-image: linear-gradient(100deg, #a8842f 0%, #d4b26a 22%, #f6e3a6 42%, #fff4cf 50%, #d4b26a 62%, #a8842f 82%, #d4b26a 100%);
-    background-size: 220% 100%;
-    color: #0a1330;
-    box-shadow: 0 0 0 1px rgb(127 97 28 / 0.55), 0 10px 24px -10px rgb(168 132 47 / 0.85);
-    animation: gold-shine 5s linear infinite;
+    background-image: linear-gradient(180deg, #f4c862 0%, #e0a93b 55%, #c98a1f 100%);
+    color: #06103a;
+    box-shadow: 0 0 0 1px rgb(185 120 15 / 0.55), 0 8px 20px -10px rgb(185 120 15 / 0.7);
 }
 @utility bg-navy-velvet {
     background-color: var(--color-brand-900);
-    background-image: radial-gradient(120% 80% at 15% 0%, rgb(47 69 115 / 0.35), transparent 55%), radial-gradient(90% 70% at 100% 100%, rgb(20 36 74 / 0.6), transparent 60%);
+    background-image: radial-gradient(120% 80% at 15% 0%, rgb(47 71 151 / 0.35), transparent 55%), radial-gradient(90% 70% at 100% 100%, rgb(19 37 105 / 0.55), transparent 60%);
 }
-@utility gold-glow { box-shadow: 0 0 0 2px #c9a95e, 0 0 16px rgb(233 207 133 / 0.55); }
-@utility gold-hairline { border-image: linear-gradient(90deg, transparent, #a8842f, #f6e3a6, #d4b26a, #a8842f, transparent) 1; }
+@utility gold-glow { box-shadow: 0 0 0 2px #e0a93b, 0 0 14px rgb(224 169 59 / 0.45); }
+@utility gold-hairline { border-image: linear-gradient(90deg, transparent, #b9780f, #f7d27a, #e0a93b, #b9780f, transparent) 1; }
 
-@layer components {
-    /* Light sweep across a button on hover */
-    .shine-sweep { position: relative; overflow: hidden; isolation: isolate; }
-    .shine-sweep::after {
-        content: ''; position: absolute; inset: -20% auto -20% -60%; width: 45%; z-index: 1; pointer-events: none;
-        background: linear-gradient(100deg, transparent, rgb(255 248 220 / 0.7), transparent);
-        transform: skewX(-20deg); transition: left 0.7s var(--ease-out-soft);
-    }
-    .shine-sweep:hover::after, .shine-sweep:focus-visible::after { left: 120%; }
-    @keyframes gold-shine { from { background-position: 0% 50%; } to { background-position: -220% 50%; } }
-    @media (prefers-reduced-motion: reduce) {
-        .text-gold-shine, .bg-gold-shine { animation: none; }
-        .shine-sweep::after { display: none; }
-    }
-}
+/* .shine-sweep is kept as a no-op class: buttons no longer animate. */

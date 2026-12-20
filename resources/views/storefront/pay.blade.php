@@ -13,25 +13,25 @@
             @include('storefront.partials.checkout-steps', ['step' => 3])
 
             <div class="mx-auto mt-8 max-w-xl" x-data="razorpayPay" data-options='@json($checkout)'>
-                <div class="overflow-hidden rounded-[1.75rem] bg-white shadow-[0_30px_60px_-30px_rgb(10_19_48/0.55)] ring-1 ring-brand-100">
-                    <div class="relative overflow-hidden bg-[linear-gradient(120deg,#0a1330_0%,#0a1330_42%,#14244a_75%,#14244a_100%)] px-6 py-7 text-center text-white">
-                        <span class="pointer-events-none absolute -left-10 -top-12 size-40 rounded-full bg-[#2f4573]/30 blur-2xl" aria-hidden="true"></span>
+                <div class="overflow-hidden rounded-[1.75rem] bg-white shadow-[0_30px_60px_-30px_rgb(6_16_58/0.55)] ring-1 ring-brand-100">
+                    <div class="relative overflow-hidden bg-[linear-gradient(120deg,#06103a_0%,#06103a_42%,#132569_75%,#132569_100%)] px-6 py-7 text-center text-white">
+                        <span class="pointer-events-none absolute -left-10 -top-12 size-40 rounded-full bg-[#2f4797]/30 blur-2xl" aria-hidden="true"></span>
                         <span class="pointer-events-none absolute -right-10 -bottom-16 size-40 rounded-full bg-coral/40 blur-2xl" aria-hidden="true"></span>
                         <p class="relative text-[13px] font-semibold uppercase tracking-[0.16em] text-white/75">Order {{ $order->number }}</p>
                         <h1 class="relative mt-2 text-[1.9rem] font-bold leading-tight">Pay <span class="text-gradient-warm">₹{{ number_format((float) $order->total, 2) }}</span></h1>
                         <p class="relative mt-1 text-sm text-white/80">UPI · Cards · Netbanking · Wallets</p>
                         @if ($testMode)
-                            <span class="relative mt-3 inline-flex rounded-full bg-[#c2a25a] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-900">Test mode · no real money</span>
+                            <span class="relative mt-3 inline-flex rounded-full bg-[#e0a93b] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-900">Test mode · no real money</span>
                         @endif
                     </div>
 
                     <div class="space-y-4 p-6">
                         @error('payment')<p class="rounded-xl bg-[#fee2e2] px-4 py-3 text-sm font-semibold text-[#b91c1c]" role="alert">{{ $message }}</p>@enderror
                         <p class="rounded-xl bg-[#fee2e2] px-4 py-3 text-sm font-semibold text-[#b91c1c]" role="alert" x-show="failed" x-cloak x-text="failure"></p>
-                        <p class="rounded-xl bg-[#f5f0e6] px-4 py-3 text-sm font-semibold text-[#14244a]" role="status" x-show="dismissed" x-cloak>Payment window closed. Your items are held for {{ $holdMinutes }} minutes, so you can try again.</p>
-                        <p class="rounded-xl bg-[#f5f0e6] px-4 py-3 text-sm font-semibold text-[#14244a]" role="alert" x-show="unavailable" x-cloak>The payment window could not load. Check your connection, turn off any blocker for this page, and press Pay again.</p>
+                        <p class="rounded-xl bg-[#f5f0e6] px-4 py-3 text-sm font-semibold text-[#132569]" role="status" x-show="dismissed" x-cloak>Payment window closed. Your items are held for {{ $holdMinutes }} minutes, so you can try again.</p>
+                        <p class="rounded-xl bg-[#f5f0e6] px-4 py-3 text-sm font-semibold text-[#132569]" role="alert" x-show="unavailable" x-cloak>The payment window could not load. Check your connection, turn off any blocker for this page, and press Pay again.</p>
 
-                        <button type="button" @click="open" :disabled="busy" class="btn min-h-14 w-full gap-2 rounded-full bg-gold-shine shine-sweep text-base font-semibold text-brand-900 shadow-card transition hover:-translate-y-0.5 hover:brightness-105 disabled:cursor-wait disabled:opacity-60">
+                        <button type="button" @click="open" :disabled="busy" class="btn min-h-14 w-full gap-2 rounded-full bg-gold-shine text-base font-semibold text-brand-900 shadow-card transition hover:brightness-105 disabled:cursor-wait disabled:opacity-60">
                             <x-icon name="lock" class="size-5" /> <span x-text="busy ? 'Confirming your payment…' : 'Pay securely now'">Pay securely now</span>
                         </button>
 

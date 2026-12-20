@@ -7,7 +7,7 @@
             <x-admin.field name="eyebrow" label="Small heading" :value="$banner->eyebrow" maxlength="60" placeholder="e.g. Festive edit" />
             <x-admin.field name="title" label="Headline" :value="$banner->title" required maxlength="120" />
             <x-admin.field name="subtitle" type="textarea" rows="2" label="Supporting text" :value="$banner->subtitle" maxlength="200" class="sm:col-span-2" />
-            <x-admin.field name="cta_label" label="Button text" :value="$banner->cta_label" maxlength="40" placeholder="Shop now" />
+            <x-admin.field name="cta_label" label="Button text" :value="$banner->cta_label" maxlength="40" placeholder="e.g. Shop now" help="Leave empty to show no button on this banner." />
             <x-admin.field name="cta_url" label="Button link" :value="$banner->cta_url" maxlength="255" placeholder="/category/kurtas" help="A path on this site (starting with /) or a full https:// link." />
             <x-admin.field name="starts_at" type="datetime-local" label="Show from" :value="$banner->starts_at?->format('Y-m-d\TH:i')" help="Optional" />
             <x-admin.field name="ends_at" type="datetime-local" label="Show until" :value="$banner->ends_at?->format('Y-m-d\TH:i')" help="Optional" />

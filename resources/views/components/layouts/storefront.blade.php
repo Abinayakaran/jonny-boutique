@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#0a1330">
+    <meta name="theme-color" content="#06103a">
     <meta name="format-detection" content="telephone=no">
     <x-seo.head :seo="$seo ?? \App\Support\Seo\SeoData::make($settings['site_name'])" :settings="$settings" />
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
@@ -20,7 +20,7 @@
     <main id="main" class="flex-1">
         @if (session('bag_status'))
             <div class="container-page pt-3" role="status">
-                <p class="flex items-center gap-3 rounded-2xl bg-[linear-gradient(110deg,#0a1330,#14244a_60%,#c2a25a)] px-4 py-3 text-sm font-medium text-white shadow-card">
+                <p class="flex items-center gap-3 rounded-2xl bg-[linear-gradient(110deg,#06103a,#132569_60%,#e0a93b)] px-4 py-3 text-sm font-medium text-white shadow-card">
                     <span class="grid size-8 shrink-0 place-items-center rounded-full bg-white/15"><x-icon name="bag" class="size-4" /></span>
                     <span class="flex-1">{{ session('bag_status') }}</span>
                     @if (session('bag_added'))

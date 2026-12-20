@@ -14,7 +14,7 @@
             <input id="password" name="password" type="password" autocomplete="current-password" required class="mt-1.5 h-12 w-full rounded-xl border-2 border-brand-200 bg-white px-4 text-[15px] text-ink focus:border-brand-800 focus:outline-none aria-[invalid=true]:border-[#dc2626]">
         </div>
         <label class="flex items-center gap-2 text-sm text-ink"><input type="checkbox" name="remember" value="1" class="size-4 accent-brand-800"> Keep me logged in on this device</label>
-        <button type="submit" class="btn min-h-13 w-full gap-2 rounded-full bg-gold-shine shine-sweep text-base font-bold text-brand-900 shadow-card hover:brightness-105">Log in <x-icon name="arrow-right" class="size-4" /></button>
+        <button type="submit" class="btn min-h-13 w-full gap-2 rounded-full bg-gold-shine text-base font-bold text-brand-900 shadow-card hover:brightness-105">Log in <x-icon name="arrow-right" class="size-4" /></button>
     </form>
-    <p class="mt-6 border-t border-line pt-5 text-center text-[15px] text-ink">New here? <a href="{{ route('account.register') }}" class="font-bold text-brand-800 underline decoration-[#c9a95e] decoration-2 underline-offset-4">Create an account</a></p>
+    <p class="mt-6 border-t border-line pt-5 text-center text-[15px] text-ink">New here? <a href="{{ route('account.register') }}" class="font-bold text-brand-800 underline decoration-[#e0a93b] decoration-2 underline-offset-4">Create an account</a></p>
 </x-account.auth-card>

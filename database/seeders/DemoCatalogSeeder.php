@@ -147,7 +147,7 @@ class DemoCatalogSeeder extends Seeder
         }
 
         Banner::insert([
-            ['eyebrow' => 'The new collection', 'title' => 'Everyday elegance.', 'subtitle' => 'Kurtas, dresses and tops made for every occasion – compare prices and buy on your favourite marketplace.', 'cta_label' => 'Shop women', 'cta_url' => $women->url(), 'theme' => 'sand', 'sort_order' => 1, 'is_active' => true, 'created_at' => now(), 'updated_at' => now()],
+            ['eyebrow' => 'The new collection', 'title' => 'Everyday elegance.', 'subtitle' => 'Kurtas, dresses and tops made for every occasion – compare prices and buy on your favourite marketplace.', 'cta_label' => null, 'cta_url' => $women->url(), 'theme' => 'sand', 'sort_order' => 1, 'is_active' => true, 'created_at' => now(), 'updated_at' => now()],
             ['eyebrow' => 'Festive edit', 'title' => 'Kurta sets that celebrate.', 'subtitle' => 'Coordinated sets with dupattas and palazzos, ready for every festival.', 'cta_label' => 'Explore kurta sets', 'cta_url' => $cats['set1']['model']->url(), 'theme' => 'plum', 'sort_order' => 2, 'is_active' => true, 'created_at' => now(), 'updated_at' => now()],
             ['eyebrow' => 'For him', 'title' => 'Linen shirts, easy weekends.', 'subtitle' => 'Breathable linen and cotton shirts in relaxed and slim fits.', 'cta_label' => 'Shop men', 'cta_url' => $men->url(), 'theme' => 'sage', 'sort_order' => 3, 'is_active' => true, 'created_at' => now(), 'updated_at' => now()],
         ]);

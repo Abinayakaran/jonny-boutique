@@ -21,7 +21,7 @@
                     @csrf
 
                     @if (! $paymentsReady)
-                        <p class="rounded-2xl bg-[#f5f0e6] px-4 py-3 text-sm font-semibold text-[#14244a]" role="alert">Online payment is being set up. Please check back soon, or buy on a marketplace from the product page.</p>
+                        <p class="rounded-2xl bg-[#f5f0e6] px-4 py-3 text-sm font-semibold text-[#132569]" role="alert">Online payment is being set up. Please check back soon, or buy on a marketplace from the product page.</p>
                     @endif
                     @error('payment')<p class="rounded-2xl bg-[#fee2e2] px-4 py-3 text-sm font-semibold text-[#b91c1c]" role="alert">{{ $message }}</p>@enderror
 
@@ -50,7 +50,7 @@
                     </section>
 
                     <section class="rounded-2xl bg-white p-5 shadow-card ring-1 ring-brand-100 sm:p-6" aria-labelledby="h-address">
-                        <h2 id="h-address" class="flex items-center gap-2.5 text-lg font-semibold"><span class="grid size-8 place-items-center rounded-full bg-gradient-to-br from-[#2f4573] to-[#c2a25a] text-white"><x-icon name="truck" class="size-4" /></span> Delivery address</h2>
+                        <h2 id="h-address" class="flex items-center gap-2.5 text-lg font-semibold"><span class="grid size-8 place-items-center rounded-full bg-gradient-to-br from-[#2f4797] to-[#e0a93b] text-white"><x-icon name="truck" class="size-4" /></span> Delivery address</h2>
                         <div class="mt-4 grid gap-4 sm:grid-cols-6">
                             <div class="sm:col-span-6">
                                 <label for="c-a1" class="text-sm font-semibold">House no., building, street</label>
@@ -84,8 +84,8 @@
                         </div>
                     </section>
 
-                    <div class="rounded-2xl bg-[linear-gradient(120deg,#eef1f7,#f5f0e6_50%,#eef1f7)] p-5 sm:p-6">
-                        <button type="submit" @disabled(! $paymentsReady) class="btn min-h-14 w-full gap-2 rounded-full bg-gold-shine shine-sweep text-base font-semibold text-brand-900 shadow-card transition hover:-translate-y-0.5 hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50">
+                    <div class="rounded-2xl bg-[linear-gradient(120deg,#eef1fa,#f5f0e6_50%,#eef1fa)] p-5 sm:p-6">
+                        <button type="submit" @disabled(! $paymentsReady) class="btn min-h-14 w-full gap-2 rounded-full bg-gold-shine text-base font-semibold text-brand-900 shadow-card transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50">
                             <x-icon name="lock" class="size-5" /> Continue to payment · ₹{{ number_format($totals['total'], 2) }}
                         </button>
                         <p class="mt-3 text-center text-xs text-muted">You'll pay securely by UPI on the next step. By placing the order you agree to our terms.</p>

@@ -20,7 +20,7 @@
         </div>
         <p id="pw-help" class="-mt-2 text-xs text-muted">At least 8 characters, with letters and numbers.</p>
         @error('password')<p id="password-error" class="text-sm font-semibold text-[#b91c1c]">{{ $message }}</p>@enderror
-        <button type="submit" class="btn min-h-13 w-full gap-2 rounded-full bg-gold-shine shine-sweep text-base font-bold text-brand-900 shadow-card hover:brightness-105">Create account &amp; send code <x-icon name="arrow-right" class="size-4" /></button>
+        <button type="submit" class="btn min-h-13 w-full gap-2 rounded-full bg-gold-shine text-base font-bold text-brand-900 shadow-card hover:brightness-105">Create account &amp; send code <x-icon name="arrow-right" class="size-4" /></button>
     </form>
-    <p class="mt-6 border-t border-line pt-5 text-center text-[15px] text-ink">Already have an account? <a href="{{ route('account.login') }}" class="font-bold text-brand-800 underline decoration-[#c9a95e] decoration-2 underline-offset-4">Log in</a></p>
+    <p class="mt-6 border-t border-line pt-5 text-center text-[15px] text-ink">Already have an account? <a href="{{ route('account.login') }}" class="font-bold text-brand-800 underline decoration-[#e0a93b] decoration-2 underline-offset-4">Log in</a></p>
 </x-account.auth-card>
