@@ -8,6 +8,9 @@
         $sellsHere = $product->isSoldOnline() && $product->variants->isNotEmpty();
         $stockMap = $product->variants->mapWithKeys(fn ($v) => [$v->size => ['id' => $v->id, 'stock' => $v->stock]]);
         $hereLeft = $product->variants->sum('stock');
+        // Sizes of this product already in the cart: "Buy now" then works without picking a size again.
+        $cartItems = $sellsHere ? app(\App\Services\Shop\Cart::class)->items() : [];
+        $cartSizes = $product->variants->filter(fn ($v) => isset($cartItems[$v->id]) && $v->stock > 0)->pluck('size');
         $saving = $product->mrp && $product->min_price && $product->mrp > $product->min_price ? (float) $product->mrp - (float) $product->min_price : 0;
     @endphp
 
@@ -248,12 +251,19 @@
                                 </div>
                                 <div class="grid grid-cols-2 gap-2.5">
                                     <button type="submit" :disabled="!canBuy" class="btn min-h-12 gap-1.5 whitespace-nowrap rounded-full px-3 text-[15px] lg:px-2 lg:text-sm 2xl:px-3 2xl:text-[15px] bg-brand-800 font-semibold text-white shadow-[0_0_0_1.5px_var(--color-gold-light)] transition hover:bg-brand-900 disabled:cursor-not-allowed disabled:opacity-50"><x-icon name="bag" class="size-5 shrink-0 lg:hidden 2xl:block" /> Add to cart</button>
-                                    <button type="submit" name="buy_now" value="1" :disabled="!canBuy" class="btn min-h-12 gap-1.5 whitespace-nowrap rounded-full px-3 text-[15px] lg:px-2 lg:text-sm 2xl:px-3 2xl:text-[15px] bg-gold-shine font-semibold text-brand-900 transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50">Buy now <x-icon name="arrow-right" class="size-4 shrink-0" /></button>
+                                    @if ($cartSizes->isNotEmpty())
+                                        <a href="{{ route('checkout.show') }}" x-show="!hasSize" class="btn min-h-12 gap-1.5 whitespace-nowrap rounded-full px-3 text-[15px] lg:px-2 lg:text-sm 2xl:px-3 2xl:text-[15px] bg-gold-shine font-semibold text-brand-900 transition hover:brightness-105">Buy now <x-icon name="arrow-right" class="size-4 shrink-0" /></a>
+                                    @endif
+                                    <button type="submit" name="buy_now" value="1" :disabled="!canBuy" @if ($cartSizes->isNotEmpty()) x-show="hasSize" x-cloak @endif class="btn min-h-12 gap-1.5 whitespace-nowrap rounded-full px-3 text-[15px] lg:px-2 lg:text-sm 2xl:px-3 2xl:text-[15px] bg-gold-shine font-semibold text-brand-900 transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50">Buy now <x-icon name="arrow-right" class="size-4 shrink-0" /></button>
                                 </div>
                                 @guest('customer')
                                     <p class="text-center text-xs text-muted"><a href="{{ route('account.login') }}" class="font-semibold text-brand-800 underline decoration-[#e0a93b] underline-offset-2">Log in</a> or <a href="{{ route('account.register') }}" class="font-semibold text-brand-800 underline decoration-[#e0a93b] underline-offset-2">create an account</a> to add to cart and buy.</p>
                                 @endguest
-                                <p class="text-center text-xs text-muted" x-show="!hasSize">Select a size to add it to your cart.</p>
+                                @if ($cartSizes->isNotEmpty())
+                                    <p class="text-center text-xs text-muted" x-show="!hasSize">Size {{ $cartSizes->implode(', ') }} is in your cart. Tap Buy now to check out, or select another size to add.</p>
+                                @else
+                                    <p class="text-center text-xs text-muted" x-show="!hasSize">Select a size to add it to your cart.</p>
+                                @endif
                                 @error('variant_id')<p class="text-sm font-semibold text-deal" role="alert">{{ $message }}</p>@enderror
                             @endif
                             <ul class="grid grid-cols-3 gap-1.5 border-t border-line pt-3 text-center text-[11px] font-medium leading-tight text-muted">
