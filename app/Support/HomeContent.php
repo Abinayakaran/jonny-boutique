@@ -47,8 +47,8 @@ class HomeContent
             'how_1_text' => ['textarea', 'Step 1 text', 'Browse kurtas, dresses, tops and shirts, or search for exactly what you have in mind.', 200],
             'how_2_title' => ['text', 'Step 2 title', 'Check size & compare', 40],
             'how_2_text' => ['textarea', 'Step 2 text', 'Get a free size suggestion from the garment’s own measurements, and see every marketplace price side by side.', 200],
-            'how_3_title' => ['text', 'Step 3 title', 'Buy where you trust', 40],
-            'how_3_text' => ['textarea', 'Step 3 text', 'Tap through to our own listing on Amazon, Flipkart or Meesho. They handle checkout, delivery and returns.', 200],
+            'how_3_title' => ['text', 'Step 3 title', 'Choose where you shop', 40],
+            'how_3_text' => ['textarea', 'Step 3 text', 'Order from our listing on Amazon, Flipkart or Meesho. The marketplace takes care of payment, delivery and returns.', 200],
         ]],
         'featured' => ['Featured styles', 'Featured products in an even row. Upload a lifestyle photo to show the first one large, with that photo, beside four smaller cards.', [
             'featured_show' => ['toggle', 'Show this section', '1'],
