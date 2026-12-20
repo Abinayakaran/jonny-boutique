@@ -33,7 +33,8 @@ env:
   SSH_USER: h4wk0b2geyw7
   SSH_PORT: "22"
   APP_DIR: /home/h4wk0b2geyw7/jonny-boutique        # Laravel code, outside the web root
-  PUBLIC_DIR: /home/h4wk0b2geyw7/public_html/test    # served at https://stylejourney.in/test
+  PUBLIC_DIR: /home/h4wk0b2geyw7/public_html         # served at https://stylejourney.in
+  BACKUP_DIR: /home/h4wk0b2geyw7/pre-launch-backup   # old "Coming soon" page, /test folder, .env and .htaccess
   PHP_BIN: php                                  # change if the server CLI php is older than 8.2
 
 jobs:
@@ -120,10 +121,27 @@ jobs:
           \$app->usePublicPath(__DIR__);
           \$app->handleRequest(Request::capture());
           PHP
+          # public_html can hold files that are not ours (.well-known, cgi-bin, mail settings),
+          # so never use --delete on it. Only the hashed build folder is cleaned.
+          rsync -az \
+            -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT" \
+            --exclude='/storage' --exclude='/hot' --exclude='/.htaccess' \
+            public/ "$SSH_USER@$SSH_HOST:$PUBLIC_DIR/"
           rsync -az --delete \
             -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT" \
-            --exclude='/storage' --exclude='/hot' \
-            public/ "$SSH_USER@$SSH_HOST:$PUBLIC_DIR/"
+            public/build/ "$SSH_USER@$SSH_HOST:$PUBLIC_DIR/build/"
+          # .htaccess: replace only our own marked block and keep the server's rules (cPanel PHP version etc.)
+          ssh "$SSH_HOST" "
+            set -e
+            mkdir -p '$BACKUP_DIR'
+            cd '$PUBLIC_DIR'
+            touch .htaccess
+            [ -e '$BACKUP_DIR/htaccess' ] || cp -p .htaccess '$BACKUP_DIR/htaccess'
+            sed '/^# BEGIN Style Journey$/,/^# END Style Journey$/d' .htaccess > .htaccess.new
+            { echo '# BEGIN Style Journey'; cat '$APP_DIR/public/.htaccess'; echo; echo '# END Style Journey'; } >> .htaccess.new
+            chmod 644 .htaccess.new
+            mv .htaccess.new .htaccess
+          "
 
       - name: Run Laravel deploy steps
         env:
@@ -142,6 +160,13 @@ jobs:
               echo '::warning::.env is missing on the server. Code uploaded; create .env, then re-run this workflow.'
               exit 0
             fi
+            # The site moved from /test to the main domain: point .env at it (no change on later runs)
+            if grep -Eq '^(APP_URL|ASSET_URL|SESSION_PATH)=.*/test' .env; then
+              mkdir -p '$BACKUP_DIR'
+              [ -e '$BACKUP_DIR/env' ] || cp -p .env '$BACKUP_DIR/env'
+              sed -i -E '/^(APP_URL|ASSET_URL)=/s#(stylejourney\.in)/test/?#\1#; s#^SESSION_PATH=\"?/test/?\"?#SESSION_PATH=/#' .env
+            fi
+            $PHP_BIN artisan config:clear
             $PHP_BIN artisan package:discover --ansi
             $PHP_BIN artisan migrate --force
             if [ '${{ inputs.seed }}' = 'true' ]; then
@@ -163,6 +188,13 @@ jobs:
             $PHP_BIN artisan event:cache
             $PHP_BIN artisan view:cache
             $PHP_BIN artisan up
+            # Everything above worked, so go live: set the Coming soon page aside (kept in BACKUP_DIR)
+            mkdir -p '$BACKUP_DIR'
+            if [ -f '$PUBLIC_DIR/index.html' ]; then mv '$PUBLIC_DIR/index.html' '$BACKUP_DIR/index.html'; fi
+            # Old /test links now redirect to the same page on the main domain
+            if [ -f '$PUBLIC_DIR/test/index.php' ]; then mv '$PUBLIC_DIR/test' '$BACKUP_DIR/test'; fi
+            mkdir -p '$PUBLIC_DIR/test'
+            printf 'RewriteEngine On\nRewriteRule ^(.*)\$ https://stylejourney.in/\$1 [R=302,L]\n' > '$PUBLIC_DIR/test/.htaccess'
           "
 
       - name: Create admin account (manual run with admin_email, or a push whose message has [create-admin:EMAIL])
@@ -185,4 +217,4 @@ jobs:
           ssh "$SSH_HOST" "cd '$APP_DIR' && PW=\$(head -c 256 /dev/urandom | tr -dc 'A-Za-z0-9' | head -c 24)Aa9 && $PHP_BIN artisan admin:create --name=$NAME_Q --email='$ADMIN_EMAIL' --role=owner --password=\"\$PW\"" \
             || echo "::warning::Account was not created (it may already exist). Sending a password link anyway."
           ssh "$SSH_HOST" "cd '$APP_DIR' && $PHP_BIN artisan tinker --execute=\"echo Password::sendResetLink(['email' => '$ADMIN_EMAIL']);\"" \
-            || echo "::warning::Could not email the reset link. Open https://stylejourney.in/test/admin/forgot-password and request one."
+            || echo "::warning::Could not email the reset link. Open https://stylejourney.in/admin/forgot-password and request one."
