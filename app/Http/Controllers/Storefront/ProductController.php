@@ -97,7 +97,7 @@ class ProductController extends Controller
             'average' => $total ? round($breakdown->map(fn ($n, $stars) => $n * $stars)->sum() / $total, 1) : null,
             'breakdown' => collect([5, 4, 3, 2, 1])->mapWithKeys(fn ($s) => [$s => (int) ($breakdown[$s] ?? 0)]),
             'list' => (clone $visible)->latest()->latest('id')
-                ->paginate(8, ['id', 'rating', 'title', 'body', 'author_name', 'size', 'created_at'], 'reviews_page')
+                ->paginate(8, ['id', 'rating', 'title', 'body', 'author_name', 'size', 'is_sample', 'created_at'], 'reviews_page')
                 ->withQueryString()->fragment('reviews'),
             'mine' => $mine,
             'canWrite' => $customer && ($mine || $customer->purchaseOf($product)),
