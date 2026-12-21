@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\Setting;
 use App\Services\Shop\Cart;
+use App\Services\Shop\CustomerActivityLog;
 use App\Services\Shop\OrderService;
 use App\Services\Shop\OutOfStock;
 use App\Services\Shop\Razorpay;
@@ -176,6 +177,7 @@ class CheckoutController extends Controller
         ]);
 
         $order->forceFill(['upi_reference' => $data['upi_reference'], 'status' => Order::PENDING, 'cancelled_at' => null])->save();
+        CustomerActivityLog::order($order, 'upi_submitted', "Sent UPI transaction ID {$order->upi_reference} for order {$order->number}");
         $cart->clear();
 
         return redirect()->to($order->customerUrl())->with('upi_submitted', true);
