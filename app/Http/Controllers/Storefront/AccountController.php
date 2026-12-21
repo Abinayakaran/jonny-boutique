@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Storefront;
 use App\Http\Controllers\Controller;
 use App\Models\Customer;
 use App\Models\Order;
+use App\Services\Shop\CustomerActivityLog;
 use App\Support\Seo\SeoData;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -32,7 +33,13 @@ class AccountController extends Controller
             'phone' => ['required', 'regex:/^[6-9][0-9]{9}$/'],
         ], ['phone.regex' => 'Enter a 10-digit Indian mobile number.']);
 
+        $before = $customer->only(['name', 'phone']);
         $customer->update($data);
+        $changed = array_keys(array_diff_assoc($customer->only(['name', 'phone']), $before));
+        if ($changed) {
+            CustomerActivityLog::record($customer, 'profile_updated', 'Changed their '.implode(' and ', $changed),
+                null, collect($changed)->mapWithKeys(fn ($f) => [$f => [$before[$f], $customer->{$f}]])->all());
+        }
 
         return back()->with('status', 'Your details are saved.');
     }
@@ -49,6 +56,7 @@ class AccountController extends Controller
             return back()->withErrors(['current_password' => 'Your current password is not right.']);
         }
         $customer->forceFill(['password' => $data['password']])->save();
+        CustomerActivityLog::record($customer, 'password_changed', 'Changed their password');
 
         return back()->with('status', 'Your password has been changed.');
     }
