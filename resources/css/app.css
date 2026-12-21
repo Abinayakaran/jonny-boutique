@@ -7,6 +7,7 @@
 @source "../**/*.blade.php";
 @source "../**/*.js";
 @source "../../app/Enums/*.php";
+@source "../../app/Models/CustomerActivity.php";
 
 @theme {
     /* Type: Noto Serif for headings, Inter for body text */
