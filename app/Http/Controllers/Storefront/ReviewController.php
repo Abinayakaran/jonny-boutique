@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Customer;
 use App\Models\Product;
 use App\Models\ProductReview;
+use App\Services\Shop\CustomerActivityLog;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
@@ -46,6 +47,8 @@ class ReviewController extends Controller
             'author_name' => ProductReview::displayName($customer->name),
             'size' => $order->items()->where('product_id', $product->id)->value('size'),
         ])->save();
+        CustomerActivityLog::record($customer, $isNew ? 'review_posted' : 'review_updated',
+            ($isNew ? 'Reviewed ' : 'Edited their review of ').$product->name.' ('.$review->rating.'★)', $review);
 
         return redirect()->to($back)->with('review_status', $isNew ? 'Thank you! Your review is now live.' : 'Your review has been updated.');
     }
@@ -53,7 +56,10 @@ class ReviewController extends Controller
     public function destroy(Request $request, string $slug): RedirectResponse
     {
         $product = Product::visible()->where('slug', $slug)->firstOrFail();
-        $product->reviews()->where('customer_id', $request->user('customer')->id)->first()?->delete();
+        if ($review = $product->reviews()->where('customer_id', $request->user('customer')->id)->first()) {
+            $review->delete();
+            CustomerActivityLog::record($request->user('customer'), 'review_deleted', 'Deleted their review of '.$product->name);
+        }
 
         return redirect()->to($product->url().'#reviews')->with('review_status', 'Your review has been deleted.');
     }

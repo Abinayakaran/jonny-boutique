@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Storefront;
 use App\Http\Controllers\Controller;
 use App\Models\Customer;
 use App\Services\Account\OtpService;
+use App\Services\Shop\CustomerActivityLog;
 use App\Support\Seo\SeoData;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -46,6 +47,7 @@ class AccountAuthController extends Controller
 
         if (! Auth::guard('customer')->validate(['email' => $email, 'password' => $data['password']])) {
             RateLimiter::hit($throttle, 300);
+            CustomerActivityLog::record(Customer::where('email', $email)->value('id'), 'login_failed', 'Wrong password when logging in');
 
             return back()->onlyInput('email')->withErrors(['email' => 'That email and password don\'t match an account.']);
         }
@@ -85,6 +87,7 @@ class AccountAuthController extends Controller
         // A sign-up that never finished verifying is simply replaced.
         $customer ??= new Customer;
         $customer->fill($data)->save();
+        CustomerActivityLog::record($customer, 'signed_up', 'Created an account');
 
         return $this->startVerification($request, $customer);
     }
@@ -119,6 +122,7 @@ class AccountAuthController extends Controller
 
         $customer->forceFill(['email_verified_at' => now()])->save();
         $request->session()->forget(self::VERIFY_EMAIL);
+        CustomerActivityLog::record($customer, 'email_verified', 'Verified their email address');
 
         return $this->signIn($request, $customer, false, 'Your account is ready. Welcome, '.$customer->name.'!');
     }
@@ -149,6 +153,7 @@ class AccountAuthController extends Controller
         // Same answer whether or not the account exists, so this can't be used to discover who shops here.
         if ($customer = Customer::where('email', $email)->first()) {
             $this->otp->send('reset', $customer->email, $customer->name);
+            CustomerActivityLog::record($customer, 'password_reset_requested', 'Asked for a password reset code');
         }
         $request->session()->put(self::RESET_EMAIL, $email);
         $request->session()->forget(self::RESET_OK);
@@ -194,12 +199,16 @@ class AccountAuthController extends Controller
             'email_verified_at' => $customer->email_verified_at ?? now(),
         ])->save();
         $request->session()->forget(self::RESET_EMAIL);
+        CustomerActivityLog::record($customer, 'password_reset', 'Reset their password with an email code');
 
         return $this->signIn($request, $customer, false, 'Your password has been changed.');
     }
 
     public function logout(Request $request): RedirectResponse
     {
+        if ($customer = Auth::guard('customer')->user()) {
+            CustomerActivityLog::record($customer, 'logout', 'Logged out');
+        }
         Auth::guard('customer')->logout();
         // Keep the rest of the session (a staff login in the same browser), but rotate the CSRF token.
         $request->session()->regenerateToken();
@@ -222,6 +231,7 @@ class AccountAuthController extends Controller
         Auth::guard('customer')->login($customer, $remember);
         $request->session()->regenerate();
         $customer->forceFill(['last_login_at' => now()])->save();
+        CustomerActivityLog::record($customer, 'login', $remember ? 'Logged in (remember me)' : 'Logged in');
 
         return redirect()->intended(route('account.show'))->with('status', $message ?? 'Welcome back, '.$customer->name.'!');
     }

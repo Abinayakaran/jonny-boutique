@@ -8,6 +8,7 @@
         ]],
         ['Shop', [
             ['admin.orders.index', 'Orders', 'receipt', 'orders.manage', 'admin.orders.*'],
+            ['admin.customers.index', 'Customers', 'users', 'orders.manage', 'admin.customers.*'],
             ['admin.stock.index', 'Stock', 'layers', 'catalog.manage', 'admin.stock.*'],
         ]],
         ['Catalogue', [

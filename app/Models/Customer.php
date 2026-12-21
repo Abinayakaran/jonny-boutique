@@ -26,6 +26,11 @@ class Customer extends Authenticatable
         return $this->hasMany(Order::class);
     }
 
+    public function activities(): HasMany
+    {
+        return $this->hasMany(CustomerActivity::class);
+    }
+
     public function reviews(): HasMany
     {
         return $this->hasMany(ProductReview::class);

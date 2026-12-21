@@ -62,6 +62,7 @@ class OrderService
 
             return $order;
         });
+        CustomerActivityLog::order($order, 'order_placed', "Placed order {$order->number} (".CustomerActivityLog::money($order->total).', '.$lines->sum('quantity').' '.str('item')->plural($lines->sum('quantity')).')');
 
         // No Razorpay keys yet: the customer pays by scanning the shop's UPI QR instead.
         if (! $this->razorpay->isConfigured()) {
@@ -75,6 +76,7 @@ class OrderService
         } catch (RuntimeException $e) {
             $this->inventory->release($order, 'payment could not start');
             $order->forceFill(['status' => Order::EXPIRED, 'cancelled_at' => now()])->save();
+            CustomerActivityLog::order($order, 'order_expired', "Payment for order {$order->number} could not start");
             throw $e;
         }
 
@@ -114,7 +116,9 @@ class OrderService
         });
 
         if ($newlyPaid) {
-            $this->notify($order->fresh('items'));
+            $order = $order->fresh('items');
+            CustomerActivityLog::order($order, 'order_paid', "Paid for order {$order->number} (".CustomerActivityLog::money($order->total).($order->payment_method ? ' by '.strtoupper($order->payment_method) : '').')');
+            $this->notify($order);
         }
 
         return $newlyPaid;
@@ -136,6 +140,7 @@ class OrderService
                     }
                     $this->inventory->release($order, 'payment not completed');
                     $order->forceFill(['status' => Order::EXPIRED, 'cancelled_at' => now()])->save();
+                    CustomerActivityLog::order($order, 'order_expired', "Did not finish paying for order {$order->number}");
                     $count++;
                 });
             });
@@ -172,6 +177,8 @@ class OrderService
                 'tracking_number' => $shipping['tracking_number'] ?? null,
             ], fn ($v) => $v !== null))->save();
         });
+        $by = $status === Order::SHIPPED && $order->courier ? " via {$order->courier}".($order->tracking_number ? " ({$order->tracking_number})" : '') : '';
+        CustomerActivityLog::order($order, 'order_status', "Order {$order->number} marked ".strtolower(Order::STATUSES[$status][0]).' by the shop'.$by);
     }
 
     /** Confirmation to the customer and a heads-up to the shop. Mail trouble never undoes a payment. */

@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Admin\CatalogImportController;
 use App\Http\Controllers\Admin\HomePageController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\IntegrationController;
 use App\Http\Controllers\Admin\MarketplaceController;
@@ -74,6 +75,10 @@ Route::middleware(['web', 'auth:web', EnsureAdminAccess::class])
         });
 
         Route::middleware('can:orders.manage')->group(function () {
+            Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');
+            Route::get('/customers/activity', [CustomerController::class, 'activity'])->name('customers.activity');
+            Route::get('/customers/{customer}', [CustomerController::class, 'show'])->name('customers.show');
+
             Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
             Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
             Route::patch('/orders/{order}', [OrderController::class, 'update'])->name('orders.update');
