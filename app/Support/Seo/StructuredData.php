@@ -109,13 +109,15 @@ final class StructuredData
             ];
         }
 
-        // Star rating in search results: only from this website's own verified-buyer reviews.
-        $reviews = $product->reviews()->visible()->latest()->take(5)->get(['rating', 'title', 'body', 'author_name', 'created_at']);
-        if ($reviews->isNotEmpty() && $product->rating && $product->rating_count) {
+        // Star rating in search results: only from this website's own verified-buyer reviews (never sample reviews).
+        $real = $product->reviews()->visible()->where('is_sample', false);
+        $reviews = (clone $real)->latest()->take(5)->get(['rating', 'title', 'body', 'author_name', 'created_at']);
+        if ($reviews->isNotEmpty()) {
+            $stats = (clone $real)->selectRaw('COUNT(*) as n, AVG(rating) as avg')->first();
             $data['aggregateRating'] = [
                 '@type' => 'AggregateRating',
-                'ratingValue' => number_format((float) $product->rating, 1, '.', ''),
-                'reviewCount' => (int) $product->rating_count,
+                'ratingValue' => number_format((float) $stats->avg, 1, '.', ''),
+                'reviewCount' => (int) $stats->n,
                 'bestRating' => 5,
                 'worstRating' => 1,
             ];

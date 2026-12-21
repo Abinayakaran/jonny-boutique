@@ -187,4 +187,36 @@ class ProductReviewTest extends TestCase
         $analyst = User::factory()->role(Role::Analyst)->create()->fresh();
         $this->actingAs($analyst, 'web')->get('/admin/reviews')->assertForbidden();
     }
+
+    public function test_sample_reviews_are_labelled_kept_out_of_google_and_removable(): void
+    {
+        $reviewed = Product::factory()->create();
+        $shopper = $this->shopper();
+        $this->order($shopper, $reviewed);
+        $this->actingAs($shopper, 'customer');
+        $this->from($reviewed->url())->post("/product/{$reviewed->slug}/reviews", ['rating' => 4, 'body' => 'A real review from a buyer.']);
+        auth('customer')->logout();
+
+        $this->artisan('reviews:samples', ['--force' => true])->assertSuccessful();
+
+        // Products that already had reviews are left alone; the others get 2-4 samples.
+        $this->assertSame(0, $reviewed->reviews()->where('is_sample', true)->count());
+        $samples = $this->product->reviews()->where('is_sample', true)->count();
+        $this->assertGreaterThanOrEqual(2, $samples);
+        $this->assertSame($samples, $this->product->fresh()->rating_count);
+
+        $this->get($this->product->url())->assertOk()->assertSee('Sample review')->assertDontSee('Verified buyer')
+            ->assertDontSee('"aggregateRating"', false);
+        $this->get($reviewed->url())->assertSee('Verified buyer')->assertSee('"aggregateRating"', false);
+
+        // Running again adds nothing more.
+        $this->artisan('reviews:samples', ['--force' => true]);
+        $this->assertSame($samples, $this->product->reviews()->count());
+
+        $this->artisan('reviews:samples', ['--remove' => true, '--force' => true])->assertSuccessful();
+        $this->assertSame(0, ProductReview::where('is_sample', true)->count());
+        $this->assertSame(1, ProductReview::count());
+        $this->assertNull($this->product->fresh()->rating);
+        $this->assertSame('4.0', (string) $reviewed->fresh()->rating);
+    }
 }

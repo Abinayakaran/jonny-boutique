@@ -19,6 +19,7 @@ class ProductReview extends Model
         return [
             'rating' => 'integer',
             'is_hidden' => 'boolean',
+            'is_sample' => 'boolean',
         ];
     }
 

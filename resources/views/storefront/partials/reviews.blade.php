@@ -124,7 +124,11 @@
                                 <p class="mt-2 whitespace-pre-line text-[15px] leading-7 text-ink">{{ $review->body }}</p>
                                 <p class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted">
                                     <span class="font-semibold text-ink">{{ $review->author_name }}</span>
-                                    <span class="inline-flex items-center gap-1 rounded-full bg-[#dcfce7] px-2 py-0.5 text-[11.5px] font-semibold text-[#15803d]"><x-icon name="check" class="size-3" /> Verified buyer</span>
+                                    @if ($review->is_sample)
+                                        <span class="inline-flex items-center rounded-full bg-[#f1f5f9] px-2 py-0.5 text-[11.5px] font-semibold text-[#475569]">Sample review</span>
+                                    @else
+                                        <span class="inline-flex items-center gap-1 rounded-full bg-[#dcfce7] px-2 py-0.5 text-[11.5px] font-semibold text-[#15803d]"><x-icon name="check" class="size-3" /> Verified buyer</span>
+                                    @endif
                                     @if ($review->size)<span>· Size {{ $review->size }}</span>@endif
                                     <span>· <time datetime="{{ $review->created_at->toDateString() }}">{{ $review->created_at->timezone('Asia/Kolkata')->format('j M Y') }}</time></span>
                                 </p>

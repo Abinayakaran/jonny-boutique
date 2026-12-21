@@ -45,6 +45,7 @@
                             <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
                                 <x-stars :rating="$review->rating" size="size-4" />
                                 @if ($review->title)<span class="font-semibold text-ink">{{ $review->title }}</span>@endif
+                                @if ($review->is_sample)<span class="rounded-full bg-[#fef3c7] px-2 py-0.5 text-[11px] font-semibold text-[#92400e]">Sample</span>@endif
                                 @if ($review->is_hidden)<span class="rounded-full bg-[#e2e8f0] px-2 py-0.5 text-[11px] font-semibold text-[#475569]">Hidden</span>@endif
                             </div>
                             <p class="mt-1.5 whitespace-pre-line text-sm leading-6 text-ink">{{ $review->body }}</p>
