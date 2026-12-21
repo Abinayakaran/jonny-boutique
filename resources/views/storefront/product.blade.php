@@ -82,7 +82,7 @@
                 <h1 id="product-title" class="mt-2 font-display text-[2rem] font-semibold leading-[1.15] text-ink sm:text-[2.4rem]">{{ $product->name }}</h1>
                 <p class="mt-1.5 text-sm text-muted">By <span class="font-medium text-ink">{{ \App\Models\Setting::get('site_name') }}</span> · SKU {{ $product->sku }}</p>
                 @if ($product->rating)
-                    <p class="mt-2"><x-stars :rating="$product->rating" :count="$product->rating_count" class="text-sm"><span class="font-semibold text-ink">{{ number_format((float) $product->rating, 1) }}</span>@if ($product->rating_count)<span class="text-muted">({{ number_format($product->rating_count) }} {{ \Illuminate\Support\Str::plural('rating', $product->rating_count) }})</span>@endif</x-stars></p>
+                    <p class="mt-2"><a href="#reviews" class="inline-flex rounded transition hover:opacity-80" aria-label="Read the reviews"><x-stars :rating="$product->rating" :count="$product->rating_count" class="text-sm"><span class="font-semibold text-ink">{{ number_format((float) $product->rating, 1) }}</span>@if ($product->rating_count)<span class="text-muted">({{ number_format($product->rating_count) }} {{ \Illuminate\Support\Str::plural('rating', $product->rating_count) }})</span>@endif</x-stars></a></p>
                 @endif
 
                 @if ($product->min_price)
@@ -374,6 +374,8 @@
             </div>
             <div class="h-20 lg:hidden" aria-hidden="true"></div>
         @endif
+
+        @include('storefront.partials.reviews')
 
         @if ($related->isNotEmpty())
             <div class="mt-14 border-t border-line pt-10">
