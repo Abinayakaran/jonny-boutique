@@ -24,7 +24,7 @@ class ProductWriter
             $attributes = Arr::only($data, [
                 'name', 'slug', 'sku', 'category_id', 'gender', 'status', 'published_at', 'is_featured',
                 'short_description', 'description', 'colour', 'colour_hex', 'fabric', 'care', 'mrp', 'price', 'sell_online',
-                'meta_title', 'meta_description', 'focus_keyword', 'noindex', 'colour_group', 'rating', 'rating_count',
+                'meta_title', 'meta_description', 'focus_keyword', 'noindex', 'colour_group',
             ]);
 
             // Publishing for the first time without a date means "now".
@@ -54,7 +54,7 @@ class ProductWriter
         $product->loadMissing(['variants', 'listings.variant']);
         $data = $product->only(['name', 'slug', 'sku', 'category_id', 'gender', 'status', 'published_at', 'is_featured',
             'short_description', 'description', 'colour', 'colour_hex', 'fabric', 'care', 'mrp', 'price', 'sell_online',
-            'meta_title', 'meta_description', 'focus_keyword', 'noindex', 'colour_group', 'rating', 'rating_count']);
+            'meta_title', 'meta_description', 'focus_keyword', 'noindex', 'colour_group']);
         $data['sizes'] = $product->variants->pluck('size')->all();
         $data['offers'] = [];
         $data['size_links'] = [];

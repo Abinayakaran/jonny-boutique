@@ -70,9 +70,38 @@ class ProductController extends Controller
             'colours' => $product->colourSiblings(),
             'sizeGuide' => \App\Models\Page::where('slug', 'size-guide')->where('is_published', true)->first(['slug', 'title']),
             'related' => $related,
+            'reviews' => $this->reviews($request, $product),
             'crumbs' => $crumbs,
             'seo' => $seo,
         ]);
+    }
+
+    /**
+     * Reviews section: summary, the visible reviews (newest first, 8 per page), and what the
+     * signed-in shopper may do (write, edit their own, or nothing because they haven't bought it).
+     *
+     * @return array<string,mixed>
+     */
+    private function reviews(Request $request, Product $product): array
+    {
+        $visible = $product->reviews()->visible();
+        $breakdown = (clone $visible)->selectRaw('rating, COUNT(*) as n')->groupBy('rating')->pluck('n', 'rating');
+        $total = (int) $breakdown->sum();
+
+        /** @var \App\Models\Customer|null $customer */
+        $customer = $request->user('customer');
+        $mine = $customer ? $product->reviews()->where('customer_id', $customer->id)->first() : null;
+
+        return [
+            'total' => $total,
+            'average' => $total ? round($breakdown->map(fn ($n, $stars) => $n * $stars)->sum() / $total, 1) : null,
+            'breakdown' => collect([5, 4, 3, 2, 1])->mapWithKeys(fn ($s) => [$s => (int) ($breakdown[$s] ?? 0)]),
+            'list' => (clone $visible)->latest()->latest('id')
+                ->paginate(8, ['id', 'rating', 'title', 'body', 'author_name', 'size', 'created_at'], 'reviews_page')
+                ->withQueryString()->fragment('reviews'),
+            'mine' => $mine,
+            'canWrite' => $customer && ($mine || $customer->purchaseOf($product)),
+        ];
     }
 
     /**

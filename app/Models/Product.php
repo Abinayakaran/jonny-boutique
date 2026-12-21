@@ -132,6 +132,11 @@ class Product extends Model
             ->where('is_active', true);
     }
 
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(ProductReview::class);
+    }
+
     // ---- Scopes ----------------------------------------------------------
 
     /** Visible on the storefront: active, published, not in the future. */
@@ -188,6 +193,26 @@ class Product extends Model
             'max_price' => $pool->max('price'),
             'in_stock' => $available->isNotEmpty(),
         ])->saveQuietly();
+    }
+
+    /**
+     * The star rating comes only from this website's visible customer reviews.
+     * A product without reviews keeps whatever rating it already had until its first review arrives.
+     */
+    public function refreshRating(bool $force = false): void
+    {
+        $stats = $this->reviews()->visible()->selectRaw('COUNT(*) as n, AVG(rating) as avg')->first();
+        $count = (int) $stats?->n;
+
+        if ($count === 0 && ! $force && ! $this->reviews()->exists()) {
+            return;
+        }
+
+        // A normal save, so the catalogue cache (cards, rating filter) is refreshed too.
+        $this->forceFill([
+            'rating' => $count ? round((float) $stats->avg, 1) : null,
+            'rating_count' => $count,
+        ])->save();
     }
 
     /** Sold on this website (has a price and selling is switched on). Stock is checked per size. */

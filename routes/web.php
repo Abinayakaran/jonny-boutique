@@ -10,6 +10,7 @@ use App\Http\Controllers\Storefront\HomeController;
 use App\Http\Controllers\Storefront\MarketplaceRedirectController;
 use App\Http\Controllers\Storefront\OrderController;
 use App\Http\Controllers\Storefront\RazorpayWebhookController;
+use App\Http\Controllers\Storefront\ReviewController;
 use App\Http\Controllers\Storefront\PageController;
 use App\Http\Controllers\Storefront\ProductController;
 use App\Http\Controllers\Storefront\RobotsController;
@@ -33,6 +34,9 @@ $slug = '[a-z0-9]+(?:-[a-z0-9]+)*';
 Route::get('/', HomeController::class)->name('home');
 Route::get('/category/{slug}', [CategoryController::class, 'show'])->where('slug', $slug)->name('category.show');
 Route::get('/product/{slug}', [ProductController::class, 'show'])->where('slug', $slug)->name('product.show');
+// Reviews: only signed-in shoppers who bought the product (checked in the controller).
+Route::post('/product/{slug}/reviews', [ReviewController::class, 'store'])->where('slug', $slug)->middleware(['auth:customer', 'throttle:10,1'])->name('reviews.store');
+Route::delete('/product/{slug}/reviews', [ReviewController::class, 'destroy'])->where('slug', $slug)->middleware(['auth:customer', 'throttle:10,1'])->name('reviews.destroy');
 Route::get('/page/{slug}', [PageController::class, 'show'])->where('slug', $slug)->name('page.show');
 Route::get('/search', [SearchController::class, 'index'])->name('search');
 Route::get('/wishlist', WishlistController::class)->name('wishlist');

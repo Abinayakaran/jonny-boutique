@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\StockController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductImageController;
+use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\SecurityController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SizeChartController;
@@ -62,6 +63,10 @@ Route::middleware(['web', 'auth:web', EnsureAdminAccess::class])
 
             Route::resource('categories', CategoryController::class)->except('show');
             Route::get('/marketplaces', [MarketplaceController::class, 'index'])->name('marketplaces');
+
+            Route::get('/reviews', [ReviewController::class, 'index'])->name('reviews.index');
+            Route::patch('/reviews/{review}', [ReviewController::class, 'update'])->name('reviews.update');
+            Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
 
             Route::get('/stock', [StockController::class, 'index'])->name('stock.index');
             Route::put('/stock', [StockController::class, 'update'])->name('stock.update');

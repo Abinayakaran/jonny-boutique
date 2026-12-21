@@ -109,6 +109,26 @@ final class StructuredData
             ];
         }
 
+        // Star rating in search results: only from this website's own verified-buyer reviews.
+        $reviews = $product->reviews()->visible()->latest()->take(5)->get(['rating', 'title', 'body', 'author_name', 'created_at']);
+        if ($reviews->isNotEmpty() && $product->rating && $product->rating_count) {
+            $data['aggregateRating'] = [
+                '@type' => 'AggregateRating',
+                'ratingValue' => number_format((float) $product->rating, 1, '.', ''),
+                'reviewCount' => (int) $product->rating_count,
+                'bestRating' => 5,
+                'worstRating' => 1,
+            ];
+            $data['review'] = $reviews->map(fn ($r) => array_filter([
+                '@type' => 'Review',
+                'reviewRating' => ['@type' => 'Rating', 'ratingValue' => $r->rating, 'bestRating' => 5, 'worstRating' => 1],
+                'author' => ['@type' => 'Person', 'name' => $r->author_name],
+                'name' => $r->title,
+                'reviewBody' => $r->body,
+                'datePublished' => $r->created_at->toDateString(),
+            ]))->values()->all();
+        }
+
         return array_filter($data, fn ($v) => $v !== null && $v !== '' && $v !== []);
     }
 

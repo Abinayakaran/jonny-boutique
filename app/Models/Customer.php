@@ -26,6 +26,22 @@ class Customer extends Authenticatable
         return $this->hasMany(Order::class);
     }
 
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(ProductReview::class);
+    }
+
+    /** The most recent paid (not cancelled) order of this shopper that contains the product, if any. */
+    public function purchaseOf(Product $product): ?Order
+    {
+        return $this->orders()
+            ->whereNotNull('paid_at')
+            ->where('status', '!=', Order::CANCELLED)
+            ->whereHas('items', fn ($q) => $q->where('product_id', $product->id))
+            ->latest('paid_at')
+            ->first();
+    }
+
     public function isVerified(): bool
     {
         return $this->email_verified_at !== null;

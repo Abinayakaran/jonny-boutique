@@ -13,7 +13,7 @@
 
     // Tabs: each error opens the tab that holds its field.
     $tabFields = [
-        'details' => ['name', 'sku', 'category_id', 'gender', 'mrp', 'short_description', 'description', 'fabric', 'care', 'colour', 'colour_hex', 'colour_group', 'rating', 'rating_count', 'size_chart', 'size_chart_alt'],
+        'details' => ['name', 'sku', 'category_id', 'gender', 'mrp', 'short_description', 'description', 'fabric', 'care', 'colour', 'colour_hex', 'colour_group', 'size_chart', 'size_chart_alt'],
         'links' => ['offers', 'status', 'price', 'sell_online'],
         'sizes' => ['sizes', 'size_links', 'stock'],
         'photos' => ['images', 'alt'],
@@ -127,9 +127,15 @@
                     </div>
                     <x-admin.field name="colour_group" label="Colour group code" :value="$product->colour_group" maxlength="60" placeholder="e.g. ANARKALI-ZARI" class="sm:col-span-2"
                         help="Give every colour of the same design the same code. Shoppers then see all colours as swatches on the product page and can switch between them." />
-                    <x-admin.field name="rating" type="number" label="Customer rating (out of 5)" :value="$product->rating !== null ? (float) $product->rating : null" min="1" max="5" step="0.1" inputmode="decimal" placeholder="e.g. 4.3"
-                        help="Optional. The average rating, e.g. from your marketplace listings. Used by the rating filter." />
-                    <x-admin.field name="rating_count" type="number" label="Number of ratings" :value="$product->rating_count ?: null" min="0" step="1" inputmode="numeric" placeholder="e.g. 128" />
+                    <div class="sm:col-span-2 rounded-xl border border-line bg-sand px-4 py-3 text-sm">
+                        <p class="admin-label mb-1">Customer rating</p>
+                        @if ($product->exists && $product->rating)
+                            <p class="flex flex-wrap items-center gap-2"><x-stars :rating="$product->rating" size="size-4" /> <strong>{{ number_format((float) $product->rating, 1) }}</strong> <span class="text-muted">from {{ number_format((int) $product->rating_count) }} {{ \Illuminate\Support\Str::plural('rating', (int) $product->rating_count) }}</span></p>
+                        @else
+                            <p class="text-muted">No rating yet.</p>
+                        @endif
+                        <p class="mt-1 text-xs text-muted">Calculated automatically from customer reviews on this website. Hide or delete reviews on the <a href="{{ route('admin.reviews.index', $product->exists ? ['product' => $product->id] : []) }}" class="font-semibold text-brand-700 underline">Reviews</a> page.</p>
+                    </div>
                     <x-admin.image-field name="size_chart" label="Size chart picture" :media="$product->sizeChartMedia" ratio="aspect-[4/3]" class="sm:col-span-2" empty="No size chart yet — the category's chart is used, if it has one."
                         help="JPG, PNG or WebP, at least 400 px wide. Shown on the product page under “Size chart”. Leave empty to use the category's size chart." />
                 </div>
