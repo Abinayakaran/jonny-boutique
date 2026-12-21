@@ -13,6 +13,7 @@
         ['Catalogue', [
             ['admin.products.index', 'Products', 'box', 'catalog.manage', 'admin.products.*'],
             ['admin.categories.index', 'Categories', 'folder', 'catalog.manage', 'admin.categories.*'],
+            ['admin.reviews.index', 'Reviews', 'sparkle', 'catalog.manage', 'admin.reviews.*'],
             ['admin.marketplaces', 'Marketplace links', 'link', 'catalog.manage', 'admin.marketplaces'],
             ['admin.imports.index', 'Import & export', 'download', 'catalog.manage', 'admin.imports.*'],
         ]],
