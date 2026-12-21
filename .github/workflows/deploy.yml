@@ -152,6 +152,10 @@ jobs:
         run: |
           ENABLE_SELLING=false
           case "$COMMIT_MSG" in *"[enable-selling]"*) ENABLE_SELLING=true ;; esac
+          # [sample-reviews] adds labelled sample reviews to every product; [remove-sample-reviews] deletes them all.
+          SAMPLE_REVIEWS=none
+          case "$COMMIT_MSG" in *"[sample-reviews]"*) SAMPLE_REVIEWS=add ;; esac
+          case "$COMMIT_MSG" in *"[remove-sample-reviews]"*) SAMPLE_REVIEWS=remove ;; esac
           if [ "$ENABLE_SELLING_INPUT" = "true" ]; then ENABLE_SELLING=true; fi
           ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "
             set -e
@@ -180,6 +184,11 @@ jobs:
             if [ '$ENABLE_SELLING' = 'true' ]; then
               echo 'Switching on selling for every product, with sample stock...'
               $PHP_BIN artisan shop:enable-selling --stock=10 --force
+            fi
+            if [ '$SAMPLE_REVIEWS' = 'add' ]; then
+              $PHP_BIN artisan reviews:samples --force
+            elif [ '$SAMPLE_REVIEWS' = 'remove' ]; then
+              $PHP_BIN artisan reviews:samples --remove --force
             fi
             ln -sfn '$APP_DIR'/storage/app/public '$PUBLIC_DIR'/storage
             $PHP_BIN artisan optimize:clear
