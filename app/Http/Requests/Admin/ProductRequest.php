@@ -26,7 +26,6 @@ class ProductRequest extends FormRequest
             'sell_online' => $this->boolean('sell_online'),
             // Same code on every colour of one style, compared case-insensitively.
             'colour_group' => $this->filled('colour_group') ? \Illuminate\Support\Str::upper(\Illuminate\Support\Str::slug($this->input('colour_group'))) : null,
-            'rating_count' => $this->filled('rating_count') ? $this->input('rating_count') : 0,
         ]);
     }
 
@@ -52,8 +51,6 @@ class ProductRequest extends FormRequest
             'care' => ['nullable', 'string', 'max:255'],
             'mrp' => ['nullable', 'numeric', 'min:0', 'max:9999999'],
             'colour_group' => ['nullable', 'string', 'max:60'],
-            'rating' => ['nullable', 'numeric', 'min:1', 'max:5'],
-            'rating_count' => ['integer', 'min:0', 'max:10000000'],
 
             // Size chart picture (a table photo or graphic): any shape, but wide enough to read.
             'size_chart' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:10240', 'dimensions:min_width=400'],
@@ -161,6 +158,6 @@ class ProductRequest extends FormRequest
             "offers.{$m->value}.url" => "{$m->label()} link",
             "offers.{$m->value}.price" => "{$m->label()} price",
             "offers.{$m->value}.mrp" => "{$m->label()} MRP",
-        ])->all() + ['category_id' => 'category', 'colour_hex' => 'colour swatch', 'colour_group' => 'colour group code', 'rating_count' => 'number of ratings', 'size_chart' => 'size chart picture'];
+        ])->all() + ['category_id' => 'category', 'colour_hex' => 'colour swatch', 'colour_group' => 'colour group code', 'size_chart' => 'size chart picture'];
     }
 }
