@@ -1,7 +1,6 @@
 // Alpine CSP build: no eval, so it runs under our strict nonce-based Content-Security-Policy.
 import Alpine from '@alpinejs/csp';
 import collapse from '@alpinejs/collapse';
-import QRCode from 'qrcode';
 import { registerSmartFit } from './smart-fit/component.js';
 
 document.documentElement.classList.add('js');
@@ -304,20 +303,6 @@ Alpine.data('buyBox', () => ({
 }));
 
 /* ---------- Razorpay Checkout (payment page only; checkout.js is loaded there with the CSP nonce) ---------- */
-// Direct UPI payment: draws the QR for the upi:// link (amount included) and copies the UPI ID.
-Alpine.data('upiQr', () => ({
-    copyLabel: 'Copy',
-    init() {
-        QRCode.toCanvas(this.$refs.canvas, this.$el.dataset.link, { width: 240, margin: 1, errorCorrectionLevel: 'M', color: { dark: '#06103a', light: '#ffffff' } });
-    },
-    copy() {
-        navigator.clipboard?.writeText(this.$refs.id.textContent.trim()).then(() => {
-            this.copyLabel = 'Copied';
-            setTimeout(() => { this.copyLabel = 'Copy'; }, 2000);
-        });
-    },
-}));
-
 Alpine.data('razorpayPay', () => ({
     options: {},
     busy: false,

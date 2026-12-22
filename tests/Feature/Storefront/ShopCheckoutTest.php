@@ -242,9 +242,9 @@ class ShopCheckoutTest extends TestCase
         $this->assertSame(Order::EXPIRED, Order::sole()->status);
     }
 
-    public function test_checkout_is_blocked_without_razorpay_keys_or_a_upi_id(): void
+    public function test_checkout_is_blocked_without_razorpay_keys(): void
     {
-        config(['shop.razorpay.key_id' => null, 'shop.upi.id' => null]);
+        config(['shop.razorpay.key_id' => null]);
         $product = $this->sellable();
         $this->post('/bag', ['variant_id' => $this->variant($product, 'M')->id]);
 

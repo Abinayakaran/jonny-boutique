@@ -88,7 +88,7 @@
                         <button type="submit" @disabled(! $paymentsReady) class="btn min-h-14 w-full gap-2 rounded-full bg-gold-shine text-base font-semibold text-brand-900 shadow-card transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50">
                             <x-icon name="lock" class="size-5" /> Continue to payment · ₹{{ number_format($totals['total'], 2) }}
                         </button>
-                        <p class="mt-3 text-center text-xs text-muted">You'll pay securely by UPI on the next step. By placing the order you agree to our terms.</p>
+                        <p class="mt-3 text-center text-xs text-muted">You'll pay securely with Razorpay (UPI, cards or netbanking) on the next step. By placing the order you agree to our terms.</p>
                     </div>
                 </form>
 

@@ -63,13 +63,6 @@ class OrderService
             return $order;
         });
 
-        // No Razorpay keys yet: the customer pays by scanning the shop's UPI QR instead.
-        if (! $this->razorpay->isConfigured()) {
-            $order->forceFill(['payment_method' => 'upi'])->save();
-
-            return $order;
-        }
-
         try {
             $order->forceFill(['razorpay_order_id' => $this->razorpay->createOrder($order)])->save();
         } catch (RuntimeException $e) {

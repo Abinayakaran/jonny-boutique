@@ -23,7 +23,6 @@
         "@fontsource-variable/playfair-display": "^5.3.1",
         "@fontsource/great-vibes": "^5.3.1",
         "@fontsource/poppins": "^5.3.1",
-        "chart.js": "^4.6.3",
-        "qrcode": "^1.5.4"
+        "chart.js": "^4.6.3"
     }
 }

@@ -143,6 +143,44 @@ jobs:
             mv .htaccess.new .htaccess
           "
 
+      - name: Put the Razorpay keys in the server .env (from the repository's GitHub secrets)
+        # The repo is public, so the keys live only in GitHub secrets (Settings → Secrets and variables → Actions):
+        # RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET and, optionally, RAZORPAY_WEBHOOK_SECRET. They go to the server over
+        # SSH stdin, never in a command line or the log. Nothing changes while the secrets are not set.
+        env:
+          RZP_KEY_ID: ${{ secrets.RAZORPAY_KEY_ID }}
+          RZP_KEY_SECRET: ${{ secrets.RAZORPAY_KEY_SECRET }}
+          RZP_WEBHOOK_SECRET: ${{ secrets.RAZORPAY_WEBHOOK_SECRET }}
+        run: |
+          if [ -z "$RZP_KEY_ID" ] || [ -z "$RZP_KEY_SECRET" ]; then
+            echo "::notice::RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET secrets are not set on GitHub: the server .env keeps its own values."
+            exit 0
+          fi
+          printf '%s' "$RZP_KEY_ID" | grep -Eq '^rzp_(live|test)_[A-Za-z0-9]{8,32}$' || { echo "::error::RAZORPAY_KEY_ID does not look like a Razorpay key id (rzp_live_... or rzp_test_...)"; exit 1; }
+          printf '%s' "$RZP_KEY_SECRET" | grep -Eq '^[A-Za-z0-9]{16,64}$' || { echo "::error::RAZORPAY_KEY_SECRET should be letters and numbers only: check for spaces"; exit 1; }
+          KEYS_FILE="$RUNNER_TEMP/rzp.env"
+          umask 077
+          printf 'RAZORPAY_KEY_ID=%s\nRAZORPAY_KEY_SECRET=%s\n' "$RZP_KEY_ID" "$RZP_KEY_SECRET" > "$KEYS_FILE"
+          if [ -n "$RZP_WEBHOOK_SECRET" ]; then
+            printf '%s' "$RZP_WEBHOOK_SECRET" | grep -Eq '^[A-Za-z0-9_.@!%^*+=-]{6,128}$' || { echo "::error::RAZORPAY_WEBHOOK_SECRET may use letters, numbers and _ . @ ! % ^ * + = - only"; rm -f "$KEYS_FILE"; exit 1; }
+            printf 'RAZORPAY_WEBHOOK_SECRET=%s\n' "$RZP_WEBHOOK_SECRET" >> "$KEYS_FILE"
+          fi
+          # Replace only these lines in .env; every other setting stays as it is.
+          ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "
+            set -e
+            cd '$APP_DIR'
+            if [ ! -f .env ]; then echo '::warning::.env is missing on the server: Razorpay keys not written.'; exit 0; fi
+            umask 077
+            cat > .rzp.new
+            awk -F= 'NR==FNR { k[\$1] = 1; next } !(\$1 in k)' .rzp.new .env > .env.new
+            cat .rzp.new >> .env.new
+            chmod --reference=.env .env.new
+            mv .env.new .env
+            rm -f .rzp.new
+            echo 'Razorpay keys written to the server .env.'
+          " < "$KEYS_FILE"
+          rm -f "$KEYS_FILE"
+
       - name: Run Laravel deploy steps
         env:
           # A push whose commit message contains [enable-selling] (or a manual run with the box ticked)

@@ -58,7 +58,6 @@ Route::middleware(['auth:customer', 'throttle:60,1'])->group(function () {
     Route::get('/checkout/pay/{number}', [CheckoutController::class, 'pay'])->where('number', 'JB-[0-9]{4}-[A-Z0-9]{6}')->name('checkout.pay');
 });
 Route::post('/checkout', [CheckoutController::class, 'store'])->middleware(['auth:customer', 'throttle:10,1'])->name('checkout.store');
-Route::post('/checkout/upi/{number}', [CheckoutController::class, 'upi'])->where('number', 'JB-[0-9]{4}-[A-Z0-9]{6}')->middleware(['auth:customer', 'throttle:10,1'])->name('checkout.upi');
 Route::post('/checkout/verify', [CheckoutController::class, 'verify'])->middleware(['auth:customer', 'throttle:20,1'])->name('checkout.verify');
 
 // Shopper accounts: sign up with an emailed 6-digit code, log in, reset password, profile and orders.
